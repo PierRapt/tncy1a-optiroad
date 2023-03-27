@@ -7,5 +7,12 @@ int main(){
     assert(grapheVide(g)==1);
     ajoutSommet(g, 500, 500);
     assert(grapheVide(g)==0);
+    assert(getLatitude(g, 0)==500);
+    assert(getLongitude(g, 0)==500);
+    ajoutSommet(g, 501, 501);
+    ajoutTransition(g, 0, 1, 10);
+    assert(getPoids(g, 0, 1)==10);
+    assert(getTransitions(g, 0)[0]==0);
+    assert(getTransitions(g, 1)[0]==0);
     supprGraphe(g);
 }
