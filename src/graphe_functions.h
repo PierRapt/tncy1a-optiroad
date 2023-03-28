@@ -29,8 +29,8 @@ typedef struct graphe {
 
 graphe* grapheInit(); //creer un graphe vide
 
-int getLatitude(graphe* g, int sommet); // retourne la latitude du sommet
-int getLongitude(graphe* g, int sommet); //retourne la latitude du sommet
+int getGrapheLatitude(graphe* g, int sommet); // retourne la latitude du sommet
+int getGrapheLongitude(graphe* g, int sommet); //retourne la latitude du sommet
 int* getTransitions(graphe* g, int sommet); //retourne le tableau des transitions du sommet
 int getPoids(graphe* g, int sommet1, int sommet2); //retourne le poids d'une transition donnée
 int grapheVide(graphe* g); //test si le graphe est vide

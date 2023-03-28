@@ -32,6 +32,16 @@ int getCommunVal(int* list1, int* list2){
     return(-1);
 }
 
+//retourne l'indice de la valeur
+int getIndice(int* list, int val){
+    for (int i=0; i<nt; i++){
+        if (list[i]==val){
+            return(i);
+        }
+    }
+    return(-1);
+}
+
 //creer un graphe vide
 graphe* grapheInit(){ 
     graphe* g=malloc(sizeof(graphe));//réserve la mémoire dans le tas
@@ -42,12 +52,12 @@ graphe* grapheInit(){
 }
 
 //retourne la latitude du sommet
-int getLatitude(graphe* g, int sommet){
+int getGrapheLatitude(graphe* g, int sommet){
     return(g->sommets[sommet].latitude);
 }
 
 //retourne la latitude du sommet
-int getLongitude(graphe* g, int sommet){
+int getGrapheLongitude(graphe* g, int sommet){
     return(g->sommets[sommet].longitude);
 }
 
@@ -66,7 +76,7 @@ int getPoids(graphe* g, int sommet1, int sommet2){
 int grapheVide(graphe* g){   
     int c=1;
     for (int i=0; i<=n; i++){
-        if(getLatitude(g, i)!=-1){//pour être vide, il faut que toutes leslatitudes soient à -1
+        if(getGrapheLatitude(g, i)!=-1){//pour être vide, il faut que toutes leslatitudes soient à -1
         c=0;
         }
     }
@@ -80,7 +90,7 @@ void ajoutSommet(graphe* g, int latitude, int longitude){
     s.longitude=longitude;
     initList(s.transitions);
     int c=0;
-    while(getLatitude(g, c)!=-1){//on cherche le premier sommet vide
+    while(getGrapheLatitude(g, c)!=-1){//on cherche le premier sommet vide
         c++;
     }
     if(c<=n){//si l'indice est en dehors du tableau de sommet, on fait rien (le graphe est plein) 
@@ -105,13 +115,21 @@ void ajoutTransition(graphe* g, int sommet1, int sommet2, int poids){
     }
 }
 
-// supprime un sommet au graphe  et toutes les transitions assosciées
-void supprSommet(graphe* g, int id){
-    
-}
-
 //supprime une transition au graphe
 void supprTransition(graphe* g, int sommet1, int sommet2){
+    int* t1=getTransitions(g, sommet1);
+    int* t2=getTransitions(g, sommet2);
+    int it=getCommunVal(t1, t2);
+    int i=0;
+    g->transitions[i].poids=-1;
+    i=getIndice(t1, it);
+    t1[it]=-1;
+    i=getIndice(t2, it);
+    t2[i]=-1;
+}
+
+// supprime un sommet au graphe  et toutes les transitions assosciées
+void supprSommet(graphe* g, int id){
     
 }
 
