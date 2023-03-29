@@ -7,6 +7,6 @@
 #ifndef __GRAPHE_H__
 #define __GRAPHE_H__
 
-graphe graphePPII();//pour les paramètres ça dépend comment on exploite le json
+graphe* graphePPII();//pour les paramètres ça dépend comment on exploite le json
 
 #endif
