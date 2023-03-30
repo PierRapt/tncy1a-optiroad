@@ -3,10 +3,16 @@ CFLAGS=-std=c99 -Wall -Wextra -pedantic -fdiagnostics-color=always
 CFLAGS+=-O0 -g3 -fsanitize=address -fno-omit-frame-pointer -fno-optimize-sibling-calls
 LDFLAGS+=-fsanitize=address
 
-ALL_EXECUTABLES=graphe_functions_tests list_tests
+ALL_EXECUTABLES=graph_test graphe_functions_tests list_tests
 
 
 all: $(ALL_EXECUTABLES)
+
+graph_test : graph_test.o graph.o
+
+graph_test.o : graph.h graph_test.c
+
+graph.o : graph.h graph.c
 
 graphe_functions_tests : graphe_functions_tests.o graphe_functions.o list.o
 
