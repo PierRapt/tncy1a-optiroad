@@ -1,10 +1,20 @@
 #ifndef __STATIONSGEOJSON_H__
 #define __STATIONSGEOJSON_H__
 
+typedef struct station {
+    char* nom;
+    double longitude;
+    double latitude;
+    int nbpdc;
+    bool priseEF;
+    bool prise2;
+    bool priseCOMBOCCS;
+    bool priseCHADEMO;
+    bool priseAutre;
+}
+
 char* nom_station();
 
-double consolidated_longitude();
 
-double consolidated_latitude();
 
 #endif
