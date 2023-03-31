@@ -6,8 +6,11 @@
 //creer un graphe vide
 graphe* grapheInit(){ 
     graphe* g=malloc(sizeof(graphe));//réserve la mémoire dans le tas
-    for (int i=0; i<=n; i++){
+    for (int i=0; i<n; i++){
         g->sommets[i].latitude=-1;//on met -1 dans toutes les latitudes des n sommets par défaut
+    }
+    for (int i=0; i<nt; i++){
+        g->transitions[i].poids=-1;//on met -1 dans toutes les transitions par défaut
     }
     return(g);
 }
@@ -48,28 +51,25 @@ int grapheVide(graphe* g){
 
 //ajoute un sommet au graphe
 void ajoutSommet(graphe* g, double latitude, double longitude){
-    sommet s;
-    s.latitude=latitude;//on met les bonnes infos dans le sommet
-    s.longitude=longitude;
-    initList(s.transitions, n-1);
     int c=0;
-    while(getGrapheLatitude(g, c)!=-1 && c<=n){//on cherche le premier sommet vide
+    printf("%d",nt);
+    while(getGrapheLatitude(g, c)!=-1 && c<n){//on cherche le premier sommet vide
         c++;
     }
-    g->sommets[c]=s;//on y insert notre sommet
+    g->sommets[c].latitude=latitude;//on y insert notre sommet
+    g->sommets[c].longitude=longitude;
+    initList(g->sommets[c].transitions, n-1);
 }
 
 //ajoute une transition au graphe
 void ajoutTransition(graphe* g, int sommet1, int sommet2, int poids){
-    transition t;
-    t.poids=poids;//on met les bonnes infos dans la transition
-    t.sommet1=sommet1;
-    t.sommet2=sommet2;
     int c=0;
-    while(g->transitions[c].poids!=-1 && c<nt){//on cherche la première transition vide
+    while(c<nt && g->transitions[c].poids!=-1){//on cherche la première transition vide
         c++;
     }
-    g->transitions[c]=t;
+    g->transitions[c].poids=poids;//on met les bonnes infos dans la transition
+    g->transitions[c].sommet1=sommet1;
+    g->transitions[c].sommet2=sommet2;
     insertList(getTransitions(g, sommet1), n-1, c);
     insertList(getTransitions(g, sommet2), n-1, c);
 }

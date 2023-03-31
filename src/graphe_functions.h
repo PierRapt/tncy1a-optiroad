@@ -1,10 +1,6 @@
 //Pour un graphe complet non orienté pondéré
 
-#ifndef n
-#define n 50 //le nombre de sommet
-
-#endif
-
+#define n 55804+2 //le nombre de sommet
 #define nt n*(n-1)/2 //le nombre de transitions
 
 #ifndef __GRAPHE_FUNCTIONS_H__

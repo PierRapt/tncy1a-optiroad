@@ -1,6 +1,6 @@
 //Pour la création du graphe du projet
 
-#define n 50//le nombre maximal de sommets du graphe 
+//#define n 55804+2//le nombre maximal de sommets du graphe //définit dans graphe_function.h
 
 #include "graphe_functions.h"
 
