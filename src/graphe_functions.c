@@ -13,12 +13,12 @@ graphe* grapheInit(){
 }
 
 //retourne la latitude du sommet
-int getGrapheLatitude(graphe* g, int sommet){
+double getGrapheLatitude(graphe* g, int sommet){
     return(g->sommets[sommet].latitude);
 }
 
 //retourne la latitude du sommet
-int getGrapheLongitude(graphe* g, int sommet){
+double getGrapheLongitude(graphe* g, int sommet){
     return(g->sommets[sommet].longitude);
 }
 
@@ -47,7 +47,7 @@ int grapheVide(graphe* g){
 }
 
 //ajoute un sommet au graphe
-void ajoutSommet(graphe* g, int latitude, int longitude){
+void ajoutSommet(graphe* g, double latitude, double longitude){
     sommet s;
     s.latitude=latitude;//on met les bonnes infos dans le sommet
     s.longitude=longitude;
