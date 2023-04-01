@@ -116,6 +116,33 @@ void ajoutTransition(graphe* g, long sommet1, long sommet2, int poids){
     }
 }
 
+//ajoute une transition au graphe
+void ajoutTransitionbis(graphe* g, long sommet1, long sommet2, int poids){
+    long sommetMax; long sommetMin;
+    printf("coucou\n");
+    if(sommet1<=sommet2){
+        sommetMax=sommet2;
+        sommetMin=sommet1;
+    }
+    else{
+        sommetMax=sommet1;
+        sommetMin=sommet2;
+    }
+    printf("Max: %ld, min: %ld\n", sommetMax, sommetMin);
+    long id=idSommet(sommetMax)+2+sommetMin;
+    printf("id= %ld\n",id);
+    if (id<ng1){
+        printf("%ld<%d\n",id, ng1);
+        printf("in g1[%ld]\n",id);
+        g->s1[id]=poids;
+    }
+    else{
+        printf("%ld>%d\n",id, ng1);
+        g->s2[id-ng1]=poids;
+        printf("in g2[%ld]\n",id-ng1);
+    }
+}
+
 //supprime une transition au graphe
 void supprTransition(graphe* g, long sommet1, long sommet2){
     long sommetMax; long sommetMin;
@@ -127,12 +154,12 @@ void supprTransition(graphe* g, long sommet1, long sommet2){
         sommetMax=sommet1;
         sommetMin=sommet2;
     }
-    long id=idSommet(sommetMax);
+    long id=idSommet(sommetMax)+2+sommetMin;
     if (id<ng1){
-        g->s1[id+2+sommetMin]=0;
+        g->s1[id]=0;
     }
     else{
-        g->s2[id+2+sommetMin-ng1]=0;
+        g->s2[id-ng1]=0;
     }
 }
 
