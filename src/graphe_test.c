@@ -4,7 +4,7 @@
 #include "graphe.h"
 
 int main(){
-    double w=1;
+    float w=1;
     assert(calcPoids(52.0, 21.0, 52.0, 16.0)>=(342.225-w) && calcPoids(52.0, 21.0, 52.0, 16.0)<=(342.225+w));//en km
     graphe* g=graphePPII();
     supprGraphe(g);

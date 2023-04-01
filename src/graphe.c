@@ -5,8 +5,8 @@
 //#include "stationsgeojson.h"
 
 // calcule la distance entre deux points du graphe
-int calcPoids(double lat1, double long1, double lat2, double long2){
-    double val;
+float calcPoids(float lat1, float long1, float lat2, float long2){
+    float val;
     double r=6371.009;
     double pi=3.14159265358979323846;
     lat1=lat1*pi/180; lat2=lat2*pi/180; long1=long1*pi/180; long2=long2*pi/180;

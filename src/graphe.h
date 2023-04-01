@@ -7,7 +7,7 @@
 #ifndef __GRAPHE_H__
 #define __GRAPHE_H__
 
-int calcPoids(double lat1, double long1, double lat2, double long2); // calcule la distance entre deux points du graphe
+float calcPoids(float lat1, float long1, float lat2, float long2); // calcule la distance entre deux points du graphe
 
 graphe* graphePPII();//pour les paramètres ça dépend comment on exploite le json
 //N'oubliez pas de faire un supprGraphe !!!!
