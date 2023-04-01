@@ -1,6 +1,10 @@
 {
     "files.associations": {
         "stdio.h": "c",
+<<<<<<< HEAD
         "*.json": "c"
+=======
+        "graphe_functions.h": "c"
+>>>>>>> 5c58a87f0b120bd3e05ea993cabdbe7311f9d118
     }
 }

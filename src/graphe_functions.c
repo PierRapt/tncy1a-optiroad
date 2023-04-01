@@ -1,44 +1,55 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 #include "list.h"
 #include "graphe_functions.h"
+
+#define idSommet(k) (1+k*(k-1)/2)
 
 //creer un graphe vide
 graphe* grapheInit(){ 
     graphe* g=malloc(sizeof(graphe));//réserve la mémoire dans le tas
-    for (int i=0; i<=n; i++){
-        g->sommets[i].latitude=-1;//on met -1 dans toutes les latitudes des n sommets par défaut
+    int c=0;
+    for (long i=0; i<ng; i++){
+        g->sommets[i]=-1;//on met tout à -1 par défaut
+        c++;
     }
     return(g);
 }
 
 //retourne la latitude du sommet
-double getGrapheLatitude(graphe* g, int sommet){
-    return(g->sommets[sommet].latitude);
+float getGrapheLatitude(graphe* g, int sommet){
+    return(g->sommets[idSommet(sommet)]);
 }
 
 //retourne la latitude du sommet
-double getGrapheLongitude(graphe* g, int sommet){
-    return(g->sommets[sommet].longitude);
+float getGrapheLongitude(graphe* g, int sommet){
+    return(g->sommets[idSommet(sommet)]);
 }
 
 //retourne le tableau des transitions du sommet
-int* getTransitions(graphe* g, int sommet){
-    return(g->sommets[sommet].transitions);
+float* getTransitions(graphe* g, int sommet){
+    return(&(g->sommets[idSommet(sommet)+2]));
 }
 
 //retourne le poids d'une transition donnée
-int getPoids(graphe* g, int sommet1, int sommet2){
-    int* t1=getTransitions(g, sommet1);
-    int* t2=getTransitions(g, sommet2);
-    int t=getCommunVal(t1, n-1, t2, n-1);
-    return(g->transitions[t].poids);
+float getPoids(graphe* g, int sommet1, int sommet2){
+    int sommetMax; int sommetMin;
+    if(sommet1<=sommet2){
+        sommetMax=sommet2;
+        sommetMin=sommet1;
+    }
+    else{
+        sommetMax=sommet1;
+        sommetMin=sommet2;
+    }
+    return(g->sommets[idSommet(sommetMax)+2+sommetMin]);
 }
 
 //test si le graphe est vide
 int grapheVide(graphe* g){   
     int c=1;
-    for (int i=0; i<=n; i++){
+    for (int i=0; i<n; i++){
         if(getGrapheLatitude(g, i)!=-1){//pour être vide, il faut que toutes leslatitudes soient à -1
         c=0;
         }
@@ -47,61 +58,51 @@ int grapheVide(graphe* g){
 }
 
 //ajoute un sommet au graphe
-void ajoutSommet(graphe* g, double latitude, double longitude){
-    sommet s;
-    s.latitude=latitude;//on met les bonnes infos dans le sommet
-    s.longitude=longitude;
-    initList(s.transitions, n-1);
+void ajoutSommet(graphe* g, float latitude, float longitude){
     int c=0;
-    while(getGrapheLatitude(g, c)!=-1 && c<=n){//on cherche le premier sommet vide
+    while(getGrapheLatitude(g, c)!=-1 && c<n){//on cherche le premier sommet vide
         c++;
     }
-    g->sommets[c]=s;//on y insert notre sommet
+    g->sommets[idSommet(c)]=latitude;//on y insert notre sommet
+    g->sommets[idSommet(c)+1]=longitude;
 }
 
 //ajoute une transition au graphe
 void ajoutTransition(graphe* g, int sommet1, int sommet2, int poids){
-    transition t;
-    t.poids=poids;//on met les bonnes infos dans la transition
-    t.sommet1=sommet1;
-    t.sommet2=sommet2;
-    int c=0;
-    while(g->transitions[c].poids!=-1 && c<nt){//on cherche la première transition vide
-        c++;
+    int sommetMax; int sommetMin;
+    if(sommet1<=sommet2){
+        sommetMax=sommet2;
+        sommetMin=sommet1;
     }
-    g->transitions[c]=t;
-    insertList(getTransitions(g, sommet1), n-1, c);
-    insertList(getTransitions(g, sommet2), n-1, c);
+    else{
+        sommetMax=sommet1;
+        sommetMin=sommet2;
+    }
+    g->sommets[idSommet(sommetMax)+2+sommetMin]=poids;
 }
 
 //supprime une transition au graphe
 void supprTransition(graphe* g, int sommet1, int sommet2){
-    int* t1=getTransitions(g, sommet1);
-    int* t2=getTransitions(g, sommet2);
-    int it=getCommunVal(t1, n-1, t2, n-1);
-    int i=0;
-    g->transitions[it].poids=-1;
-    i=getIndice(t1, n-1, it);
-    t1[i]=-1;
-    i=getIndice(t2, n-1, it);
-    t2[i]=-1;
+    int sommetMax; int sommetMin;
+    if(sommet1<=sommet2){
+        sommetMax=sommet2;
+        sommetMin=sommet1;
+    }
+    else{
+        sommetMax=sommet1;
+        sommetMin=sommet2;
+    }
+    g->sommets[idSommet(sommetMax)+2+sommetMin]=-1;
 }
 
 // supprime un sommet au graphe  et toutes les transitions assosciées
 void supprSommet(graphe* g, int id){
-    int* t=getTransitions(g, id);
-    for (int i=0; i<n-1; i++){
-        if(t[i]!=-1){
-            int sommet2=g->transitions[t[i]].sommet1;
-            if(sommet2==id){
-                sommet2=g->transitions[t[i]].sommet2;
-            }
-            if(sommet2!=-1){
-                supprTransition(g, id, sommet2);
-            }
+    for (int i=0; i<id; i++){
+        if(g->sommets[idSommet(id)+2+i]!=-1){
+            supprTransition(g, id, i);
         }
     }
-    g->sommets[id].latitude=-1;
+    g->sommets[idSommet(id)]=-1;
 }
 
 //supprime le graphe
