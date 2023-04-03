@@ -1,6 +1,6 @@
 //Pour un graphe complet non orienté pondéré
 
-#define n (long)(55804+2) //le nombre de sommet
+#define n (long)(5804+2) //le nombre de sommet
 #define ng (n*(n+3)/2) //la taille du graphe
 
 #ifndef __GRAPHE_FUNCTIONS_H__
@@ -20,7 +20,6 @@ int grapheVide(graphe* g); //test si le graphe est vide
 
 void ajoutSommet(graphe* g, float latitude, float longitude); //ajoute un sommet au graphe
 void ajoutTransition(graphe* g, long sommet1, long sommet2, int poids); //ajoute une transition au graphe
-void ajoutTransitionbis(graphe* g, long sommet1, long sommet2, int poids); //ajoute une transition au graphe
 void supprTransition(graphe* g, long sommet1, long sommet2); //supprime une transition au graphe
 void supprSommet(graphe* g, long sommet); // supprime un sommet au graphe  et toutes les transitions assosciées
 

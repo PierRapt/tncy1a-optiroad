@@ -13,13 +13,13 @@ int main(){
     ajoutTransition(g, 0, 1, 10);
     assert(getPoids(g, 0, 1)==10);
     supprTransition(g,0, 1);
-    assert(getPoids(g, 0, 1)==0);
-    //assert(getTransitions(g, 0)[1]==0);
-    //assert(getTransitions(g, 1)[0]==0);
+    assert(getPoids(g, 0, 1)==-1);
+    //assert(getTransitions(g, 0)[1]==-1);
+    //assert(getTransitions(g, 1)[0]==-1);
     ajoutTransition(g, 0, 1, 10);
     supprSommet(g,1);
-    assert(getTransitions(g, 0)[0]==0);
-    assert(getTransitions(g, 1)[0]==0);
-    assert(getGrapheLatitude(g, 1)==0);
+    assert(getTransitions(g, 0)[0]==-1);
+    assert(getTransitions(g, 1)[0]==-1);
+    assert(getGrapheLatitude(g, 1)==-1);
     supprGraphe(g);
 }

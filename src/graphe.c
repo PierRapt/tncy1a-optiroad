@@ -17,66 +17,19 @@ float calcPoids(float lat1, float long1, float lat2, float long2){
 //pour les paramètres ça dépend comment on exploite le json
 graphe* graphePPII(){
     graphe* g=grapheInit();
-    double lat1; double lat2; double long1; double long2;
-    long c=0;
-    long id;
-    long pas=floor(n/100);
-    for (int k=0; k<70; k++){
-        for (long i=0; i<pas; i++){
-            id=k*pas+i;
-            //lat1=consolidated_longitude(i);
-            //long1=consolidated_latitude(i);
-            lat1=1;
-            long1=2;
-            ajoutSommet(g, lat1, long1);
-            c+=2;
-            for (long j=0; j<id; j++){
-                lat2=getGrapheLatitude(g, j);
-                long2=getGrapheLongitude(g, j);
-                ajoutTransition(g, id, j, c);//calcPoids(lat1, lat2, long1, long2));
-                c++;
-            }
-        }
-        printf("%d%%\n",k);
-    }
-    printf("try 70%%");
-    int k=70;
-    for (long i=0; i<402; i++){
-        id=k*pas+i;
-        //lat1=consolidated_longitude(i);
-        //long1=consolidated_latitude(i);
-        lat1=1;
-        long1=2;
-        ajoutSommet(g, lat1, long1);
-        c+=2;
-        for (long j=0; j<id; j++){
-            lat2=getGrapheLatitude(g, j);
-            long2=getGrapheLongitude(g, j);
-            ajoutTransition(g, id, j, c);//calcPoids(lat1, lat2, long1, long2));
-            c++;
-        }
-    }
-    int i=402;
-    id=k*pas+i;
+    float lat1; float lat2; float long1; float long2;
+    float c=0;
+    for (long i=0; i<n; i++){
     //lat1=consolidated_longitude(i);
     //long1=consolidated_latitude(i);
     lat1=1;
     long1=2;
     ajoutSommet(g, lat1, long1);
-    c+=2;
-    for (long j=0; j<14269; j++){
-        printf("%d%%, %ld/%ld\n",k, j, id);
+    for (long j=0; j<i; j++){
         lat2=getGrapheLatitude(g, j);
         long2=getGrapheLongitude(g, j);
-        ajoutTransition(g, id, j, c);//calcPoids(lat1, lat2, long1, long2));
-        c++;
+        ajoutTransition(g, i, j, c);//calcPoids(lat1, lat2, long1, long2));
+        }
     }
-    long j=14269;
-    lat2=getGrapheLatitude(g, j);
-    printf("%f\n",lat2);
-    long2=getGrapheLongitude(g, j);
-    printf("%f\n",long2);
-    ajoutTransitionbis(g, id, j, c);//calcPoids(lat1, lat2, long1, long2));
-    printf("sorti\n");
     return (g);
 }
