@@ -17,7 +17,7 @@ capacite= soup.find_all('span', {'class': 'battery'})
 capacites=[]
 for c in capacite :
     c=c.text
-    capacites.append(c)
+    capacites.append(str(float(c)*1000))
 
 consommation= soup.find_all('span', {'class': 'efficiency'})
 consommations=[]

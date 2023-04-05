@@ -1,10 +1,22 @@
+#include <stdbool.h>
+
 #ifndef __STATIONSGEOJSON_H__
 #define __STATIONSGEOJSON_H__
 
-char* nom_station();
+//typedef struct station {
+  //  char* nom;
+    //double longitude;
+    //double latitude;
+    //int nbpdc;
+    //bool priseEF;
+    //bool prise2;
+    //bool priseCOMBOCCS;
+    //bool priseCHADEMO;
+    //bool priseAutre;
+//}
 
-double consolidated_longitude();
+int main(int argc, char *argv[]);
 
-double consolidated_latitude();
+
 
 #endif

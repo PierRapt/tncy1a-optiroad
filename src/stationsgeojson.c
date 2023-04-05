@@ -1,36 +1,59 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <cJSON.h>
 
-#include "stationsgeojson.h" 
-#include "../consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json" as "geojson"
+#include "cJSON.h"
+#include "stationsgeojson.h"
 
-char* nom_station() {
-    cJSON *root = cJSON_Parse("geojson");
-    if (root == NULL) {
-        return NULL;
+
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        printf("Usage: ./stationsgeojson int");
+        return 1;
     }
 
-    cJSON *name_obj = cJSON_GetObjectItemCaseSensitive(root, "nom_station");
-    if (name_obj == NULL) {
-        cJSON_Delete(root);
-        return NULL;
+    FILE *fichier;
+    char *ligne = NULL;
+    size_t len = 0;
+    char read[1024];
+    int ligneVoulue = atoi(argv[1]);
+    int ligneActuelle = 1;
+    cJSON *root = NULL;
+
+    fichier = fopen("../consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json", "r");
+    if (fichier == NULL) {
+        printf("Erreur lors de l'ouverture du fichier");
+        return 1;
     }
 
-    char* name = strdup(name_obj->valuestring);
+    while (fgets(read, 1024, fichier) != NULL) {
+        if (ligneActuelle == ligneVoulue) {
+            root = cJSON_Parse(read);
+            if (!root) {
+                printf("Erreur lors du parsing du JSON");
+                fclose(fichier);
+                    return 1;
+            }
 
-    cJSON_Delete(root);
+            cJSON *nom_station = cJSON_GetObjectItemCaseSensitive(root, "nom_station");
+            if (!cJSON_IsString(nom_station)) {
+                printf("Erreur: nom_station nest pas un string\n");
+                printf("%s",nom_station);
+                cJSON_Delete(root);
+                fclose(fichier);
+                return 1;
+            }
 
-    return name;
-}
- 
+            const char *nom_station_str = cJSON_GetStringValue(nom_station);
+            printf("%s\n", nom_station_str);
+        }
+        ligneActuelle++;
+    }
 
+    if (ligne) {
+        free(ligne);
+    }
 
-double consolidated_longitude() {
-
-}
-
-double consolidated_latitude() {
-
+    fclose(fichier);
+    return 0;
 }
