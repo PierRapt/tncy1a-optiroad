@@ -19,6 +19,7 @@ int main(int argc, char *argv[]) {
     int ligneVoulue = atoi(argv[1]);
     int ligneActuelle = 1;
     cJSON *root = NULL;
+    char *retourFget;
 
     fichier = fopen("../consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json", "r");
     if (fichier == NULL) {
@@ -26,7 +27,9 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    while (fgets(read, 1024, fichier) != NULL) {
+    retourFget = fgets(read, 1024, fichier);
+    while (retourFget != NULL) {
+        printf("%d %d\n",ligneActuelle, ligneVoulue);
         if (ligneActuelle == ligneVoulue) {
             root = cJSON_Parse(read);
             if (!root) {
@@ -48,6 +51,7 @@ int main(int argc, char *argv[]) {
             printf("%s\n", nom_station_str);
         }
         ligneActuelle++;
+        retourFget = fgets(read, 1024, fichier);
     }
 
     if (ligne) {
