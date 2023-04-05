@@ -38,6 +38,7 @@ int main(int argc, char *argv[]) {
             cJSON *nom_station = cJSON_GetObjectItemCaseSensitive(root, "nom_station");
             if (!cJSON_IsString(nom_station)) {
                 printf("Erreur: nom_station nest pas un string\n");
+                printf("%s",nom_station);
                 cJSON_Delete(root);
                 fclose(fichier);
                 return 1;
