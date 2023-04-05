@@ -17,26 +17,19 @@ float calcPoids(float lat1, float long1, float lat2, float long2){
 //pour les paramètres ça dépend comment on exploite le json
 graphe* graphePPII(){
     graphe* g=grapheInit();
-    double lat1; double lat2; double long1; double long2;
-    long c=0;
-    long id;
-    int pas=floor(n/100);
-    for (int k=0; k<100; k++){
-        for (int i=0; i<pas; i++){
-            id=k*pas+i;
-            //lat1=consolidated_longitude(i);
-            //long1=consolidated_latitude(i);
-            lat1=1;
-            long1=2;
-            ajoutSommet(g, lat1, long1);
-            for (int j=0; j<id; j++){
-                lat2=getGrapheLatitude(g, j);
-                long2=getGrapheLongitude(g, j);
-                ajoutTransition(g, id, j, c);//calcPoids(lat1, lat2, long1, long2));
-                c++;
-            }
+    float lat1; float lat2; float long1; float long2;
+    float c=0;
+    for (long i=0; i<n; i++){
+    //lat1=consolidated_longitude(i);
+    //long1=consolidated_latitude(i);
+    lat1=1;
+    long1=2;
+    ajoutSommet(g, lat1, long1);
+    for (long j=0; j<i; j++){
+        lat2=getGrapheLatitude(g, j);
+        long2=getGrapheLongitude(g, j);
+        ajoutTransition(g, i, j, c);//calcPoids(lat1, lat2, long1, long2));
         }
-        printf("%d%%\n",k);
     }
     return (g);
 }

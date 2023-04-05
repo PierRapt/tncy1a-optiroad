@@ -3,7 +3,7 @@ CFLAGS=-std=c99 -Wall -Wextra -pedantic -fdiagnostics-color=always
 CFLAGS+=-O0 -g3 -fsanitize=address -fno-omit-frame-pointer -fno-optimize-sibling-calls
 LDFLAGS+=-fsanitize=address
 
-ALL_EXECUTABLES=graphe_test graphe_functions_test
+ALL_EXECUTABLES=graphe_test graphe_functions_tests
 
 
 all: $(ALL_EXECUTABLES)
@@ -14,7 +14,7 @@ graphe_test.o : graphe.h graphe_test.c
 
 graphe.o : graphe.h graphe.c
 
-graphe_functions_test : graphe_functions_tests.o graphe_functions.o
+graphe_functions_tests : graphe_functions_tests.o graphe_functions.o
 
 graphe_functions_tests.o : graphe_functions_tests.c
 
