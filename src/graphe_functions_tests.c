@@ -14,12 +14,20 @@ int main(){
     assert(getPoids(g, 0, 1)==10);
     supprTransition(g,0, 1);
     assert(getPoids(g, 0, 1)==-1);
-    //assert(getTransitions(g, 0)[1]==-1);
-    //assert(getTransitions(g, 1)[0]==-1);
+    float* transitions=getTransitions(g, 0);
+    assert(transitions[1]==-1);
+    listTransitionClear(transitions);
+    transitions=getTransitions(g, 1);
+    assert(transitions[0]==-1);
+    listTransitionClear(transitions);
     ajoutTransition(g, 0, 1, 10);
     supprSommet(g,1);
-    assert(getTransitions(g, 0)[0]==-1);
-    assert(getTransitions(g, 1)[0]==-1);
+    transitions=getTransitions(g, 0);
+    assert(transitions[0]==-1);
+    listTransitionClear(transitions);
+    transitions=getTransitions(g, 1);
+    assert(transitions[0]==-1);
+    listTransitionClear(transitions);
     assert(getGrapheLatitude(g, 1)==-1);
     supprGraphe(g);
 }

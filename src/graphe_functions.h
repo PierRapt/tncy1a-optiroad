@@ -14,8 +14,9 @@ graphe* grapheInit(); //creer un graphe vide
 
 float getGrapheLatitude(graphe* g, long sommet); // retourne la latitude du sommet
 float getGrapheLongitude(graphe* g, long sommet); //retourne la latitude du sommet
-float* getTransitions(graphe* g, long sommet); //retourne le tableau des transitions du sommet
 float getPoids(graphe* g, long sommet1, long sommet2); //retourne le poids d'une transition donnée
+float* getTransitions(graphe* g, long sommet); //retourne le tableau des transitions du sommet /!\ ne pas oublier de free apres!!
+void listTransitionClear(float* list);//supprime la liste de transition précédemment créée
 int grapheVide(graphe* g); //test si le graphe est vide
 
 void ajoutSommet(graphe* g, float latitude, float longitude); //ajoute un sommet au graphe

@@ -45,20 +45,12 @@ float getGrapheLongitude(graphe* g, long sommet){
     }
 }
 
-//retourne le tableau des transitions du sommet
-float* getTransitions(graphe* g, long sommet){
-    long id=idSommet(sommet)+2;
-    if (id<ng1){
-        return(&(g->s1[id]));
-    }
-    else{
-        return(&(g->s2[id-ng1]));
-    }
-}
-
 //retourne le poids d'une transition donnée
 float getPoids(graphe* g, long sommet1, long sommet2){
     long sommetMax; long sommetMin;
+    if (sommet1==sommet2){
+        return(-1);
+    }
     if(sommet1<=sommet2){
         sommetMax=sommet2;
         sommetMin=sommet1;
@@ -74,6 +66,19 @@ float getPoids(graphe* g, long sommet1, long sommet2){
     else{
         return(g->s2[id-ng1]);
     }
+}
+
+//retourne le tableau des transitions du sommet
+float* getTransitions(graphe* g, long sommet){
+    float* list=malloc(n*sizeof(float));
+    for(int i=0; i<n; i++){
+        list[i]=getPoids(g, sommet,i);
+    }
+    return(list);
+}
+
+void listTransitionClear(float* list){
+    free(list);
 }
 
 //test si le graphe est vide
