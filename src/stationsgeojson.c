@@ -35,7 +35,25 @@ int nomStation(int i) {
     retourFget = fgets(read, 1024, fichier);
     while (retourFget != NULL) {
         if (ligneActuelle == ligneVoulue) {
-            printf("%s\n",retourFget);
+            //printf("%s\n",retourFget);
+            int debut;
+            int debutCopie = 24;
+            int longueur = strlen(retourFget);
+            //printf("%d", longueur);
+            int finCopie = longueur - 4;
+            int j = 0;
+            char nom[150];
+            for (debut = 0; debut < longueur; debut ++) {
+                if (debut >= debutCopie) {
+                    if (debut <= finCopie) {
+                        nom[j] = retourFget[debut];
+                        //printf("%s\n",nom);
+                        j++;
+                        //printf("%d",j);
+                    }
+                }
+            }
+            printf("%s\n", nom);
             root = cJSON_Parse(read);
             if (!root) {
                 printf("Erreur lors du parsing du JSON");
@@ -53,7 +71,7 @@ int nomStation(int i) {
             //}
 
             const char *nom_station_str = cJSON_GetStringValue(nom_station);
-            printf("%s\n", nom_station_str);
+            //printf("%s\n", nom_station_str);
         }
         ligneActuelle++;
         retourFget = fgets(read, 1024, fichier);
@@ -85,7 +103,7 @@ int longitude(int i) {
     }
     int ligneActuelle = 1;
     cJSON *root = NULL;
-    char *retourFget;
+    char *retourFget2;
 
     fichier = fopen("../consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json", "r");
     if (fichier == NULL) {
@@ -93,14 +111,32 @@ int longitude(int i) {
         return 1;
     }
 
-    retourFget = fgets(read, 1024, fichier);
-    while (retourFget != NULL) {
+    retourFget2 = fgets(read, 1024, fichier);
+    while (retourFget2 != NULL) {
         if (ligneActuelle == ligneVoulue) {
             //char *end;
             //double retour = strtod(retourFget, &end);
-            double valeur;
-            sscanf(read, "%lf \n", &valeur);
+            //double valeur;
+            //sscanf(read, "%lf \n", &valeur);
             //printf("%s\n",retourFget);
+            int debut;
+            int debutCopie = 1;
+            int longueur = strlen(retourFget2);
+            //printf("%d", longueur);
+            int finCopie = longueur - 3;
+            int j = 0;
+            char longi[150];
+            for (debut = 0; debut < longueur; debut ++) {
+                if (debut >= debutCopie) {
+                    if (debut <= finCopie) {
+                        longi[j] = retourFget2[debut];
+                        //printf("%s\n",longi);
+                        j++;
+                        //printf("%d",j);
+                    }
+                }
+            }
+            printf("%s\n", longi);
             root = cJSON_Parse(read);
             if (!root) {
                 printf("Erreur lors du parsing du JSON");
@@ -108,7 +144,7 @@ int longitude(int i) {
                     return 1;
             }
 
-            cJSON *nom_station = cJSON_GetObjectItemCaseSensitive(root, "nom_station");
+            //cJSON *nom_station = cJSON_GetObjectItemCaseSensitive(root, "nom_station");
             //if (!cJSON_IsString(nom_station)) {
               //  printf("Erreur: nom_station n'est pas un string\n");
               //  printf("%s",nom_station);
@@ -117,11 +153,11 @@ int longitude(int i) {
               //  return 1;
             //}
 
-            const char *nom_station_str = cJSON_GetStringValue(nom_station);
-            printf("%s\n", nom_station_str);
+            //const char *nom_station_str = cJSON_GetStringValue(nom_station);
+            //printf("%s\n", nom_station_str);
         }
         ligneActuelle++;
-        retourFget = fgets(read, 1024, fichier);
+        retourFget2 = fgets(read, 1024, fichier);
     }
 
     if (ligne) {
