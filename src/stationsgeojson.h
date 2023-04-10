@@ -15,7 +15,11 @@
     //bool priseAutre;
 //}
 
-int main(int argc, char *argv[]);
+int nomStation(int i);
+
+int longitude(int i);
+
+int latitude(int i);
 
 
 
