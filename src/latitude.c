@@ -3,13 +3,13 @@
 #include <string.h>
 
 #include "cJSON.h"
-#include "stationsgeojson.h"
+#include "latitude.h"
 
 
 int latitude(int i) {
     if (i <= 0) {
         printf("Le numéro de station est un entier strictement positif");
-        return 1;
+        exit(EXIT_FAILURE);
     }
 
     FILE *fichier;
@@ -24,22 +24,40 @@ int latitude(int i) {
     }
     int ligneActuelle = 1;
     cJSON *root = NULL;
-    char *retourFget;
+    char *retourFget3;
 
     fichier = fopen("../consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json", "r");
     if (fichier == NULL) {
         printf("Erreur lors de l'ouverture du fichier");
-        return 1;
+        exit(EXIT_FAILURE);
     }
 
-    retourFget = fgets(read, 1024, fichier);
-    while (retourFget != NULL) {
+    retourFget3 = fgets(read, 1024, fichier);
+    while (retourFget3 != NULL) {
         if (ligneActuelle == ligneVoulue) {
-            printf("%s\n",retourFget);
+            //printf("%s\n",retourFget3);
+            int debut;
+            int debutCopie = 10;
+            int longueur = strlen(retourFget3);
+            //printf("%d", longueur);
+            int finCopie = longueur - 2;
+            int j = 0;
+            char lati[150];
+            for (debut = 0; debut < longueur; debut ++) {
+                if (debut >= debutCopie) {
+                    if (debut <= finCopie) {
+                        lati[j] = retourFget3[debut];
+                        //printf("%s\n",longi);
+                        j++;
+                        //printf("%d",j);
+                    }
+                }
+            }
+            printf("%s\n",lati);
             
         }
         ligneActuelle++;
-        retourFget = fgets(read, 1024, fichier);
+        retourFget3 = fgets(read, 1024, fichier);
     }
 
     if (ligne) {

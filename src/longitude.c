@@ -3,7 +3,7 @@
 #include <string.h>
 
 #include "cJSON.h"
-#include "stationsgeojson.h"
+#include "longitude.h"
 
 int longitude(int i) {
     if (i <= 0) {
@@ -40,7 +40,7 @@ int longitude(int i) {
             //sscanf(read, "%lf \n", &valeur);
             //printf("%s\n",retourFget);
             int debut;
-            int debutCopie = 1;
+            int debutCopie = 10;
             int longueur = strlen(retourFget2);
             //printf("%d", longueur);
             int finCopie = longueur - 3;
