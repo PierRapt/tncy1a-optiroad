@@ -48,6 +48,7 @@ char* nomStation(int i) {
                     }
                 }
             }
+            nom[j] = 0;
             return(nom);
             
         }

@@ -47,6 +47,7 @@ char* longitude(int i) {
                     }
                 }
             }
+            longi[j] = 0;
             return(longi);
             
         }

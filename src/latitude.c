@@ -48,6 +48,7 @@ char* latitude(int i) {
                     }
                 }
             }
+            lati[j] = 0;
             return(lati);
             
         }
