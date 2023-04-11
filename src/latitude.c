@@ -2,11 +2,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "cJSON.h"
 #include "latitude.h"
 
 
-int latitude(int i) {
+char* latitude(int i) {
     if (i <= 0) {
         printf("Le numéro de station est un entier strictement positif");
         exit(EXIT_FAILURE);
@@ -23,7 +22,6 @@ int latitude(int i) {
         ligneVoulue = 10 + 62*(i-1);
     }
     int ligneActuelle = 1;
-    cJSON *root = NULL;
     char *retourFget3;
 
     fichier = fopen("../consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json", "r");
@@ -35,25 +33,22 @@ int latitude(int i) {
     retourFget3 = fgets(read, 1024, fichier);
     while (retourFget3 != NULL) {
         if (ligneActuelle == ligneVoulue) {
-            //printf("%s\n",retourFget3);
             int debut;
             int debutCopie = 10;
             int longueur = strlen(retourFget3);
-            //printf("%d", longueur);
             int finCopie = longueur - 2;
             int j = 0;
-            char lati[150];
+            char* lati;
+            lati = malloc(1);
             for (debut = 0; debut < longueur; debut ++) {
                 if (debut >= debutCopie) {
                     if (debut <= finCopie) {
                         lati[j] = retourFget3[debut];
-                        //printf("%s\n",longi);
                         j++;
-                        //printf("%d",j);
                     }
                 }
             }
-            printf("%s\n",lati);
+            return(lati);
             
         }
         ligneActuelle++;
@@ -66,5 +61,9 @@ int latitude(int i) {
 
     fclose(fichier);
     return 0;
+}
+
+int main(void) {
+    printf("%s",latitude(7));
 }
 

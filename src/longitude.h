@@ -15,8 +15,9 @@
     //bool priseAutre;
 //}
 
+int main(void);
 
-int longitude(int i);
+char* longitude(int i);
 
 
 

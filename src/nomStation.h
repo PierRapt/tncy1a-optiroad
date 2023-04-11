@@ -15,7 +15,9 @@
     //bool priseAutre;
 //}
 
-int nomStation(int i);
+int main(void);
+
+char* nomStation(int i);
 
 
 

@@ -5,7 +5,7 @@ int main(void) {
     int i;
     int j;
     int k;
-    i = 6;
+    i = 7;
     j = 0;
     k = -2;
     printf(latitude(i));

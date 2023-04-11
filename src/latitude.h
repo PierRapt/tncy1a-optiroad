@@ -16,8 +16,8 @@
 //}
 
 
-int latitude(int i);
+int main(void);
 
-
+char* latitude(int i);
 
 #endif
