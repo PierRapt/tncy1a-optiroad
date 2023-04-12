@@ -7,10 +7,10 @@ int main(void) {
     int i;
     int j;
     int k;
-    i = 11;
+    i = 17;
     j = 0;
     k = -2;
-    printf("%s \n%s \n%s \n", nomStation(i), longitude(i), latitude(i));
+    printf("%s \n%s \n%s \n%s \n", nomStation(i), longitude(i), latitude(i), nbPortsdeCharge(i));
     //printf("%s", longitude(i));
     //printf("%s", latitude(i));
     //printf(nomStation(j));

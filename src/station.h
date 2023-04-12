@@ -23,5 +23,7 @@ char* longitude(int i);
 
 char* latitude(int i);
 
+char* nbPortsdeCharge(int i);
+
 
 #endif
