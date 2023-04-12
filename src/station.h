@@ -29,4 +29,6 @@ char* possedeUnePriseEF(int i);
 
 char* possedeUnePrise2(int i);
 
+char* possedeUnePriseComboCCS(int i);
+
 #endif

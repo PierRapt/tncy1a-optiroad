@@ -7,7 +7,7 @@ int main(void) {
     int i;
     int j;
     int k;
-    i = 17;
+    i = 5;
     j = 0;
     k = -2;
     printf("%s \n%s \n%s \n%s \n%s \n%s \n", nomStation(i), longitude(i), latitude(i), nbPortsdeCharge(i), possedeUnePriseEF(i), possedeUnePrise2(i));
