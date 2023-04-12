@@ -31,4 +31,8 @@ char* possedeUnePrise2(int i);
 
 char* possedeUnePriseComboCCS(int i);
 
+char* possedeUnePriseChademo(int i);
+
+char* possedeUnePriseAutre(int i);
+
 #endif
