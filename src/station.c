@@ -249,3 +249,63 @@ char* nbPortsdeCharge(int i) {
     fclose(fichier);
     return 0;
 }
+
+
+char* possedeUnePriseEF(int i) {
+    if (i <= 0) {
+        printf("Le numéro de station est un entier strictement positif");
+        exit(EXIT_FAILURE);
+    }
+
+    FILE *fichier;
+    char *ligne = NULL;
+    size_t len = 0;
+    char read[1024];
+    int ligneVoulue;
+    if (i==1) {
+        ligneVoulue = 32;
+    } else {
+        ligneVoulue = 32 + 62*(i-1);
+    }
+    int ligneActuelle = 1;
+    char *retourFget5;
+
+    fichier = fopen("../consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json", "r");
+    if (fichier == NULL) {
+        printf("Erreur lors de l'ouverture du fichier");
+        exit(EXIT_FAILURE);
+    }
+
+    retourFget5 = fgets(read, 1024, fichier);
+    while (retourFget5 != NULL) {
+        if (ligneActuelle == ligneVoulue) {
+            int debut;
+            int debutCopie = 26;
+            int longueur = strlen(retourFget5);
+            int finCopie = longueur - 4;
+            int j = 0;
+            char* priseEF;
+            priseEF = malloc(1);
+            for (debut = 0; debut < longueur; debut ++) {
+                if (debut >= debutCopie) {
+                    if (debut <= finCopie) {
+                        priseEF[j] = retourFget5[debut];
+                        j++;
+                    }
+                }
+            }
+            priseEF[j] = 0;
+            return(priseEF);
+            
+        }
+        ligneActuelle++;
+        retourFget5 = fgets(read, 1024, fichier);
+    }
+
+    if (ligne) {
+        free(ligne);
+    }
+
+    fclose(fichier);
+    return 0;
+}

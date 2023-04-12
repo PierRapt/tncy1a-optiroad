@@ -25,5 +25,6 @@ char* latitude(int i);
 
 char* nbPortsdeCharge(int i);
 
+char* possedeUnePriseEF(int i);
 
 #endif
