@@ -27,4 +27,6 @@ char* nbPortsdeCharge(int i);
 
 char* possedeUnePriseEF(int i);
 
+char* possedeUnePrise2(int i);
+
 #endif
