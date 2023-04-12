@@ -64,7 +64,5 @@ char* nomStation(int i) {
     exit(EXIT_SUCCESS);
 }
 
-int main(void) {
-    printf(nomStation(7));
-}
+
 

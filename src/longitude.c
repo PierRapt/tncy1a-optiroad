@@ -63,7 +63,5 @@ char* longitude(int i) {
     return 0;
 }
 
-int main(void) {
-    printf(longitude(7));
-}
+
 

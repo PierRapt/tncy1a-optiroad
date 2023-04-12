@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "longitude.h"
+
 int main(void) {
     int i;
     int j;
@@ -8,7 +10,7 @@ int main(void) {
     i = 7;
     j = 0;
     k = -2;
-    printf(longitude(i));
+    printf("%s", longitude(i));
     //printf(nomStation(j));
     //printf(nomStation(k));
 }

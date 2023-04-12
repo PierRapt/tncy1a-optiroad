@@ -64,7 +64,5 @@ char* latitude(int i) {
     return 0;
 }
 
-int main(void) {
-    printf("%s",latitude(7));
-}
+
 
