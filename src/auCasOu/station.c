@@ -402,7 +402,7 @@ char* possedeUnePriseComboCCS(int i) {
     while (retourFget7 != NULL) {
         if (ligneActuelle == ligneVoulue) {
             int debut;
-            int debutCopie = 25;
+            int debutCopie = 33;
             int longueur = strlen(retourFget7);
             int finCopie = longueur - 4;
             int j = 0;
@@ -462,7 +462,7 @@ char* possedeUnePriseChademo(int i) {
     while (retourFget8 != NULL) {
         if (ligneActuelle == ligneVoulue) {
             int debut;
-            int debutCopie = 25;
+            int debutCopie = 31;
             int longueur = strlen(retourFget8);
             int finCopie = longueur - 4;
             int j = 0;
@@ -522,7 +522,7 @@ char* possedeUnePriseAutre(int i) {
     while (retourFget9 != NULL) {
         if (ligneActuelle == ligneVoulue) {
             int debut;
-            int debutCopie = 25;
+            int debutCopie = 29;
             int longueur = strlen(retourFget9);
             int finCopie = longueur - 4;
             int j = 0;
