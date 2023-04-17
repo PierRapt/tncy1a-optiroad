@@ -4,7 +4,7 @@
 #include "stationjson.h"
 
 int main() {
-    int i = 37;
+    int i = 69;
     char* nom = nomStation(i);
     char* longi = longitude(i);
     char* lati = latitude(i);

@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "stationjson.h"
+
 char* nomStation(int i) {
     char *filename = "../consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json";
     FILE *fp = fopen(filename, "r");
