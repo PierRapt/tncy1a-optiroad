@@ -22,13 +22,17 @@ graphe* graphePPII(){
     int part=n/100;//on partitionne pour avoir des pourcentages d'avancement
     int c=1;
     for (long i=1; i<=n; i++){
+        char* char_lat1=latitude(i);//on recupere les valeurs
+        char* char_long1=longitude(i);
         if (i==c*part){
             printf("\033[1A");
             printf("%d%%\n",c);//on print l'avancement
             c++;
         }
-        lat1=atof(latitude(i));//on recupere les valeurs
-        long1=atof(longitude(i));
+        lat1=atof(char_lat1);//on recupere les valeurs
+        long1=atof(char_long1);
+        free(char_lat1);
+        free(char_long1);
         ajoutSommet(g, lat1, long1);//on cree le sommet
         for (long j=0; j<i; j++){
             lat2=getGrapheLatitude(g, j);
