@@ -84,7 +84,7 @@ char* latitude(int i) {
                 char *name_start = strstr(line, ":");
                 char *name_end = strstr(name_start, ",");
                 int name_length = name_end - name_start;
-                char *name = malloc(name_length + 1);
+                char *name = malloc(name_length + 1);// memory leak
                 strncpy(name, name_start + 2, name_length - 2);
                 name[name_length - 2] = '\0';
                 fclose(fp);

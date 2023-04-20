@@ -5,17 +5,18 @@
 
 #ifndef __GRAPHE_FUNCTIONS_H__
 #define __GRAPHE_FUNCTIONS_H__
+
 typedef struct graphe {
-    float* s1;
+    float* s1;//on coupe notre graphe en deux car malloc veux pas allouer autant de mémoire
     float* s2;
 } graphe;
 
-graphe* grapheInit(); //creer un graphe vide
+graphe* grapheInit(); //creer un graphe vide /!\ne pas oublier de supprGraphe() après!!
 
 float getGrapheLatitude(graphe* g, long sommet); // retourne la latitude du sommet
 float getGrapheLongitude(graphe* g, long sommet); //retourne la latitude du sommet
 float getPoids(graphe* g, long sommet1, long sommet2); //retourne le poids d'une transition donnée
-float* getTransitions(graphe* g, long sommet); //retourne le tableau des transitions du sommet /!\ ne pas oublier de free apres!!
+float* getTransitions(graphe* g, long sommet); //retourne le tableau des transitions du sommet /!\ ne pas oublier de listTransitionClear() apres!!
 void listTransitionClear(float* list);//supprime la liste de transition précédemment créée
 int grapheVide(graphe* g); //test si le graphe est vide
 
