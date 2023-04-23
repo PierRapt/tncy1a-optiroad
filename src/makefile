@@ -8,11 +8,13 @@ ALL_EXECUTABLES=graphe_test graphe_functions_tests
 
 all: $(ALL_EXECUTABLES)
 
-graphe_test : graphe_test.o graphe.o graphe_functions.o
+graphe_test : graphe_test.o graphe.o graphe_functions.o stationjson.o
 
 graphe_test.o : graphe.h graphe_test.c
 
 graphe.o : graphe.h graphe.c
+
+stationjson.o : stationjson.h stationjson.c
 
 graphe_functions_tests : graphe_functions_tests.o graphe_functions.o
 

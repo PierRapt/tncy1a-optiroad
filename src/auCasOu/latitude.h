@@ -1,7 +1,7 @@
 #include <stdbool.h>
 
-#ifndef __LONGITUDE_H__
-#define __LONGITUDE_H__
+#ifndef __LATITUDE_H__
+#define __LATITUDE_H__
 
 //typedef struct station {
   //  char* nom;
@@ -16,9 +16,8 @@
 //}
 
 
-int longitude(int i);
 
 
-
+char* latitude(int i);
 
 #endif
