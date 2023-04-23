@@ -1,18 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
-#include "graphe_functions.h"
+#include "graphe.h"
 
 
 
-int* dijkstra(int lat1, int long1, int lat2, int long2, int vehicule) {
-    graphe* graphe = graphePPII(); //Initialiser le graphe 
-    ajoutSommet(graphe, lat1, long1);
-    ajoutSommet(graphe, lat2, long2);
-    //capacite = 
-    //autonomie = 
-    //depart =
-    //arrivee =
+int* dijkstra(int lat1, int long1, int lat2, int long2, char* vehicule) {
+    graphe* grapheDjikstra = graphePPII(); //Initialiser le graphe 
+    ajoutSommet(grapheDjikstra, lat1, long1);
+    ajoutSommet(grapheDjikstra, lat2, long2);
+    int capacite = 0;
+    int consommation = 0;
+    int autonomie = capacite/consommation; 
+    int depart = n-1;
+    int arrivee = n;
     int nombreSommets = n;
     int distances[nombreSommets];  //stocke la distance entre le sommet de départ et tous les sommets
     int visites[nombreSommets];  //stocke les sommets visités
@@ -34,15 +35,19 @@ int* dijkstra(int lat1, int long1, int lat2, int long2, int vehicule) {
     
     while (sommetActuel != arrivee) {
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
-        int* adjacents = getTransitions(graphe, sommetActuel);                // On parcourt tous les sommets adjacents au sommet actuel
+        float* adjacents = getTransitions(grapheDjikstra, sommetActuel);                // On parcourt tous les sommets adjacents au sommet actuel
         for (i = 0; i < n-1; i++) {
             int sommetAdjacent = adjacents[i];
             if (visites[sommetAdjacent] == 1) {           // On vérifie si le sommet adjacent n'a pas déjà été visité
                 continue;
             }
-            // A FAIRE VERIFICATION QUE LA DISTANCE PEUT ETRE PARCOURUE 
+
+            int poids = getPoids(grapheDjikstra, depart, arrivee);      // On vérifie que la distance peut être parcourue
+            if (autonomie < poids) {
+                continue;
+            }
             
-            distanceRetenue = distances[sommetActuel] + distanceTransition;   // on calcule la nouvelle distance
+            distanceRetenue = distances[sommetActuel] + distanceTransition;   // On calcule la nouvelle distance
             if (distanceRetenue < distances[sommetAdjacent]) {
                 distances[sommetAdjacent] = distanceRetenue;
                 precedent[sommetAdjacent] = sommetActuel;
@@ -76,6 +81,7 @@ int* dijkstra(int lat1, int long1, int lat2, int long2, int vehicule) {
     for (i = nombreSommetsChemin-1; i >= 0; i--) {
         printf("%d ", chemin[i]);
     }
-}
+    return 0;
+} 
 
     
