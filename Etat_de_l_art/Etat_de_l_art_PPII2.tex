@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\title{Etat de l'art PPII2}
+\author{Pierre AUGUSTE}
+\date{18 Avril 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{Problématique}
+
+Dans le cadre d'un fort développement des véhicules électriques, il est intéressant de proposer aux usagers des trajets optimaux, en passant par des bornes de recharge. Pour ce faire, nous avons à disposition une base de données des bornes existant en France. 
+
+Il paraît alors opportun de modéliser ces trajets par des parcours de graphe, où les sommets sont les stations de rechargement, et les arêtes les distances entre deux stations. La structure de données représentant le graphe a une complexité mémoire minimum en $O$(n²).
+
+Afin de parcourir ce graphe, l'algorithme le plus approprié selon nos connaissances semble être l'algorithme de Dijkstra, ayant une complexité en $O$(n²) aussi.
+
+Le problème qui se pose est que nous allons manipuler une quantité importante de données, et donc que nos algorithmes risquent d'avoir des complexités considérables. Il est alors pertinent de s'intéresser aux différents algorithmes de parcours existant, afin de choisir celui le mieux adapté à notre modélisation.
+
+\section{Le parcours en largeur}
+\begin{itemize}
+    \item Principe : On parcourt le graphe profondeur par profondeur. On commence par un sommet, puis on parcourt tous les noeuds directement voisins, puis tous les noeuds voisins des voisins, etc...
+    \item Ce parcours est très adapté aux graphes non pondéré, mais ce n'est pas le cas de notre graphe...
+    \item Ce parcours permet de trouver l'existence d'un chemin entre deux noeuds. Or, notre graphe est complet, donc cela ne nous est pas utile.
+\end{itemize}
+
+\section{Le parcours en profondeur}
+\begin{itemize}
+    \item Principe : On parcourt le graphe chemin par chemin.
+    \item Ce parcours est très adapté aux graphes orientés, ce qui n'est pas le cas de notre graphe...
+    \item Ce parcours est très adapté pour détecter les composantes fortement connexes du graphe. Or notre graphe n'en a pas car il est complet...
+    \item Ce parcours permet de trouver l'existence d'un chemin entre deux noeuds. Or, notre graphe est complet, donc cela ne nous est pas utile.
+\end{itemize}
+
+\section{Le parcours exhaustif}
+\begin{itemize}
+    \item Principe : Énumère tous les chemins possibles. Notre graphe étant complet, cela ne sert à rien!
+\end{itemize}
+
+\section{L'algorithme de Dijkstra}
+\begin{itemize}
+    \item Principe : On choisit un sommet de départ, puis on sauvegarde toutes les distances avec ses voisins. Ensuite, on choisit le voisin le plus proche, et on répète le processus, en conservant les valeurs précédentes si le chemin direct à partir du sommet de départ est plus petit que celui en passant par le nouveau sommet. On répète le processus jusqu'à arriver à la fin ou au sommet d'arrivée.
+    \item Ce parcours est très adapté aux graphes pondérés, ce qui est le cas de notre graphe!
+    \item Cet algorithme a une complexité en $O$(n²).
+\end{itemize}
+
+\section{L'algorithme de Bellman-Ford}
+\begin{itemize}
+    \item Principe : Assez proche du principe de l'algorithme de Dijkstra, mais adapté aux pondérations négatives.
+    \item Ce parcours est très adapté aux graphes pondérés négativement, ce qui n'est pas le cas de notre graphe...
+    \item Cet algorithme a une complexité en $O$(${n^3}$), ce qui est moins bien que pour l'algorithme de Dijkstra.
+\end{itemize}
+
+\section{Conclusion}
+Suite à notre recherche, l'algorithme le plus adapté à notre projet est l'algorithme de Dijkstra. Il s'applique très bien aux graphes complets pondérés positivement, et a la complexité la plus faible. Il ne reste plus qu'à implémenter cet algorithme!
+\end{document}
