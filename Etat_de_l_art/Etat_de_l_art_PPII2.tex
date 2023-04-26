@@ -11,18 +11,18 @@
 
 \section{Problématique}
 
-Dans le cadre d'un fort développement des véhicules électriques, il est intéressant de proposer aux usagers des trajets optimaux, en passant par des bornes de recharge. Pour ce faire, nous avons à disposition une base de données des bornes existant en France. 
+Dans le cadre d'un fort développement des véhicules électriques, il est intéressant de proposer aux usagers des trajets optimaux, en passant par des bornes de recharge. Pour se faire, nous avons à disposition une base de données des bornes existant en France. 
 
 Il paraît alors opportun de modéliser ces trajets par des parcours de graphe, où les sommets sont les stations de rechargement, et les arêtes les distances entre deux stations. La structure de données représentant le graphe a une complexité mémoire minimum en $O$(n²).
 
 Afin de parcourir ce graphe, l'algorithme le plus approprié selon nos connaissances semble être l'algorithme de Dijkstra, ayant une complexité en $O$(n²) aussi.
 
-Le problème qui se pose est que nous allons manipuler une quantité importante de données, et donc que nos algorithmes risquent d'avoir des complexités considérables. Il est alors pertinent de s'intéresser aux différents algorithmes de parcours existant, afin de choisir celui le mieux adapté à notre modélisation.
+Le problème qui se pose est que nous allons manipuler une quantité importante de données, et donc que nos algorithmes risquent d'avoir des complexités considérables. Il est alors pertinent de s'intéresser aux différents algorithmes de parcours existant, afin de choisir le plus adapté à notre modélisation.
 
 \section{Le parcours en largeur}
 \begin{itemize}
     \item Principe : On parcourt le graphe profondeur par profondeur. On commence par un sommet, puis on parcourt tous les noeuds directement voisins, puis tous les noeuds voisins des voisins, etc...
-    \item Ce parcours est très adapté aux graphes non pondéré, mais ce n'est pas le cas de notre graphe...
+    \item Ce parcours est très adapté aux graphes non pondérés, mais ce n'est pas le cas de notre graphe...
     \item Ce parcours permet de trouver l'existence d'un chemin entre deux noeuds. Or, notre graphe est complet, donc cela ne nous est pas utile.
 \end{itemize}
 
