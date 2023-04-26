@@ -1,0 +1,60 @@
+\documentclass{report}
+\usepackage[utf8]{inputenc}
+
+\title{CR 12-04-23}
+\author{Nicolas Fernandez}
+\date{April 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{Membres présents}
+Auguste Pierre, Demure Aurélie, Fernandez Nicolas, Lécubin Manon
+
+\section{Heure de la réunion}
+
+La réunion a duré de 09h05 jusqu'à 10h30.
+
+\section{Ordre du jour}
+
+\begin{enumerate}
+    \item Voir l'avancement de chacun sur les corrections qui devaient être effectuées.
+    \item Réflexion sur la seconde étape du projet.
+\end{enumerate}
+
+\section{To-Do List du dernier compte-rendu}
+
+\begin{itemize}
+    \item Aurélie et Manon: Finaliser la partie extraction et gestion des données pour pouvoir s’en servir dans les fontions.
+    \item Pierre et Nicolas: Faire fonctionner la création du graphe et créer structures pour les véhicules et les stations.
+\end{itemize}
+
+\section{Réunion}
+\subsection{Voir l'avancement de chacun sur les corrections qui devaient être effectuées}
+
+Pour la partie gestion des données, Manon a extrait les informations supplémentaires qui étaient nécessaires pour le projet, autrement dit les ports de charges et la vitesse de charge des véhicules. Les fonctions d'Aurélie sont quand à elles fonctionnelles et utilisables pour la création de graphe et l'algorithme.
+
+
+La création du graphe est fonctionelle et Pierre a solutionné la problématique de la création sur VM. La structure pour les stations a également été réalisée. Nicolas a modifié l'algorithme de parcours de graphe afin qu'il soit plus simple de l'utiliser pour la seconde partie du projet.
+
+\subsection{Réflexion sur la seconde étape du projet}
+
+Pierre a suggéré de placer des points sur une carte afin de modéliser les stations et les itinéraires. Cette proposition nous semble ambitieuse mais pourrait être réalisée si le reste du projet avance comme prévu dans les temps. 
+
+Concernant la modélisation des temps de trajets, des itinéraires et des problématiques de files d'attente et de réseaux, il a été décidé que la vitesse considérée pour les véhicules serait de 80 km/h. Cette hypothèse nous semble à tous relativement convenable au vu du réseau routier français.
+
+La réflexion s'est par la suite orientée vers la manière de procéder afin de réaliser la simulation requise dans la seconde partie du projet. Il a pour l'instant été suggéré de modéliser le problème de la manière suivante: créer une fonction prenant en paramètres les utilisateurs et le graphe, appliquer l'algorithme de Dijkstra pour chaque utilisateur afin d'obtenir toutes les listes et enfin faire avancer chaque liste petit à petit, en prenant en compte les problématiques de files d'attente. Par la suite, il serait intéressant de proposer des chemins alternatifs si les stations sont surchargées, en réappliquant l'algorithme de Dijkstra entre la station actuelle et la station d'arrivée et en supprimant la station surchargée.
+
+\section{To-Do List}
+
+\begin{itemize}
+    \item Aurélie: Extraire les ports de charge et le nombre de charges des stations, et voir pour l'extraction des infos sur fichier Json de Manon pour les fonctions.
+    \item Pierre: Rédiger l'état de l'art et ajouter les fonctions d'Aurélie au programme.
+    \item Pierre et Manon: Finir la première étape et réaliser le calcul du temps qui s'écoule pour la seconde étape.
+    \item Aurélie et Nicolas: Réaliser la structure pour les véhicules et réaliser le calcul des distances totales. Modéliser la problématique des files d'attentes et du temps des voitures.
+\end{itemize}
+
+\end{document}
+
+
