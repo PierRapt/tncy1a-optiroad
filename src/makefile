@@ -16,6 +16,8 @@ graphe.o : graphe.h graphe.c
 
 stationjson.o : stationjson.h stationjson.c
 
+vehiculejson.o : vehiculejson.h vehiculejson.c
+
 graphe_functions_tests : graphe_functions_tests.o graphe_functions.o
 
 graphe_functions_tests.o : graphe_functions_tests.c
