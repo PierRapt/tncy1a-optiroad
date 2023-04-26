@@ -1,0 +1,77 @@
+\documentclass{report}
+\usepackage[utf8]{inputenc}
+
+\title{CR 31-03-23}
+\author{Nicolas Fernandez}
+\date{March 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{Membres présents}
+Auguste Pierre, Demure Aurélie, Fernandez Nicolas, Lécubin Manon
+
+\section{Heure de la réunion}
+
+La réunion a duré de 15h05 jusqu'à 16h.
+
+\section{Ordre du jour}
+
+\begin{enumerate}
+    \item Voir l'avancement de chacun.
+    \item Ce qui est encore nécessaire pour cette première partie.
+    \item Brainstorming sur les fonctions supplémentaires de première étape.
+\end{enumerate}
+
+\section{To-Do List du dernier compte-rendu}
+
+\begin{itemize}
+    \item Aurélie et Manon: Avancer sur la partie données (Extraction des données du Json et l'organisation des données).
+    \item Pierre et Nicolas: Réalisation de l'algorithme de parcours de graphe.
+\end{itemize}
+
+
+\section{Réunion}
+\subsection{Voir l'avancement de chacun}
+
+Pierre a finalisé la création du graphe, seuls certains problèmes de mémoires persistent mais ceux-ci devraient être réglés rapidement. L'algorithme de parcours de graphe a également été réalisé, seuls les fonctions nécessaires pour récupérer les données du Json n'ont pas encore été introduites dans le programme.
+
+Concernant la partie données, Manon a finalisé l'extraction des données depuis la page contenant les informations sur les divers véhicules électriques. Cette étape nous permet de récupérer les informations nécessaires, mais également de voir qu'elles sont les données utilisables pour les fonctions supplémentaires. Les données des stations de recharge sont elles exploitables en CSV mais Aurélie essaie de voir comment se servir du Json, ce qui serait plus agréable pour le projet.
+
+\subsection{Premier brainstorming sur la première étape}
+
+L'étude des informations et liens fournis a orienté la discussion sur le choix du format que l'on souhaitait utilisé pour les données des stations et des véhicules. Ce choix s'est porté sur le format geojson mais ce choix n'a pas encore été confirmé définitivement. 
+
+La réunion s'est par la suite orientée vers les différentes tâches à effectuer, notamment sur le traitement des données et sur l'algorithme à réaliser pour le parcours de graphe. Ceci a permis de décomposer le travail en quatre lots. 
+
+Enfin, la dernière étape du brainstorming a été la planification des premières dates et les deadlines pour réaliser les premiers livrables.
+
+\subsection{Ce qui est encore nécessaire pour cette première partie}
+
+Aurélie nous a demandé quels étaient nos besoins concernant les données qu'il était nécessaire d'extraire du Json. L'idéal serait de pouvoir fournir un INT et d'avoir les données de la ligne correspondante, en priorité les coordonnées.
+Pierre doit encore réaliser les tests sur la création de graphe, notamment afin de comprendre pour quelles raisons il y a un dépassement de mémoire.
+Manon doit elle récupérer les nouvelles informations dont il a été discuté pendant la réunion, c'est-à-dire la capacité, la consommation, la vitesse de charge, et les informations relatives aux caractéristiques des charges.
+Enfin, il va être nécessaire de vérifier l'algorithme de parcours de graphe de Nicolas, puisque chacun va travailler dessus d'ici peu.
+
+\subsection{Brainstorming sur les fonctions supplémentaires de première étape}
+
+Pour l'instant, deux fonctions supplémentaires ont été determinées:
+
+\begin{enumerate}
+    \item Ne pas descendre en dessous de 20\% d'autonomie.
+    \item Ne pas passer plus de 20 minutes à chaque station.
+\end{enumerate}
+
+Ces deux fonctions requièrent des informations supplémentaires sur les véhicules, qui ont été communiquées à Manon.
+
+\section{To-Do List}
+
+\begin{itemize}
+    \item Aurélie et Manon: Finaliser la partie extraction et gestion des données pour pouvoir s'en servir dans les fontions.
+    \item Pierre et Nicolas: Faire fonctionner la création du graphe et créer structures pour les véhicules et les stations.
+\end{itemize}
+
+\end{document}
+
+
