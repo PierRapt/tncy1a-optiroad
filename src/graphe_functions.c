@@ -4,8 +4,8 @@
 #include "graphe_functions.h"
 
 #define idSommet(k) (1+k*(k-1)/2)//calcule la position dans le graphe du sommet k
-#define ng1 (long)floor(ng/2)//taille de la premiere partie du graphe
-#define ng2 (long)(floor(ng/2)+1)//taille de la deuxieme partie du graphe
+#define ng1 (long long)floor(ng/2)//taille de la premiere partie du graphe
+#define ng2 (long long)(floor(ng/2)+1)//taille de la deuxieme partie du graphe
 
 //creer un graphe vide
 graphe* grapheInit(){ 
