@@ -12,12 +12,25 @@ graphe* grapheInit(){
     graphe* g=malloc(sizeof(graphe));//réserve la mémoire dans le tas
     float* g1=calloc(ng1, sizeof(float));//on coupe notre graphe en deux car malloc veux pas allouer autant de mémoire
     float* g2=calloc(ng2, sizeof(float));
+    int part=n/100;//on partitionne pour avoir des pourcentages d'avancement
+    int c=1;
     for (long i=0; i<ng1; i++){//on initialise tout à -1
         g1[i]=-1;
+        if (i==c*part){
+            printf("\033[1A");
+            printf("%d%%\n",c);//on print l'avancement
+            c++;
+        }
     }
     for (long i=0; i<ng2; i++){
         g2[i]=-1;
+        if (ng1+i==c*part){
+            printf("\033[1A");
+            printf("%d%%\n",c);//on print l'avancement
+            c++;
+        }
     }
+    printf("\n");
     g->s1=g1;//on met les listes dans le graphe
     g->s2=g2;
     return(g);
@@ -99,6 +112,24 @@ void ajoutSommet(graphe* g, float latitude, float longitude){
         c++;
     }
     long id=idSommet(c);//calcule la position du sommet dans le graphe
+    if (id<ng1){
+        g->s1[id]=latitude;
+    }
+    else{
+        g->s2[id-ng1]=latitude;
+    }
+    id++;
+    if (id<ng1){
+        g->s1[id]=longitude;
+    }
+    else{
+        g->s2[id-ng1]=longitude;
+    }
+}
+
+//ajoute un sommet au graphe avec indice
+void ajoutSommetNum(graphe* g, int num, float latitude, float longitude){
+    long id=idSommet(num);//calcule la position du sommet dans le graphe
     if (id<ng1){
         g->s1[id]=latitude;
     }
