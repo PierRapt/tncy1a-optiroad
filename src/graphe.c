@@ -17,13 +17,14 @@ float calcPoids(float lat1, float long1, float lat2, float long2){
 graphe* graphePPII(){
     printf("Start graph creation...\n\n");
     graphe* g=grapheInit();
+    char** tab_stations=tableauStations();
     float lat1; float lat2; float long1; float long2;
     float poids;
     int part=n/100;//on partitionne pour avoir des pourcentages d'avancement
     int c=1;
     for (long i=1; i<=n; i++){
-        char* char_lat1=latitude(i);//on recupere les valeurs
-        char* char_long1=longitude(i);
+        char* char_lat1=latitude(i,tab_stations);//on recupere les valeurs
+        char* char_long1=longitude(i, tab_stations);
         if (i==c*part){
             printf("\033[1A");
             printf("%d%%\n",c);//on print l'avancement
@@ -31,8 +32,6 @@ graphe* graphePPII(){
         }
         lat1=atof(char_lat1);//on recupere les valeurs
         long1=atof(char_long1);
-        free(char_lat1);
-        free(char_long1);
         ajoutSommet(g, lat1, long1);//on cree le sommet
         for (long j=0; j<i; j++){
             lat2=getGrapheLatitude(g, j);
@@ -41,6 +40,7 @@ graphe* graphePPII(){
             ajoutTransition(g, i, j, poids);//on cree toutes tes transitions possibles
             }
     }
+    freetab(tab_stations);
     printf("Graph created\n");
     return (g);
 }
