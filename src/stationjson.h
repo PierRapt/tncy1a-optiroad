@@ -15,26 +15,26 @@
     //bool priseAutre;
 //}
 
-char*** tableauStations();
+char** tableauStations();
 
-char* nomStation(int i, char*** tableau);
+char* nomStation(int i, char** tableau);
 
-char* nbpdc(int i, char*** tableau);
+char* nbpdc(int i, char** tableau);
 
-char* priseEF(int i, char*** tableau);
+char* priseEF(int i, char** tableau);
 
-char* prise2(int i, char*** tableau);
+char* prise2(int i, char** tableau);
 
-char* priseCCS(int i, char*** tableau);
+char* priseCCS(int i, char** tableau);
 
-char* priseChademo(int i, char*** tableau);
+char* priseChademo(int i, char** tableau);
 
-char* priseAutre(int i, char*** tableau);
+char* priseAutre(int i, char** tableau);
 
-char* longitude(int i, char*** tableau);
+char* longitude(int i, char** tableau);
 
-char* latitude(int i, char*** tableau);
+char* latitude(int i, char** tableau);
 
-void freetab(char*** tableau);
+void freetab(char** tableau);
 
 #endif

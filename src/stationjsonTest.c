@@ -4,8 +4,8 @@
 #include "stationjson.h"
 
 int main() {
-    char*** tab = tableauStations();
-    int i = 2;
+    char** tab = tableauStations();
+    int i = 45;
     char* name = nomStation(i, tab);
     char* pdc = nbpdc(i, tab);
     char* ef = priseEF(i, tab);
@@ -15,7 +15,7 @@ int main() {
     char* autre = priseAutre(i, tab);
     char* longi = longitude(i, tab);
     char* lati = latitude(i, tab);
-    printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s", name, pdc, ef, t2, ccs, chad, autre, longi, lati);
+    printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n", name, pdc, ef, t2, ccs, chad, autre, longi, lati);
     freetab(tab);
     return 0;
 }
