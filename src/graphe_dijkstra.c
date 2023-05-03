@@ -5,13 +5,13 @@
 
 
 
-int* dijkstra(int lat1, int long1, int lat2, int long2, char* vehicule) {
+int* dijkstra(int lat1, int long1, int lat2, int long2, int vehicule) {
     graphe* grapheDjikstra = graphePPII(); //Initialiser le graphe 
     ajoutSommet(grapheDjikstra, lat1, long1);
     ajoutSommet(grapheDjikstra, lat2, long2);
-    int capacite = 0;
-    int consommation = 0;
-    int autonomie = capacite/consommation; 
+    int capa = atoi(capacite(vehicule));
+    int conso = atoi(consommation(vehicule));
+    int autonomie = capa/conso; 
     int depart = n-1;
     int arrivee = n;
     int nombreSommets = n;
@@ -36,14 +36,14 @@ int* dijkstra(int lat1, int long1, int lat2, int long2, char* vehicule) {
     while (sommetActuel != arrivee) {
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
         float* adjacents = getTransitions(grapheDjikstra, sommetActuel);                // On parcourt tous les sommets adjacents au sommet actuel
-        for (i = 0; i < n-1; i++) {
+        for (i = 0; i < n; i++) {
             int sommetAdjacent = adjacents[i];
             if (visites[sommetAdjacent] == 1) {           // On vérifie si le sommet adjacent n'a pas déjà été visité
                 continue;
             }
 
-            int poids = getPoids(grapheDjikstra, depart, arrivee);      // On vérifie que la distance peut être parcourue
-            if (autonomie < poids) {
+            int distanceTransition = getPoids(grapheDjikstra, sommetActuel, sommetAdjacent);      // On vérifie que la distance peut être parcourue
+            if (autonomie < distanceTransition) {
                 continue;
             }
             
@@ -67,7 +67,7 @@ int* dijkstra(int lat1, int long1, int lat2, int long2, char* vehicule) {
         }
         
         distanceRetenue = distances[sommetActuel];    //on maj la distance retenue (dernière colonne du tableau)
-        autonomie = capacite;
+        autonomie = capa;
     }
     
     int chemin[nombreSommets];      // Affichage chemin le plus court
@@ -80,6 +80,13 @@ int* dijkstra(int lat1, int long1, int lat2, int long2, char* vehicule) {
     printf("Le chemin le plus court est donc : ");
     for (i = nombreSommetsChemin-1; i >= 0; i--) {
         printf("%d ", chemin[i]);
+    }
+    printf("\n");
+
+    int distanceTotale = 0;
+    printf("Le trajet fait : ");
+    for (i = nombreSommetsChemin; i >= 1; i--) {
+        distanceTotale += distanceTotale + getPoids(grapheDjikstra, chemin[i], chemin[i-1]);
     }
     return 0;
 } 
