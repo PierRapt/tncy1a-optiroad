@@ -9,8 +9,13 @@
 #define __GRAPHE_H__
 
 typedef struct voiture {
-    int* capacite;
-    int* consommation;
+    char* nom;
+    int* capa;
+    int* conso;
+    char* nport;
+    char* nportrap;
+    int* vchar;
+    int* vchargerap;
 } voiture;
 
 
