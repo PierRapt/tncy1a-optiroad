@@ -64,7 +64,7 @@ char* consommation(int i){
 
     fclose(fp);
     return NULL;
-};
+}
 
 char* capacite(int i){
     char *filename = "../donnees_vehicules.json";
@@ -95,7 +95,7 @@ char* capacite(int i){
 
     fclose(fp);
     return NULL;
-};
+}
 
 char* nomPort(int i){
     char *filename = "../donnees_vehicules.json";
@@ -126,7 +126,7 @@ char* nomPort(int i){
 
     fclose(fp);
     return NULL;
-};
+}
 
 char* nomPortRapide(int i){
     char *filename = "../donnees_vehicules.json";
@@ -157,7 +157,7 @@ char* nomPortRapide(int i){
 
     fclose(fp);
     return NULL;
-};
+}
 
 char* vCharge(int i){
     char *filename = "../donnees_vehicules.json";
@@ -188,7 +188,7 @@ char* vCharge(int i){
 
     fclose(fp);
     return NULL;
-};
+}
 
 char* vChargeRapide(int i){
     char *filename = "../donnees_vehicules.json";
@@ -219,4 +219,4 @@ char* vChargeRapide(int i){
 
     fclose(fp);
     return NULL;
-};
+}

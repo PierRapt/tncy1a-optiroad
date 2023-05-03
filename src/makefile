@@ -3,10 +3,16 @@ CFLAGS=-std=c99 -Wall -Wextra -pedantic -fdiagnostics-color=always
 CFLAGS+=-O0 -g3 -fsanitize=address -fno-omit-frame-pointer -fno-optimize-sibling-calls
 LDFLAGS+=-fsanitize=address
 
-ALL_EXECUTABLES=graphe_test graphe_functions_tests stationjsonTest
+ALL_EXECUTABLES=graphe_test graphe_functions_tests stationjsonTest vehiculejsonTest
 
 
 all: $(ALL_EXECUTABLES)
+
+vehiculejsonTest : vehiculejsonTest.o vehiculejson.o
+
+vehiculejsonTest.o : vehiculejsonTest.c vehiculejson.h
+
+vehiculejson.o : vehiculejson.c vehiculejson.h
 
 stationjsonTest : stationjsonTest.o stationjson.o
 

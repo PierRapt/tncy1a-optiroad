@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <math.h>
 #include "graphe.h"
-#include "stationjson.h"
 
 // calcule la distance entre deux points du graphe
 float calcPoids(float lat1, float long1, float lat2, float long2){
@@ -14,10 +13,9 @@ float calcPoids(float lat1, float long1, float lat2, float long2){
     return(val);
 }
 
-graphe* graphePPII(){
+graphe* graphePPII(char** tab_stations){
     printf("Start graph creation...\n\n");
     graphe* g=grapheInit();
-    char** tab_stations=tableauStations();
     float lat1; float lat2; float long1; float long2;
     float poids;
     int part=n/100;//on partitionne pour avoir des pourcentages d'avancement
@@ -40,7 +38,6 @@ graphe* graphePPII(){
             ajoutTransition(g, i, j, poids);//on cree toutes tes transitions possibles
             }
     }
-    freetab(tab_stations);
     printf("Graph created\n");
     return (g);
 }
