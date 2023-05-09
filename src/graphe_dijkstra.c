@@ -1,13 +1,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
+#include <string.h>
 #include "graphe.h"
 #include "vehiculejson.h"
 
+int vitesse_charge(char** tab_stations, int indice, voiture* voiture);
 
-int* dijkstra(float lat1, float long1, float lat2, float long2, int vehicule) {
-    graphe* grapheDjikstra = graphePPII(); //Initialiser le graphe 
-    printf("Créé");
+int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture);
+
+int* dijkstra(int lat1, int long1, int lat2, int long2, int vehicule) {
+    char** tab_stations=tableauStations();
+    graphe* grapheDjikstra = graphePPII(tab_stations); //Initialiser le graphe 
     ajoutSommet(grapheDjikstra, lat1, long1);
     ajoutSommet(grapheDjikstra, lat2, long2);
     printf("Ajoutés");
@@ -51,6 +55,17 @@ int* dijkstra(float lat1, float long1, float lat2, float long2, int vehicule) {
                 continue;
             }
             
+            int v_charge=vitesse_charge(tab_stations, i, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
+            if(v_charge==0){//si la station n'a pas de prise compatible, on n'y va pas
+                continue;
+            }
+            if(voiture->capa/voiture->conso-voiture->autonomie<v_charge*1200){//si l'utilisateur peut avoir une charge complete en moins de 20min, c'est bon
+                voiture->autonomie=voiture->capa/voiture->conso;
+            }
+            else{//sinon il charge 20min et s'en va
+                voiture->autonomie+=v_charge*1200;
+            }
+
             distanceRetenue = distances[sommetActuel] + distanceTransition;   // On calcule la nouvelle distance
             if (distanceRetenue < distances[sommetAdjacent]) {
                 distances[sommetAdjacent] = distanceRetenue;
@@ -92,8 +107,97 @@ int* dijkstra(float lat1, float long1, float lat2, float long2, int vehicule) {
     for (i = nombreSommetsChemin; i >= 1; i--) {
         distanceTotale += distanceTotale + getPoids(grapheDjikstra, chemin[i], chemin[i-1]);
     }
+    freetab(tab_stations);
     return 0;
 } 
+
+//on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
+int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
+    if (strcasecmp(voiture->nportrap, "ccs")){//quel port de charge rapide a la voiture
+        if(priseCCS(indice, tab_stations)){//est ce que la station a ce type de prise
+            return(voiture->vchargerap);
+        }
+        else{//sinon regarde le type de charge normal
+            return(vitesse_charge(tab_stations, indice, voiture));
+        }
+    }
+    if (strcasecmp(voiture->nportrap, "type 2")){
+        if(prise2(indice, tab_stations)){
+            return(voiture->vchargerap);
+        }
+        else{
+            return(vitesse_charge(tab_stations, indice, voiture));
+        }
+    }
+    if (strcasecmp(voiture->nportrap, "ef")){
+        if(priseEF(indice, tab_stations)){
+            return(voiture->vchargerap);
+        }
+        else{
+            return(vitesse_charge(tab_stations, indice, voiture));
+        }
+    }
+    if (strcasecmp(voiture->nportrap, "chademo")){
+        if(priseChademo(indice, tab_stations)){
+            return(voiture->vchargerap);
+        }
+        else{
+            return(vitesse_charge(tab_stations, indice, voiture));
+        }
+    }
+    else{
+        if(priseAutre(indice, tab_stations)){
+            return(voiture->vchargerap);
+        }
+        else{
+            return(vitesse_charge(tab_stations, indice, voiture));
+        }
+    }
+}
+
+//on récupère la vitesse de recharge que va avoir la voiture avec la station
+int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
+    if (strcasecmp(voiture->nport, "ccs")){//quel port de charge rapide a la voiture
+        if(priseCCS(indice, tab_stations)){//est ce que la station a ce type de prise
+            return(voiture->vchar);
+        }
+        else{
+            return(0);//si la station n'a pas non plus le type de charge normal de la voiture, on ne peut pas aller à cette station
+        }
+    }
+    if (strcasecmp(voiture->nport, "type 2")){
+        if(prise2(indice, tab_stations)){
+            return(voiture->vchar);
+        }
+        else{
+            return(0);
+        }
+    }
+    if (strcasecmp(voiture->nport, "ef")){
+        if(priseEF(indice, tab_stations)){
+            return(voiture->vchar);
+        }
+        else{
+            return(0);
+        }
+    }
+    if (strcasecmp(voiture->nport, "chademo")){
+        if(priseChademo(indice, tab_stations)){
+            return(voiture->vchar);
+        }
+        else{
+            return(0);
+        }
+    }
+    if (strcasecmp(voiture->nport, "autre")){
+        if(priseAutre(indice, tab_stations)){
+            return(voiture->vchar);
+        }
+        else{
+            return(0);
+        }
+    }
+}
 
 int main() {
     dijkstra(45.421625, -0.419730, 50.236216, 2.702311, 1);

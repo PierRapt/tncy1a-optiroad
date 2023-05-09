@@ -4,26 +4,19 @@
 #include "stationjson.h"
 
 int main() {
-    int i = 42;
-    char* nom = nomStation(i);
-    char* longi = longitude(i);
-    char* lati = latitude(i);
-    char* pdc = nbpdc(i);
-    char* ef = priseEF(i);
-    char* t2 = prise2(i);
-    char* ccs = priseCCS(i);
-    char* chad = priseChademo(i);
-    char* autre = priseAutre(i);
-    printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s", nom, longi, lati, pdc, ef, t2, ccs, chad, autre);
-    free(nom);
-    free(longi);
-    free(lati);
-    free(pdc);
-    free(ef);
-    free(t2);
-    free(ccs);
-    free(chad);
-    free(autre);
+    char** tab = tableauStations();
+    int i = 45;
+    char* name = nomStation(i, tab);
+    char* pdc = nbpdc(i, tab);
+    char* ef = priseEF(i, tab);
+    char* t2 = prise2(i, tab);
+    char* ccs = priseCCS(i, tab);
+    char* chad = priseChademo(i, tab);
+    char* autre = priseAutre(i, tab);
+    char* longi = longitude(i, tab);
+    char* lati = latitude(i, tab);
+    printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n", name, pdc, ef, t2, ccs, chad, autre, longi, lati);
+    freetab(tab);
     return 0;
 }
 
