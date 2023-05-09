@@ -2,15 +2,18 @@
 #include <stdlib.h>
 #include <limits.h>
 #include "graphe.h"
+#include "vehiculejson.h"
 
 
-
-int* dijkstra(int lat1, int long1, int lat2, int long2, int vehicule) {
+int* dijkstra(float lat1, float long1, float lat2, float long2, int vehicule) {
     graphe* grapheDjikstra = graphePPII(); //Initialiser le graphe 
+    printf("Créé");
     ajoutSommet(grapheDjikstra, lat1, long1);
     ajoutSommet(grapheDjikstra, lat2, long2);
+    printf("Ajoutés");
     int capa = atoi(capacite(vehicule));
     int conso = atoi(consommation(vehicule));
+    printf("Convertis");
     int autonomie = capa/conso; 
     int depart = n-1;
     int arrivee = n;
@@ -34,6 +37,7 @@ int* dijkstra(int lat1, int long1, int lat2, int long2, int vehicule) {
     sommetActuel = depart;
     
     while (sommetActuel != arrivee) {
+        printf("\n test");
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
         float* adjacents = getTransitions(grapheDjikstra, sommetActuel);                // On parcourt tous les sommets adjacents au sommet actuel
         for (i = 0; i < n; i++) {
@@ -91,4 +95,6 @@ int* dijkstra(int lat1, int long1, int lat2, int long2, int vehicule) {
     return 0;
 } 
 
-    
+int main() {
+    dijkstra(45.421625, -0.419730, 50.236216, 2.702311, 1);
+}
