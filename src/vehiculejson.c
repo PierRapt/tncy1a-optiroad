@@ -4,6 +4,18 @@
 
 #include "vehiculejson.h"
 
+voiture* newVoiture(int i){
+    voiture* voiture = malloc(sizeof(voiture)+3*100*sizeof(char));
+    voiture->nom = nomVehicule(1);
+    voiture->capa = atoi(capacite(1));
+    voiture->conso = atoi(consommation(1));
+    voiture-> nport = nomPort(1);
+    voiture->nportrap = nomPortRapide(1);
+    voiture->vchar = atoi(vCharge(i));
+    voiture->vchargerap = atoi(vChargeRapide(i));
+    return voiture;
+}
+
 char* nomVehicule(int i) {
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
