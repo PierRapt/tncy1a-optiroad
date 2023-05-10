@@ -36,6 +36,10 @@ graphe_functions_tests.o : graphe_functions_tests.c
 
 graphe_functions.o : graphe_functions.c graphe_functions.h
 
+graphe_dijkstra.o: graphe_dijkstra.c graphe.h vehiculejson.h stationjson.h graphe_functions.h 
+
+graphe_dijkstra: graphe_dijkstra.o graphe.o vehiculejson.o stationjson.o graphe_functions.o
+
 clean: 
 	rm -f *.o ${ALL_EXECUTABLES}
 
