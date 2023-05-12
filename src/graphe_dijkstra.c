@@ -20,8 +20,8 @@ int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voi
     printf("Convertis");
     int capa = voiture->capa;
     int autonomie = (voiture->capa/ voiture->conso*(1-(Valeur_charge_min/100))); 
-    int depart = n-1;
-    int arrivee = n;
+    int depart = n-2;
+    int arrivee = n-1;
     int nombreSommets = n;
     int distances[nombreSommets];  //stocke la distance entre le sommet de départ et tous les sommets
     int visites[nombreSommets];  //stocke les sommets visités
@@ -46,7 +46,8 @@ int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voi
                 continue;
             }
 
-            int distanceTransition = getPoids(grapheDjikstra, sommetActuel, sommetAdjacent);      // On vérifie que la distance peut être parcourue
+            int distanceTransition = getPoids(grapheDjikstra, sommetActuel, sommetAdjacent); 
+            printf("%i,%i\n", autonomie, distanceTransition);     // On vérifie que la distance peut être parcourue
             if (autonomie < distanceTransition) {
                 continue;
             }
@@ -93,7 +94,7 @@ int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voi
     }
     
     printf("Le chemin le plus court est donc : ");
-    for (int                        i = nombreSommetsChemin-1; i >= 0; i--) {
+    for (int i = nombreSommetsChemin-1; i >= 0; i--) {
         printf("%d ", chemin[i]);
     }
     printf("\n");
@@ -103,7 +104,10 @@ int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voi
     for (int i = nombreSommetsChemin; i >= 1; i--) {
         distanceTotale += distanceTotale + getPoids(grapheDjikstra, chemin[i], chemin[i-1]);
     }
+    printf("%f\n", getPoids(grapheDjikstra, chemin[depart], chemin[arrivee]));
+    printf("%i\n", distanceTotale);
     freetab(tab_stations);
+    supprGraphe(grapheDjikstra);
     return 0;
 } 
 
@@ -213,6 +217,6 @@ int conversion(char* str){
 
 int main() {
     voiture* Tesla = newVoiture(1);
-    dijkstra(48.672690, 6.135134, 48.678358, 6.188521, Tesla, 20);
-    free(Tesla);
+    dijkstra(48.821935, 2.344378, 48.678358, 6.188521, Tesla, 20);
+    free_voiture(Tesla);
 }
