@@ -5,16 +5,25 @@
 #include "vehiculejson.h"
 
 voiture* newVoiture(int i){
-    voiture* voiture = malloc(sizeof(voiture)+3*100*sizeof(char));
-    voiture->nom = nomVehicule(1);
-    voiture->capa = atoi(capacite(1));
-    voiture->conso = atoi(consommation(1));
-    voiture-> nport = nomPort(1);
-    voiture->nportrap = nomPortRapide(1);
-    voiture->vchar = atoi(vCharge(i));
-    voiture->vchargerap = atoi(vChargeRapide(i));
-    return voiture;
+    voiture* vehicule = malloc(sizeof(voiture)+3*100*sizeof(char));
+    vehicule->nom = nomVehicule(1);
+    vehicule->capa = capacite(1);
+    vehicule->conso = consommation(1);
+    vehicule-> nport = nomPort(1);
+    vehicule->nportrap = nomPortRapide(1);
+    vehicule->vchar = vCharge(i);
+    vehicule->vchargerap = vChargeRapide(i);
+    return vehicule;
 }
+
+void free_voiture(voiture* vehicule) {
+    free(vehicule->nom);
+    free(vehicule->nport);
+    free(vehicule->nportrap);
+    free(vehicule);
+}
+
+
 
 char* nomVehicule(int i) {
     char *filename = "../donnees_vehicules.json";
@@ -47,7 +56,7 @@ char* nomVehicule(int i) {
     return NULL;
 }
 
-char* consommation(int i){
+int consommation(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -69,16 +78,16 @@ char* consommation(int i){
                 strncpy(name, name_start + 3, name_length);
                 name[name_length] = '\0';
                 fclose(fp);
-                return name;
+                return atoi(name);
             }
         }
     }
 
     fclose(fp);
-    return NULL;
+    return -1;
 }
 
-char* capacite(int i){
+int capacite(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -100,13 +109,13 @@ char* capacite(int i){
                 strncpy(name, name_start + 3, name_length);
                 name[name_length] = '\0';
                 fclose(fp);
-                return name;
+                return atoi(name);
             }
         }
     }
 
     fclose(fp);
-    return NULL;
+    return -1;
 }
 
 char* nomPort(int i){
@@ -171,7 +180,7 @@ char* nomPortRapide(int i){
     return NULL;
 }
 
-char* vCharge(int i){
+int vCharge(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -193,16 +202,16 @@ char* vCharge(int i){
                 strncpy(name, name_start + 3, name_length);
                 name[name_length] = '\0';
                 fclose(fp);
-                return name;
+                return atoi(name);
             }
         }
     }
 
     fclose(fp);
-    return NULL;
+    return -1;
 }
 
-char* vChargeRapide(int i){
+int vChargeRapide(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -224,11 +233,11 @@ char* vChargeRapide(int i){
                 strncpy(name, name_start + 3, name_length);
                 name[name_length] = '\0';
                 fclose(fp);
-                return name;
+                return atoi(name);
             }
         }
     }
 
     fclose(fp);
-    return NULL;
+    return -1;
 }

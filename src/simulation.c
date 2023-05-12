@@ -7,6 +7,7 @@ int generVehicule(int i) {
     while (compteur<i) {
         val=rand()%302;
         tab[i]=val;
+        compteur+=1;
     }
     return *tab;
 }

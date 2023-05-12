@@ -15,19 +15,21 @@ typedef struct voiture {
 
 voiture* newVoiture(int i);//cree une voiture /!\ne pas oublier de free!!
 
+void free_voiture(voiture* voiture);
+
 char* nomVehicule(int i);
 
-char* consommation(int i);
+int consommation(int i);
 
-char* capacite(int i);
+int capacite(int i);
 
 char* nomPort(int i);
 
 char* nomPortRapide(int i);
 
-char* vCharge(int i);
+int vCharge(int i);
 
-char* vChargeRapide(int i);
+int vChargeRapide(int i);
 
 int main();
 
