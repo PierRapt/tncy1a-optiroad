@@ -13,7 +13,7 @@
 
 float calcPoids(float lat1, float long1, float lat2, float long2); // calcule la distance entre deux points du graphe au mètre près 
 
-graphe* graphePPII();
+graphe* graphePPII(char** tab_stations);
 //N'oubliez pas de faire un supprGraphe !!!!
 
 #endif

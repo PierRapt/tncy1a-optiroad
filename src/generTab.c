@@ -1,7 +1,7 @@
 #include <stdlib.h>
 
-int generVehicule(int i) {
-    int tab[i];
+int* generVehicule(int i) {
+    int* tab = malloc(sizeof(int)*i);
     int val=0;
     int compteur=0;
     while (compteur<i) {
@@ -9,11 +9,11 @@ int generVehicule(int i) {
         tab[compteur]=val;
         compteur+=1;
     }
-    return *tab;
+    return tab;
 }
 
-int generStationDepart(int i) {
-    int tabDepart[i];
+int* generStationDepart(int i) {
+    int* tabDepart = malloc(sizeof(int)*i);
     int val=0;
     int compteur=0;
     while (compteur<i) {
@@ -21,11 +21,11 @@ int generStationDepart(int i) {
         tabDepart[compteur]=val;
         compteur+=1;
     }
-    return *tabDepart;
+    return tabDepart;
 }
 
-int generStationArrivee(int i, int tabDepart[]) {
-    int tabArrivee[i];
+int* generStationArrivee(int i, int tabDepart[]) {
+    int* tabArrivee = malloc(sizeof(int)*i);
     int val=0;
     int compteur=0;
     while (compteur<i) {
@@ -36,5 +36,9 @@ int generStationArrivee(int i, int tabDepart[]) {
         tabArrivee[compteur]=val;
         compteur+=1;
     }
-    return *tabArrivee;
+    return tabArrivee;
+}
+
+void free_tab(int* tab){
+    free(tab);
 }

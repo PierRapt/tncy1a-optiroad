@@ -3,13 +3,7 @@
 #include <limits.h>
 #include <string.h>
 #include "graphe.h"
-#include "vehiculejson.h"
-
-int vitesse_charge(char** tab_stations, int indice, voiture* voiture);
-
-int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture);
-
-int conversion(char*);
+#include "graphe_dijkstra.h"
 
 int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voiture, int Valeur_charge_min) {
     char** tab_stations=tableauStations(); //initialiser le graphe
@@ -211,10 +205,4 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
 int conversion(char* str){
     int num = atoi(str);
     return num;
-}
-
-int main() {
-    voiture* Tesla = newVoiture(1);
-    dijkstra(45.421625, -0.419730, 50.236216, 2.702311, Tesla, 20);
-    free(Tesla);
 }
