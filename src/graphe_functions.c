@@ -41,6 +41,10 @@ graphe* grapheInit(){
 
 //retourne la latitude du sommet
 float getGrapheLatitude(graphe* g, long sommet){
+    if (sommet>n){
+        printf("id %ld>%lld\n",sommet,n);
+        return(0);
+    }
     long id=idSommet(sommet);//calcule la position du sommet dans le graphe
     if (id<ng1){
         return(g->s1[id]);
@@ -52,6 +56,10 @@ float getGrapheLatitude(graphe* g, long sommet){
 
 //retourne la latitude du sommet
 float getGrapheLongitude(graphe* g, long sommet){
+    if (sommet>n){
+        printf("id %ld>%lld\n",sommet,n);
+        return(0);
+    }
     long id=idSommet(sommet)+1;//calcule la position du sommet dans le graphe
     if (id<ng1){
         return(g->s1[id]);
@@ -63,6 +71,10 @@ float getGrapheLongitude(graphe* g, long sommet){
 
 //retourne le poids d'une transition donnée
 float getPoids(graphe* g, long sommet1, long sommet2){
+    if (sommet1>n || sommet2>n){
+        printf("id %ld,%ld>%lld\n",sommet1,sommet2,n);
+        return(0);
+    }
     long sommetMax; long sommetMin;
     if (sommet1==sommet2){
         return(-1);
@@ -86,6 +98,10 @@ float getPoids(graphe* g, long sommet1, long sommet2){
 
 //retourne le tableau des transitions du sommet
 float* getTransitions(graphe* g, long sommet){
+    if (sommet>n){
+        printf("id %ld>%lld\n",sommet,n);
+        return(0);
+    }
     float* list=malloc(n*sizeof(float));//on cree le tableau
     for(int i=0; i<n; i++){
         list[i]=getPoids(g, sommet,i);//on remplit le tableau
@@ -114,100 +130,125 @@ void ajoutSommet(graphe* g, float latitude, float longitude){
     while(getGrapheLatitude(g, c)!=-1 && c<n){//on cherche le premier sommet vide
         c++;
     }
-    long id=idSommet(c);//calcule la position du sommet dans le graphe
-    if (id<ng1){
-        g->s1[id]=latitude;
+    if (c>n){
+        printf("id %ld>%lld\n",c,n);
     }
     else{
-        g->s2[id-ng1]=latitude;
-    }
-    id++;
-    if (id<ng1){
-        g->s1[id]=longitude;
-    }
-    else{
-        g->s2[id-ng1]=longitude;
+        long id=idSommet(c);//calcule la position du sommet dans le graphe
+        if (id<ng1){
+            g->s1[id]=latitude;
+        }
+        else{
+            g->s2[id-ng1]=latitude;
+        }
+        id++;
+        if (id<ng1){
+            g->s1[id]=longitude;
+        }
+        else{
+            g->s2[id-ng1]=longitude;
+        }
     }
 }
 
 //ajoute un sommet au graphe avec indice
-void ajoutSommetNum(graphe* g, int num, float latitude, float longitude){
-    long id=idSommet(num);//calcule la position du sommet dans le graphe
-    if (id<ng1){
-        g->s1[id]=latitude;
+void ajoutSommetNum(graphe* g, long num, float latitude, float longitude){
+    if (num>n){
+        printf("id %ld>%lld\n",num,n);
     }
     else{
-        g->s2[id-ng1]=latitude;
-    }
-    id++;
-    if (id<ng1){
-        g->s1[id]=longitude;
-    }
-    else{
-        g->s2[id-ng1]=longitude;
+        long id=idSommet(num);//calcule la position du sommet dans le graphe
+        if (id<ng1){
+            g->s1[id]=latitude;
+        }
+        else{
+            g->s2[id-ng1]=latitude;
+        }
+        id++;
+        if (id<ng1){
+            g->s1[id]=longitude;
+        }
+        else{
+            g->s2[id-ng1]=longitude;
+        }
     }
 }
 
 //ajoute une transition au graphe
 void ajoutTransition(graphe* g, long sommet1, long sommet2, int poids){
-    long sommetMax; long sommetMin;
-    if(sommet1<=sommet2){//seul un des deux sommet a le poids de la transition
-        sommetMax=sommet2;
-        sommetMin=sommet1;
+    if (sommet1>n || sommet2>n){
+        printf("id %ld,%ld>%lld\n",sommet1,sommet2,n);
     }
     else{
-        sommetMax=sommet1;
-        sommetMin=sommet2;
-    }
-    long id=idSommet(sommetMax)+2+sommetMin;//calcule la position du sommet dans le graphe
-    if (id<ng1){
-        g->s1[id]=poids;
-    }
-    else{
-        g->s2[id-ng1]=poids;
+        long sommetMax; long sommetMin;
+        if(sommet1<=sommet2){//seul un des deux sommet a le poids de la transition
+            sommetMax=sommet2;
+            sommetMin=sommet1;
+        }
+        else{
+            sommetMax=sommet1;
+            sommetMin=sommet2;
+        }
+        long id=idSommet(sommetMax)+2+sommetMin;//calcule la position du sommet dans le graphe
+        if (id<ng1){
+            g->s1[id]=poids;
+        }
+        else{
+            g->s2[id-ng1]=poids;
+        }
     }
 }
 
 //supprime une transition au graphe
 void supprTransition(graphe* g, long sommet1, long sommet2){
-    long sommetMax; long sommetMin;
-    if(sommet1<=sommet2){//seul un des deux sommet a le poids de la transition
-        sommetMax=sommet2;
-        sommetMin=sommet1;
+    if (sommet1>n || sommet2>n){
+        printf("id %ld,%ld>%lld\n",sommet1,sommet2,n);
     }
     else{
-        sommetMax=sommet1;
-        sommetMin=sommet2;
-    }
-    long id=idSommet(sommetMax)+2+sommetMin;//calcule la position du sommet dans le graphe
-    if (id<ng1){
-        g->s1[id]=-1;
-    }
-    else{
-        g->s2[id-ng1]=-1;
+        long sommetMax; long sommetMin;
+        if(sommet1<=sommet2){//seul un des deux sommet a le poids de la transition
+            sommetMax=sommet2;
+            sommetMin=sommet1;
+        }
+        else{
+            sommetMax=sommet1;
+            sommetMin=sommet2;
+        }
+        long id=idSommet(sommetMax)+2+sommetMin;//calcule la position du sommet dans le graphe
+        if (id<ng1){
+            g->s1[id]=-1;
+        }
+        else{
+            g->s2[id-ng1]=-1;
+        }
     }
 }
 
 // supprime un sommet au graphe  et toutes les transitions assosciées
 void supprSommet(graphe* g, long sommet){
-    long id=idSommet(sommet);//calcule la position du sommet dans le graphe
-    for (long i=0; i<sommet; i++){//on supprime toutes les transitions du sommet
-        if (id+2+i<ng1){
-            if(g->s1[id+2+i]!=-1){
-                supprTransition(g, sommet, i);
-            }
-        }
-        else{
-            if(g->s2[id+2+i-ng1]!=-1){
-                supprTransition(g, sommet, i);
-            }
-        }
-    }//on supprime le sommet
-    if (id<ng1){
-        g->s1[id]=-1;
+    if (sommet>n){
+        printf("id %ld>%lld\n",sommet,n);
     }
     else{
-        g->s2[id-ng1]=-1;
+        long id=idSommet(sommet);//calcule la position du sommet dans le graphe
+        for (long i=0; i<sommet; i++){//on supprime toutes les transitions du sommet
+            if (id+2+i<ng1){
+                if(g->s1[id+2+i]!=-1){
+                    supprTransition(g, sommet, i);
+                }
+            }
+            else{
+                if(g->s2[id+2+i-ng1]!=-1){
+                    supprTransition(g, sommet, i);
+                }
+            }
+        }//on supprime le sommet
+        if (id<ng1){
+            g->s1[id]=-1;
+        }
+        else{
+            g->s2[id-ng1]=-1;
+        }
     }
 }
 
