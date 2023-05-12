@@ -39,11 +39,9 @@ int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voi
     sommetActuel = depart;
     
     while (sommetActuel != arrivee) {
-        printf("\n test");
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
-        float* adjacents = getTransitions(grapheDjikstra, sommetActuel);                // On parcourt tous les sommets adjacents au sommet actuel
         for (int i = 0; i < n; i++) {
-            int sommetAdjacent = adjacents[i];
+            int sommetAdjacent = i;
             if (visites[sommetAdjacent] == 1) {           // On vérifie si le sommet adjacent n'a pas déjà été visité
                 continue;
             }
@@ -215,6 +213,6 @@ int conversion(char* str){
 
 int main() {
     voiture* Tesla = newVoiture(1);
-    dijkstra(45.421625, -0.419730, 50.236216, 2.702311, Tesla, 20);
+    dijkstra(48.672690, 6.135134, 48.678358, 6.188521, Tesla, 20);
     free(Tesla);
 }
