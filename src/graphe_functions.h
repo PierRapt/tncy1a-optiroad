@@ -13,6 +13,7 @@ typedef struct graphe {
 
 graphe* grapheInit(); //creer un graphe vide /!\ne pas oublier de supprGraphe() après!!
 
+float calcPoids(float lat1, float long1, float lat2, float long2); // calcule la distance entre deux points du graphe au mètre près 
 float getGrapheLatitude(graphe* g, long sommet); // retourne la latitude du sommet
 float getGrapheLongitude(graphe* g, long sommet); //retourne la latitude du sommet
 float getPoids(graphe* g, long sommet1, long sommet2); //retourne le poids d'une transition donnée
