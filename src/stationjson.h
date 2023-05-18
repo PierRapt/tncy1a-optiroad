@@ -37,4 +37,7 @@ char* latitude(int i, char** tableau);
 
 void freetab(char** tableau);
 
+bool appartient(char** tableau, char* name, int count);
+
+char** tableauSansDoublons(char** tableauStations);
 #endif
