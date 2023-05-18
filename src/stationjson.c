@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 
 #include "stationjson.h"
 
@@ -9,7 +10,7 @@ char** tableauStations() {
     FILE *fp = fopen(filename, "r");
     char line[1000];
     int count = 0;
-    char** tableau = malloc(55803*9*sizeof(char*)); 
+    char** tableau = malloc(488187*sizeof(char*)); 
 
     if (fp == NULL) {
         printf("Erreur lors de l'ouverture du fichier %s\n", filename);
@@ -24,17 +25,10 @@ char** tableauStations() {
             char *name = malloc(name_length + 1);
             strncpy(name, name_start + 3, name_length);
             name[name_length] = '\0';
-            int taille_tab = sizeof(tableau);
-            for (int i = 0; i < taille_tab +1; i++) {
-                if (strcmp(name,tableau[i])) {
-                    continue;
-                }
-            }
             tableau[count]=name;
             count++;
         }
-    
-    
+
         if (strstr(line, "\"nbre_pdc\"")) {
             char *pdc_start = strstr(line, ":");
             char *pdc_end = strstr(pdc_start, "\",");
@@ -124,9 +118,39 @@ char** tableauStations() {
             count++;
         }
     }
-    printf("%i", count);
+    printf("%d\n", count);
     return tableau;
 }
+
+char** tableauSansDoublons(char** tableauStations){
+    char** vraiTableau = malloc(488187*sizeof(char*)); //oui bon c'est temporaire
+    int compteur = 9;
+    bool flag = false;
+    for(int i=0; i< 488187;i++){
+        vraiTableau[i]="Walibi";
+    }
+    for(int i=0; i<9; i++){
+        vraiTableau[i]=tableauStations[i];
+    }
+    for(int i=0; i < 488187; i=i+9){
+        for(int j=0; j < compteur; j=j+9){
+            if((strcmp(tableauStations[i],vraiTableau[j])==1)&&(strcmp(tableauStations[i+8],vraiTableau[j+8])==1)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==1)&&(strcmp(tableauStations[i+1],vraiTableau[j+1])==1)){ //&&&&&&&&&&&&
+                flag = true;
+            }
+        }
+        if(flag==false){
+            for(int k = 0; k<9; k++){
+            vraiTableau[compteur+k]=tableauStations[i+k];
+            } 
+            compteur=compteur+9;  
+        }
+        flag = false;
+        
+    }
+    printf("%i\n",compteur);
+    return vraiTableau;
+}
+
 
 char* nomStation(int i, char** tableau) {
     if (i==0) {
@@ -200,9 +224,18 @@ char* latitude(int i, char** tableau) {
 }
 
 void freetab(char** tableau) {
-    for (int i=0; i<55803*9; i++){
+    for (int i=0; i<488187; i++){
         free(tableau[i]);
     }
     free(tableau);
+}
+
+bool appartient(char** tableau, char* name, int count){
+    for(int i = 0; i <count/9; i++){
+        if(strcmp(name,tableau[9*i])){
+            return true;
+        }
+    }
+    return false;
 }
 
