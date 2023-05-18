@@ -26,7 +26,7 @@ char** tableauStations() {
             name[name_length] = '\0';
             int taille_tab = sizeof(tableau);
             for (int i = 0; i < taille_tab +1; i++) {
-                if (name == tableau[i]) {
+                if (strcmp(name,tableau[i])) {
                     continue;
                 }
             }
