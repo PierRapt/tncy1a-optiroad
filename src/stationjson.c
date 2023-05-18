@@ -24,12 +24,6 @@ char** tableauStations() {
             char *name = malloc(name_length + 1);
             strncpy(name, name_start + 3, name_length);
             name[name_length] = '\0';
-            int taille_tab = sizeof(tableau);
-            for (int i = 0; i < taille_tab +1; i++) {
-                if (strcmp(name,tableau[i])) {
-                    continue;
-                }
-            }
             tableau[count]=name;
             count++;
         }
