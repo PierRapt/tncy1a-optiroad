@@ -14,7 +14,7 @@ typedef struct cheminDijkstra {
     int cheminLongueur;
 } cheminDijkstra;
 
-int* dijkstra(float lat1, float long1, float lat2, float long2, voiture* voiture, int valeur_charge_min);
+int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeur_charge_min);
 
 float getVraiPoids(sommet sommet1, sommet sommet2); //on calcule le vrai vrai poids
 
