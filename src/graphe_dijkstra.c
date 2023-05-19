@@ -6,8 +6,9 @@
 #include "graphe_dijkstra.h"
 
 int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeur_charge_min) {
-    char** tab_stations=tableauStations(); //initialiser le graphe
-    graphe* grapheDijkstra = graphePPII(tab_stations); //Initialiser le graphe 
+    char** tab_stations=tableauStations();
+    char** tab_sans_doublons=tableauSansDoublons(tab_stations);
+    graphe* grapheDijkstra = graphePPII(tab_sans_doublons); //Initialiser le graphe 
     //ajout_sommet_graphe(grapheDijkstra, n-1, lat1, long1);
     //ajout_sommet_graphe(grapheDijkstra, n, lat2, long2);
     //sommet d, a;
@@ -25,7 +26,7 @@ int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeu
     int precedent[nombreSommets];   //stocke pour chaque sommet le sommet précédent sur le chemin le plus court. Correspond au min de l'algorithme
     int sommetActuel;
     int distanceRetenue;
-    double epsilon = 0.01;
+    double epsilon = 1;
     
     for (int i = 0; i < nombreSommets; i++) {      // On initialise les tableaux
         distances[i] = INT_MAX;
@@ -54,11 +55,13 @@ int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeu
             if (autonomie < distanceTransition) {   // On vérifie que la distance peut être parcourue
                 continue;
             }
+
             
             int v_charge=vitesse_charge(tab_stations, i, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
-            if(v_charge==0){//si la station n'a pas de prise compatible, on n'y va pas
+            if(v_charge==0 && sommetAdjacent != arrivee){//si la station n'a pas de prise compatible, on n'y va pas
                 continue;
             }
+            
             if(atoi(voiture->capa)/ atoi(voiture->conso)-autonomie < v_charge*1200){//si l'utilisateur peut avoir une charge complete en moins de 20min, c'est bon
                 autonomie=atoi(voiture->capa)/ atoi(voiture->conso);
             }
@@ -70,6 +73,9 @@ int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeu
             if (distanceRetenue < distances[sommetAdjacent]) {
                 distances[sommetAdjacent] = distanceRetenue;
                 precedent[sommetAdjacent] = sommetActuel;
+                if (sommetAdjacent == arrivee){
+                    break;
+                }
             }
         }
         
@@ -98,18 +104,22 @@ int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeu
     
     printf("Le chemin le plus court est donc : ");
     for (int i = nombreSommetsChemin-1; i >= 0; i--) {
-        printf("%d ", chemin[i]);
+        printf("(%i) %s ", chemin[i], nomStation(chemin[i],tab_sans_doublons));
     }
     printf("\n");
+
 
     float distanceTotale = 0;
     printf("Le trajet fait : ");
     for (int i = 0; i < nombreSommetsChemin-1; i++) {
         distanceTotale = distanceTotale + getPoids(grapheDijkstra, chemin[i], chemin[i+1]);
+        printf("%f ", getPoids(grapheDijkstra, chemin[i], chemin[i+1]));
     }
     printf("%f\n",distanceTotale);
     printf("%f\n", getPoids(grapheDijkstra,depart,arrivee));
+    printf("%f\n", getPoids(grapheDijkstra, 748,756));
     freetab(tab_stations);
+    freetab(tab_sans_doublons);
     supprGraphe(grapheDijkstra);
     return 0;
 } 
