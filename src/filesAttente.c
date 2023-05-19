@@ -12,6 +12,7 @@ linked_list_int_t filesAttente(linked_list_int_t listStation, int nbVehicule) {
     tabDepart[nbVehicule] = generStationDepart(nbVehicule);
     int tabArrivee[nbVehicule];
     tabArrivee[nbVehicule] = generStationArrivee(nbVehicule,tabDepart);
+    
     for (int j = 0; j<nbVehicule; j++) {
         
     }

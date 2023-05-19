@@ -3,25 +3,22 @@
 #include <limits.h>
 #include <string.h>
 #include "graphe.h"
-#include "vehiculejson.h"
+#include "graphe_dijkstra.h"
 
-int vitesse_charge(char** tab_stations, int indice, voiture* voiture);
-
-int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture);
-
-int conversion(char*);
-
-int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voiture, int Valeur_charge_min) {
+int* dijkstra(float lat1, float long1, float lat2, float long2, voiture* voiture, int valeur_charge_min) {
     char** tab_stations=tableauStations(); //initialiser le graphe
-    graphe* grapheDjikstra = graphePPII(tab_stations); //Initialiser le graphe 
-    ajoutSommet(grapheDjikstra, lat1, long1);
-    ajoutSommet(grapheDjikstra, lat2, long2);
-    printf("Ajoutés");
-    printf("Convertis");
+    graphe* grapheDijkstra = graphePPII(tab_stations); //Initialiser le graphe 
+    ajoutSommet(grapheDijkstra, lat1, long1);
+    ajoutSommet(grapheDijkstra, lat2, long2);
+    //sommet d, a;
+    //d.latitude = lat1;
+    //d.longitude = long1;
+    //a.latitude = lat2;
+    //a.longitude = long2;
     int capa = voiture->capa;
-    int autonomie = (voiture->capa/ voiture->conso*(1-(Valeur_charge_min/100))); 
-    int depart = n-1;
-    int arrivee = n;
+    int autonomie = ((voiture->capa/ voiture->conso)*(1-(valeur_charge_min/100))); 
+    int depart = n-2;
+    int arrivee = n-1;
     int nombreSommets = n;
     int distances[nombreSommets];  //stocke la distance entre le sommet de départ et tous les sommets
     int visites[nombreSommets];  //stocke les sommets visités
@@ -39,17 +36,15 @@ int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voi
     sommetActuel = depart;
     
     while (sommetActuel != arrivee) {
-        printf("\n test");
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
-        float* adjacents = getTransitions(grapheDjikstra, sommetActuel);                // On parcourt tous les sommets adjacents au sommet actuel
         for (int i = 0; i < n; i++) {
-            int sommetAdjacent = adjacents[i];
+            int sommetAdjacent = i;
             if (visites[sommetAdjacent] == 1) {           // On vérifie si le sommet adjacent n'a pas déjà été visité
                 continue;
             }
 
-            int distanceTransition = getPoids(grapheDjikstra, sommetActuel, sommetAdjacent);      // On vérifie que la distance peut être parcourue
-            if (autonomie < distanceTransition) {
+            float distanceTransition = getPoids(grapheDijkstra, sommetActuel, sommetAdjacent); 
+            if (autonomie < distanceTransition) {   // On vérifie que la distance peut être parcourue
                 continue;
             }
             
@@ -95,19 +90,34 @@ int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voi
     }
     
     printf("Le chemin le plus court est donc : ");
-    for (int                        i = nombreSommetsChemin-1; i >= 0; i--) {
+    for (int i = nombreSommetsChemin-1; i >= 0; i--) {
         printf("%d ", chemin[i]);
     }
     printf("\n");
 
-    int distanceTotale = 0;
+    float distanceTotale = 0;
     printf("Le trajet fait : ");
-    for (int i = nombreSommetsChemin; i >= 1; i--) {
-        distanceTotale += distanceTotale + getPoids(grapheDjikstra, chemin[i], chemin[i-1]);
+    for (int i = 0; i < nombreSommetsChemin-1; i++) {
+        distanceTotale = distanceTotale + getPoids(grapheDijkstra, chemin[i], chemin[i+1]);
     }
+    printf("%f\n",distanceTotale);
+    printf("%f\n", calcPoids(lat1,long1,lat2,long2));
     freetab(tab_stations);
+    supprGraphe(grapheDijkstra);
     return 0;
 } 
+
+float getVraiPoids(sommet sommet1, sommet sommet2){
+    return calcPoids(getVraieLatitude(sommet1),getVraieLongitude(sommet1),getVraieLatitude(sommet1),getVraieLongitude(sommet2));
+}
+
+float getVraieLongitude(sommet sommet){
+    return sommet.latitude;
+}
+
+float getVraieLatitude(sommet sommet){
+    return sommet.longitude;
+}
 
 //on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
 int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
@@ -211,10 +221,4 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
 int conversion(char* str){
     int num = atoi(str);
     return num;
-}
-
-int main() {
-    voiture* Tesla = newVoiture(1);
-    dijkstra(45.421625, -0.419730, 50.236216, 2.702311, Tesla, 20);
-    free(Tesla);
 }

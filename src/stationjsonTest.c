@@ -5,18 +5,20 @@
 
 int main() {
     char** tab = tableauStations();
-    int i = 45;
-    char* name = nomStation(i, tab);
-    char* pdc = nbpdc(i, tab);
-    char* ef = priseEF(i, tab);
-    char* t2 = prise2(i, tab);
-    char* ccs = priseCCS(i, tab);
-    char* chad = priseChademo(i, tab);
-    char* autre = priseAutre(i, tab);
-    char* longi = longitude(i, tab);
-    char* lati = latitude(i, tab);
+    char** vraitab = tableauSansDoublons(tab);
+    int i = 6000;
+    char* name = nomStation(i, vraitab);
+    char* pdc = nbpdc(i, vraitab);
+    char* ef = priseEF(i, vraitab);
+    char* t2 = prise2(i, vraitab);
+    char* ccs = priseCCS(i, vraitab);
+    char* chad = priseChademo(i, vraitab);
+    char* autre = priseAutre(i, vraitab);
+    char* longi = longitude(i, vraitab);
+    char* lati = latitude(i, vraitab);
     printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n", name, pdc, ef, t2, ccs, chad, autre, longi, lati);
     freetab(tab);
+    freetab(vraitab);
     return 0;
 }
 
