@@ -12,7 +12,7 @@
 
 
 float calcPoids(float lat1, float long1, float lat2, float long2); // calcule la distance entre deux points du graphe au mètre près 
-
+void ajout_sommet_graphe(graphe* g, int i, float lat1, float long1);//pour ajouter des sommets dans le graphe
 graphe* graphePPII(char** tab_stations);
 //N'oubliez pas de faire un supprGraphe !!!!
 

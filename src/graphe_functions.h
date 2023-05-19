@@ -22,7 +22,7 @@ int grapheVide(graphe* g); //test si le graphe est vide
 
 void ajoutSommet(graphe* g, float latitude, float longitude); //ajoute un sommet au graphe
 void ajoutSommetNum(graphe* g, long num, float latitude, float longitude); //ajoute un sommet au graphe avec position
-void ajoutTransition(graphe* g, long sommet1, long sommet2, int poids); //ajoute une transition au graphe
+void ajoutTransition(graphe* g, long sommet1, long sommet2, float poids); //ajoute une transition au graphe
 void supprTransition(graphe* g, long sommet1, long sommet2); //supprime une transition au graphe
 void supprSommet(graphe* g, long sommet); // supprime un sommet au graphe  et toutes les transitions assosciées
 

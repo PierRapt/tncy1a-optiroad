@@ -8,8 +8,8 @@
 int* dijkstra(double lat1, double long1, double lat2, double long2, voiture* voiture, int Valeur_charge_min) {
     char** tab_stations=tableauStations(); //initialiser le graphe
     graphe* grapheDjikstra = graphePPII(tab_stations); //Initialiser le graphe 
-    ajoutSommet(grapheDjikstra, lat1, long1);
-    ajoutSommet(grapheDjikstra, lat2, long2);
+    ajout_sommet_graphe(grapheDjikstra, n-1, lat1, long1);
+    ajout_sommet_graphe(grapheDjikstra, n, lat2, long2);
     printf("Ajoutés");
     printf("Convertis");
     int capa = voiture->capa;

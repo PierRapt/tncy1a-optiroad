@@ -124,7 +124,7 @@ char** tableauStations() {
             count++;
         }
     }
-    printf("%i", count);
+    printf("%i\n", count);
     return tableau;
 }
 
