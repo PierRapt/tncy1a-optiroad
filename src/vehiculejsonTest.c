@@ -6,16 +6,20 @@
 int main() {
     int i = 69;
     char* nom = nomVehicule(i);
-    int conso = consommation(i);
-    int capa = capacite(i);
+    char* conso = consommation(i);
+    char* capa = capacite(i);
     char* nport = nomPort(i);
     char* nportrap = nomPortRapide(i);
-    int vch = vCharge(i);
-    int vchargerap = vChargeRapide(i);
-    printf("%s\n%d\n%d\n%s\n%s\n%d\n%d\n", nom, conso, capa, nport, nportrap, vch, vchargerap);
+    char* vch = vCharge(i);
+    char* vchargerap = vChargeRapide(i);
+    printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n", nom, conso, capa, nport, nportrap, vch, vchargerap);
     free(nom);
     free(nport);
     free(nportrap);
+    free(capa);
+    free(conso);
+    free(vch);
+    free(vchargerap);
     return 0;
 }
 

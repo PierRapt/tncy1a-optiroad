@@ -5,12 +5,12 @@
 
 typedef struct voiture {
     char* nom;
-    int capa;  //Wh
-    int conso; //Wh/km
+    char* capa;  //Wh
+    char* conso; //Wh/km
     char* nport;
     char* nportrap;
-    int vchar;  //km/h
-    int vchargerap; //km/h
+    char* vchar;  //km/h
+    char* vchargerap; //km/h
 } voiture;
 
 voiture* newVoiture(int i);//cree une voiture /!\ne pas oublier de free!!
@@ -19,17 +19,17 @@ void free_voiture(voiture* voiture);
 
 char* nomVehicule(int i);
 
-int consommation(int i);
+char* consommation(int i);
 
-int capacite(int i);
+char* capacite(int i);
 
 char* nomPort(int i);
 
 char* nomPortRapide(int i);
 
-int vCharge(int i);
+char* vCharge(int i);
 
-int vChargeRapide(int i);
+char* vChargeRapide(int i);
 
 int main();
 

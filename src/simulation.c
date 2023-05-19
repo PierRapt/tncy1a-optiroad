@@ -3,9 +3,9 @@
 #include "simulation.h"
 
 void simulation(int nb_vehicules){
-    int* tabIntVehicules = generVehicule(nb_vehicules);
-    int* tabStationDepart = generStationDepart(nb_vehicules);
-    int* tabStationArrivee = generStationArrivee(nb_vehicules, tabStationDepart);
+    long* tabIntVehicules = generVehicule(nb_vehicules);
+    long* tabStationDepart = generStationDepart(nb_vehicules);
+    long* tabStationArrivee = generStationArrivee(nb_vehicules, tabStationDepart);
     voiture** tabVoiture = malloc(sizeof(voiture)*nb_vehicules);
     for (int i=0; i<nb_vehicules; i++){
         tabVoiture[i]=newVoiture(tabIntVehicules[i]);
