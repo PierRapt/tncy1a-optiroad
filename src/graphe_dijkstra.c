@@ -5,11 +5,11 @@
 #include "graphe.h"
 #include "graphe_dijkstra.h"
 
-int* dijkstra(float lat1, float long1, float lat2, float long2, voiture* voiture, int valeur_charge_min) {
+int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeur_charge_min) {
     char** tab_stations=tableauStations(); //initialiser le graphe
     graphe* grapheDijkstra = graphePPII(tab_stations); //Initialiser le graphe 
-    ajoutSommet(grapheDijkstra, lat1, long1);
-    ajoutSommet(grapheDijkstra, lat2, long2);
+    //ajoutSommet(grapheDijkstra, lat1, long1);
+    //ajoutSommet(grapheDijkstra, lat2, long2);
     //sommet d, a;
     //d.latitude = lat1;
     //d.longitude = long1;
@@ -17,8 +17,8 @@ int* dijkstra(float lat1, float long1, float lat2, float long2, voiture* voiture
     //a.longitude = long2;
     int capa = voiture->capa;
     int autonomie = ((voiture->capa/ voiture->conso)*(1-(valeur_charge_min/100))); 
-    int depart = n-2;
-    int arrivee = n-1;
+    long depart = sommetDepart;
+    long arrivee = sommetArrivee;
     int nombreSommets = n;
     int distances[nombreSommets];  //stocke la distance entre le sommet de départ et tous les sommets
     int visites[nombreSommets];  //stocke les sommets visités
@@ -44,6 +44,12 @@ int* dijkstra(float lat1, float long1, float lat2, float long2, voiture* voiture
             }
 
             float distanceTransition = getPoids(grapheDijkstra, sommetActuel, sommetAdjacent); 
+
+            if (distanceTransition == 0){
+                visites[sommetAdjacent] = 1;
+                continue;
+            }
+
             if (autonomie < distanceTransition) {   // On vérifie que la distance peut être parcourue
                 continue;
             }
