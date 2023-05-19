@@ -8,8 +8,8 @@
 int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeur_charge_min) {
     char** tab_stations=tableauStations(); //initialiser le graphe
     graphe* grapheDijkstra = graphePPII(tab_stations); //Initialiser le graphe 
-    //ajoutSommet(grapheDijkstra, lat1, long1);
-    //ajoutSommet(grapheDijkstra, lat2, long2);
+    //ajout_sommet_graphe(grapheDijkstra, n-1, lat1, long1);
+    //ajout_sommet_graphe(grapheDijkstra, n, lat2, long2);
     //sommet d, a;
     //d.latitude = lat1;
     //d.longitude = long1;

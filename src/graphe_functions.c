@@ -12,24 +12,24 @@ graphe* grapheInit(){
     graphe* g=malloc(sizeof(graphe));//réserve la mémoire dans le tas
     float* g1=calloc(ng1, sizeof(float));//on coupe notre graphe en deux car malloc veux pas allouer autant de mémoire
     float* g2=calloc(ng2, sizeof(float));
-    int part=ng1/100;//on partitionne pour avoir des pourcentages d'avancement
+    int part=ng1/50;//on partitionne pour avoir des pourcentages d'avancement
     int c=1;
     for (long i=0; i<ng1; i++){//on initialise tout à -1
         g1[i]=-1;
         if (i==c*part){
+            printf("%d%% creation du graphe\n",c);//on print l'avancement
             printf("\033[1A");
-            printf("%d%%\n",c);//on print l'avancement
             c++;
         }
     }
     printf("\n");
-    part=ng2/100;
+    part=ng2/50;
     c=1;
     for (long i=0; i<ng2; i++){
         g2[i]=-1;
         if (i==c*part){
             printf("\033[1A");
-            printf("%d%%\n",c);//on print l'avancement
+            printf("%d%% creation du graphe\n",c+50);//on print l'avancement
             c++;
         }
     }
@@ -186,7 +186,7 @@ void ajoutSommetNum(graphe* g, long num, float latitude, float longitude){
 }
 
 //ajoute une transition au graphe
-void ajoutTransition(graphe* g, long sommet1, long sommet2, int poids){
+void ajoutTransition(graphe* g, long sommet1, long sommet2, float poids){
     if (sommet1>n || sommet2>n){
         printf("id %ld,%ld>%lld\n",sommet1,sommet2,n);
     }
