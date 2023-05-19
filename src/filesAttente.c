@@ -14,7 +14,8 @@ linked_list_int_t filesAttente(linked_list_int_t listStation, int nbVehicule) {
     tabArrivee[nbVehicule] = generStationArrivee(nbVehicule,*tabDepart);
     linked_list_int_t* dijkstras[nbVehicule];
     for (int j = 0; j<nbVehicule; j++) {
-        dijkstras[j]=dijkstra(*tabDepart[j], *tabArrivee[j], newVoiture(*tabVehicule[j]), 0)
+        dijkstras[j]=dijkstra(*tabDepart[j], *tabArrivee[j], newVoiture(*tabVehicule[j]), 0);
         
     }
+    
 }
