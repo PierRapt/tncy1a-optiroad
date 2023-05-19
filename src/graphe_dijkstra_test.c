@@ -4,6 +4,6 @@
 
 int main() {
     voiture* Tesla = newVoiture(1);
-    dijkstra(45.421625, -0.419730, 50.236216, 2.702311, Tesla, 20);
-    free(Tesla);
+    dijkstra(48.68089656672444, 6.160291932628148, 48.86503368823073, 2.3441302715820056, Tesla, 20);
+    free_voiture(Tesla);
 }

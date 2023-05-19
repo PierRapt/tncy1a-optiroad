@@ -1,6 +1,6 @@
 //Pour un graphe complet non orienté pondéré
 
-#define n (long long)(5804+2) //le nombre de sommet
+#define n (long long)(5804) //le nombre de sommet
 #define ng (long long)(n*(n+3)/2) //la taille du graphe
 
 #ifndef __GRAPHE_FUNCTIONS_H__
@@ -13,6 +13,7 @@ typedef struct graphe {
 
 graphe* grapheInit(); //creer un graphe vide /!\ne pas oublier de supprGraphe() après!!
 
+float calcPoids(float lat1, float long1, float lat2, float long2); // calcule la distance entre deux points du graphe au mètre près 
 float getGrapheLatitude(graphe* g, long sommet); // retourne la latitude du sommet
 float getGrapheLongitude(graphe* g, long sommet); //retourne la latitude du sommet
 float getPoids(graphe* g, long sommet1, long sommet2); //retourne le poids d'une transition donnée

@@ -20,6 +20,10 @@ void free_voiture(voiture* vehicule) {
     free(vehicule->nom);
     free(vehicule->nport);
     free(vehicule->nportrap);
+    free(vehicule->capa);
+    free(vehicule->conso);
+    free(vehicule->vchar);
+    free(vehicule->vchargerap);
     free(vehicule);
 }
 
@@ -56,7 +60,7 @@ char* nomVehicule(int i) {
     return NULL;
 }
 
-int consommation(int i){
+char* consommation(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -78,16 +82,16 @@ int consommation(int i){
                 strncpy(name, name_start + 3, name_length);
                 name[name_length] = '\0';
                 fclose(fp);
-                return atoi(name);
+                return name;
             }
         }
     }
 
     fclose(fp);
-    return -1;
+    return NULL;
 }
 
-int capacite(int i){
+char* capacite(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -109,13 +113,13 @@ int capacite(int i){
                 strncpy(name, name_start + 3, name_length);
                 name[name_length] = '\0';
                 fclose(fp);
-                return atoi(name);
+                return name;
             }
         }
     }
 
     fclose(fp);
-    return -1;
+    return NULL;
 }
 
 char* nomPort(int i){
@@ -180,7 +184,7 @@ char* nomPortRapide(int i){
     return NULL;
 }
 
-int vCharge(int i){
+char* vCharge(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -202,16 +206,16 @@ int vCharge(int i){
                 strncpy(name, name_start + 3, name_length);
                 name[name_length] = '\0';
                 fclose(fp);
-                return atoi(name);
+                return name;
             }
         }
     }
 
     fclose(fp);
-    return -1;
+    return NULL;
 }
 
-int vChargeRapide(int i){
+char* vChargeRapide(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -233,11 +237,16 @@ int vChargeRapide(int i){
                 strncpy(name, name_start + 3, name_length);
                 name[name_length] = '\0';
                 fclose(fp);
-                return atoi(name);
+                return name;
             }
         }
     }
 
     fclose(fp);
-    return -1;
+    return NULL;
 }
+
+
+
+
+

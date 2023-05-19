@@ -14,10 +14,10 @@ int main() {
     char* vchargerap = vChargeRapide(i);
     printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n", nom, conso, capa, nport, nportrap, vch, vchargerap);
     free(nom);
-    free(conso);
-    free(capa);
     free(nport);
     free(nportrap);
+    free(capa);
+    free(conso);
     free(vch);
     free(vchargerap);
     return 0;

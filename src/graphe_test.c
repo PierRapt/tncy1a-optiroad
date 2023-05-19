@@ -14,4 +14,4 @@ int main(){
     printf("%f\n", getPoids(g, n-1, n));
     freetab(tab_stations);
     supprGraphe(g);
-}
+    }
