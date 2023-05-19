@@ -25,6 +25,7 @@ int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeu
     int precedent[nombreSommets];   //stocke pour chaque sommet le sommet précédent sur le chemin le plus court. Correspond au min de l'algorithme
     int sommetActuel;
     int distanceRetenue;
+    double epsilon = 0.01;
     
     for (int i = 0; i < nombreSommets; i++) {      // On initialise les tableaux
         distances[i] = INT_MAX;
@@ -45,7 +46,7 @@ int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeu
 
             float distanceTransition = getPoids(grapheDijkstra, sommetActuel, sommetAdjacent); 
 
-            if (distanceTransition == 0){
+            if (distanceTransition < epsilon){
                 visites[sommetAdjacent] = 1;
                 continue;
             }
@@ -107,7 +108,7 @@ int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeu
         distanceTotale = distanceTotale + getPoids(grapheDijkstra, chemin[i], chemin[i+1]);
     }
     printf("%f\n",distanceTotale);
-    printf("%f\n", calcPoids(lat1,long1,lat2,long2));
+    printf("%f\n", getPoids(grapheDijkstra,depart,arrivee));
     freetab(tab_stations);
     supprGraphe(grapheDijkstra);
     return 0;

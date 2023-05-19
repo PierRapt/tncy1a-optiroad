@@ -4,6 +4,8 @@
 
 int main() {
     voiture* Tesla = newVoiture(1);
-    dijkstra(48.68089656672444, 6.160291932628148, 48.86503368823073, 2.3441302715820056, Tesla, 20);
+    long depart = 5;
+    long arrivee = 189;
+    dijkstra(5,189, Tesla, 20);
     free_voiture(Tesla);
 }
