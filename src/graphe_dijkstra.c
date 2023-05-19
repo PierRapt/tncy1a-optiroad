@@ -15,8 +15,8 @@ int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeu
     //d.longitude = long1;
     //a.latitude = lat2;
     //a.longitude = long2;
-    int capa = voiture->capa;
-    int autonomie = ((voiture->capa/ voiture->conso)*(1-(valeur_charge_min/100))); 
+    int capa = atoi(voiture->capa);
+    int autonomie = ((atoi(voiture->capa)/atoi(voiture->conso))*(1-(valeur_charge_min/100))); 
     long depart = sommetDepart;
     long arrivee = sommetArrivee;
     int nombreSommets = n;
@@ -58,8 +58,8 @@ int* dijkstra(long sommetDepart, long sommetArrivee, voiture* voiture, int valeu
             if(v_charge==0){//si la station n'a pas de prise compatible, on n'y va pas
                 continue;
             }
-            if(voiture->capa/ voiture->conso-autonomie < v_charge*1200){//si l'utilisateur peut avoir une charge complete en moins de 20min, c'est bon
-                autonomie=voiture->capa/ voiture->conso;
+            if(atoi(voiture->capa)/ atoi(voiture->conso)-autonomie < v_charge*1200){//si l'utilisateur peut avoir une charge complete en moins de 20min, c'est bon
+                autonomie=atoi(voiture->capa)/ atoi(voiture->conso);
             }
             else{//sinon il charge 20min et s'en va
                 autonomie+=v_charge*1200;
@@ -129,7 +129,7 @@ float getVraieLatitude(sommet sommet){
 int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
     if (strcmp(voiture->nportrap, "ccs")){//quel port de charge rapide a la voiture
         if(priseCCS(indice, tab_stations)){//est ce que la station a ce type de prise
-            int v_charge_rap = voiture->vchargerap;
+            int v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{//sinon regarde le type de charge normal
@@ -138,7 +138,7 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nportrap, "type 2")){
         if(prise2(indice, tab_stations)){
-            int v_charge_rap = voiture->vchargerap;
+            int v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -147,7 +147,7 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nportrap, "ef")){
         if(priseEF(indice, tab_stations)){
-            int v_charge_rap = voiture->vchargerap;
+            int v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -156,7 +156,7 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nportrap, "chademo")){
         if(priseChademo(indice, tab_stations)){
-            int v_charge_rap = voiture->vchargerap;
+            int v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -165,7 +165,7 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
     }
     else{
         if(priseAutre(indice, tab_stations)){
-            int v_charge_rap = voiture->vchargerap;
+            int v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -178,7 +178,7 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
 int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     if (strcmp(voiture->nport, "ccs")){//quel port de charge rapide a la voiture
         if(priseCCS(indice, tab_stations)){//est ce que la station a ce type de prise
-            int v_charge = voiture->vchar;
+            int v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -187,7 +187,7 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nport, "type 2")){
         if(prise2(indice, tab_stations)){
-            int v_charge = voiture->vchar;
+            int v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -196,7 +196,7 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nport, "ef")){
         if(priseEF(indice, tab_stations)){
-            int v_charge = voiture->vchar;
+            int v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -205,7 +205,7 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nport, "chademo")){
         if(priseChademo(indice, tab_stations)){
-            int v_charge = voiture->vchar;
+            int v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -214,7 +214,7 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nport, "autre")){
         if(priseAutre(indice, tab_stations)){
-            int v_charge = voiture->vchar;
+            int v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
