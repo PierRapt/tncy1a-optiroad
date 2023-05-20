@@ -134,7 +134,7 @@ char** tableauSansDoublons(char** tableauStations){
     }
     for(int i=0; i < 488187; i=i+9){
         for(int j=0; j < compteur; j=j+9){
-            if((strcmp(tableauStations[i],vraiTableau[j])==1)&&(strcmp(tableauStations[i+8],vraiTableau[j+8])==1)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==1)&&(strcmp(tableauStations[i+1],vraiTableau[j+1])==1)){ //&&&&&&&&&&&&
+            if((strcmp(tableauStations[i],vraiTableau[j])==0)&&(strcmp(tableauStations[i+8],vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0)){
                 flag = true;
             }
         }

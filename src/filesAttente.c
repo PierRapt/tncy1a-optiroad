@@ -12,10 +12,10 @@ linked_list_int_t filesAttente(linked_list_int_t listStation, int nbVehicule) {
     tabDepart[nbVehicule] = generStationDepart(nbVehicule);
     int* tabArrivee[nbVehicule];
     tabArrivee[nbVehicule] = generStationArrivee(nbVehicule,*tabDepart);
-    sommet dijkstras[nbVehicule][2];
+    int dijkstras[nbVehicule][2];
     float tempsRestant[nbVehicule];
     for (int j = 0; j<nbVehicule; j++) {
-        sommet value=dijkstra(*tabDepart[j], *tabArrivee[j], newVoiture(*tabVehicule[j]), 0);
+        int value=dijkstra(*tabDepart[j], *tabArrivee[j], newVoiture(*tabVehicule[j]), 0);
         for (int k=0; k<j; k++) {
             dijkstras[j][k] = value[k];
         }

@@ -6,7 +6,7 @@
 int main() {
     char** tab = tableauStations();
     char** vraitab = tableauSansDoublons(tab);
-    int i = 6000;
+    int i = 6001;
     char* name = nomStation(i, vraitab);
     char* pdc = nbpdc(i, vraitab);
     char* ef = priseEF(i, vraitab);
