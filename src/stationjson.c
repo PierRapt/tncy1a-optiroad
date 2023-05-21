@@ -17,7 +17,15 @@ char** tableauStations() {
         exit(EXIT_FAILURE);
     }
 
+    int part=488187/100;//on partitionne pour avoir des pourcentages d'avancement
+    int c=1;
+    printf("\n");
     while (fgets(line, sizeof(line), fp)) {
+        if (count==c*part){
+            printf("\033[1A");
+            printf("%d%% Récuperation des données\n",c);//on print l'avancement
+            c++;
+        }
         if (strstr(line, "\"nom_station\"")) {
             char *name_start = strstr(line, ":");
             char *name_end = strstr(name_start, "\",");
@@ -119,6 +127,7 @@ char** tableauStations() {
         }
     }
     //printf("%d\n", count);
+    printf("\n");
     return tableau;
 }
 
@@ -132,7 +141,14 @@ char** tableauSansDoublons(char** tableauStations){
     for(int i=0; i<9; i++){
         vraiTableau[i]=tableauStations[i];
     }
+    int part=488187/900;//on partitionne pour avoir des pourcentages d'avancement
+    int c=1;
     for(int i=0; i < 488187; i=i+9){
+        if (i==(int)(c*part)*9){
+            printf("\033[1A");
+            printf("%d%% Suppression des doublons\n",c);//on print l'avancement
+            c++;
+        }
         for(int j=0; j < compteur; j=j+9){
             if((strcmp(tableauStations[i],vraiTableau[j])==0)&&(strcmp(tableauStations[i+8],vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0)){
                 flag = true;

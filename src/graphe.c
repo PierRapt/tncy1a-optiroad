@@ -15,7 +15,6 @@ void ajout_sommet_graphe(graphe* g, long i, float lat1, float long1){
 }
 
 graphe* graphePPII(char** tab_stations){
-    printf("Start graph creation...\n\n");
     graphe* g=grapheInit();
     float lat1; float long1;
     int part=n/100;//on partitionne pour avoir des pourcentages d'avancement
@@ -33,6 +32,6 @@ graphe* graphePPII(char** tab_stations){
         ajout_sommet_graphe(g, i, lat1, long1);
         
     }
-    printf("Graph created\n");
+    printf("\n");
     return (g);
 }

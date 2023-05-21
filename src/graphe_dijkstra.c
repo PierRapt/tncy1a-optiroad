@@ -5,7 +5,7 @@
 #include "graphe.h"
 #include "graphe_dijkstra.h"
 
-int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, int valeur_charge_min) {
+long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, long valeur_charge_min) {
     //ajout_sommet_graphe(grapheDijkstra, n-1, lat1, long1);
     //ajout_sommet_graphe(grapheDijkstra, n, lat2, long2);
     //sommet d, a;
@@ -13,20 +13,20 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
     //d.longitude = long1;
     //a.latitude = lat2;
     //a.longitude = long2;
-    int capa = atoi(voiture->capa);
-    int autonomie = ((atoi(voiture->capa)/atoi(voiture->conso))*(1-(valeur_charge_min/100))); 
+    long capa = atoi(voiture->capa);
+    long autonomie = ((atoi(voiture->capa)/atoi(voiture->conso))*(1-(valeur_charge_min/100))); 
     long depart = sommetDepart;
     long arrivee = sommetArrivee;
-    int nombreSommets = n;
-    int distances[nombreSommets];  //stocke la distance entre le sommet de départ et tous les sommets
-    int visites[nombreSommets];  //stocke les sommets visités
-    int precedent[nombreSommets];   //stocke pour chaque sommet le sommet précédent sur le chemin le plus court. Correspond au min de l'algorithme
-    int sommetActuel;
-    int distanceRetenue;
+    long nombreSommets = n;
+    long distances[nombreSommets];  //stocke la distance entre le sommet de départ et tous les sommets
+    long visites[nombreSommets];  //stocke les sommets visités
+    long precedent[nombreSommets];   //stocke pour chaque sommet le sommet précédent sur le chemin le plus court. Correspond au min de l'algorithme
+    long sommetActuel;
+    long distanceRetenue;
     double epsilon = 1;
     
-    for (int i = 0; i < nombreSommets; i++) {      // On initialise les tableaux
-        distances[i] = INT_MAX;
+    for (long i = 0; i < nombreSommets; i++) {      // On initialise les tableaux
+        distances[i] = LONG_MAX;
         visites[i] = 0;
         precedent[i] = -1;
     }
@@ -36,8 +36,8 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
     
     while (sommetActuel != arrivee) {
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
-        for (int i = 0; i < n; i++) {
-            int sommetAdjacent = i;
+        for (long i = 0; i < n; i++) {
+            long sommetAdjacent = i;
             if (visites[sommetAdjacent] == 1) {           // On vérifie si le sommet adjacent n'a pas déjà été visité
                 continue;
             }
@@ -54,7 +54,7 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
             }
 
             
-            int v_charge=vitesse_charge(tab_sans_doublons, i, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
+            long v_charge=vitesse_charge(tab_sans_doublons, i, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
             if(v_charge==0 && sommetAdjacent != arrivee){//si la station n'a pas de prise compatible, on n'y va pas
                 continue;
             }
@@ -76,15 +76,15 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
             }
         }
         
-        int distanceMinimale = INT_MAX;           // Trouver le sommet non visité avec la distance minimale depuis le départ
-        for (int i = 0; i < nombreSommets; i++) {
+        long distanceMinimale = LONG_MAX;           // Trouver le sommet non visité avec la distance minimale depuis le départ
+        for (long i = 0; i < nombreSommets; i++) {
             if (visites[i] == 0 && distances[i] < distanceMinimale) {
                 distanceMinimale = distances[i];
                 sommetActuel = i;
             }
         }
         
-        if (sommetActuel == arrivee) {    // on vérifie si sommet arrivée atteint ou pas
+        if (sommetActuel == arrivee) {    // on vérifie si sommet arrivée attelong ou pas
             break;
         }
         
@@ -92,52 +92,52 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
         autonomie = capa;
     }
     
-    int chemin[nombreSommets];      // Affichage chemin le plus court
-    int nombreSommetsChemin = 0;     
-    for (int i = arrivee; i != -1; i = precedent[i]) {
+    long chemin[nombreSommets];      // Affichage chemin le plus court
+    long nombreSommetsChemin = 0;     
+    for (long i = arrivee; i != -1; i = precedent[i]) {
         chemin[nombreSommetsChemin] = i;
         nombreSommetsChemin++;
     }
     
-    int* listeRetourDijkstra = malloc(sizeof(int)*(nombreSommetsChemin+1));
+    long* listeRetourDijkstra = malloc(sizeof(long)*(nombreSommetsChemin+1));
     listeRetourDijkstra[0]=nombreSommetsChemin;
-    printf("Le chemin le plus court est donc : ");
-    for (int i = nombreSommetsChemin; i >= 1; i--) {
+    printf("Le chemin le plus court est donc : \n");
+    for (long i = nombreSommetsChemin-1; i >= 0; i--) {
         listeRetourDijkstra[nombreSommetsChemin-i]=chemin[i];
-        printf("(%i) ", chemin[i]);
+        printf("(%li) ", chemin[i]);
     }
     printf("\n");
 
 
     float distanceTotale = 0;
-    printf("Le trajet fait : ");
-    for (int i = 0; i < nombreSommetsChemin-1; i++) {
+    printf("Le trajet fait : \n");
+    for (long i = 0; i < nombreSommetsChemin-1; i++) {
         distanceTotale = distanceTotale + getPoids(grapheDijkstra, chemin[i], chemin[i+1]);
-        printf("%f (%i %i)", getPoids(grapheDijkstra, chemin[i], chemin[i+1]),chemin[i],chemin[i+1]);
+        printf("%f (%li %li)", getPoids(grapheDijkstra, chemin[i], chemin[i+1]),chemin[i],chemin[i+1]);
     }
     printf("\n");
-    printf("%f\n",distanceTotale);
-    printf("%f\n", getPoids(grapheDijkstra,depart,arrivee));
+    printf("Distance total du trajet :%f\n",distanceTotale);
+    printf("Distance a vol d'oiseau :%f\n", getPoids(grapheDijkstra,depart,arrivee));
     return listeRetourDijkstra;
 } 
 
-float getVraiPoids(int sommet1, int sommet2){
+float getVraiPoids(long sommet1, long sommet2){
     return calcPoids(getVraieLatitude(sommet1),getVraieLongitude(sommet1),getVraieLatitude(sommet1),getVraieLongitude(sommet2));
 }
 
-float getVraieLongitude(int sommet){
+float getVraieLongitude(long sommet){
     return sommet;
 }
 
-float getVraieLatitude(int sommet){
+float getVraieLatitude(long sommet){
     return sommet;
 }
 
 //on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
-int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
+long vitesse_chargerapide(char** tab_stations, long indice, voiture* voiture){
     if (strcmp(voiture->nportrap, "ccs")){//quel port de charge rapide a la voiture
         if(priseCCS(indice, tab_stations)){//est ce que la station a ce type de prise
-            int v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{//sinon regarde le type de charge normal
@@ -146,7 +146,7 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nportrap, "type 2")){
         if(prise2(indice, tab_stations)){
-            int v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -155,7 +155,7 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nportrap, "ef")){
         if(priseEF(indice, tab_stations)){
-            int v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -164,7 +164,7 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nportrap, "chademo")){
         if(priseChademo(indice, tab_stations)){
-            int v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -173,7 +173,7 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
     }
     else{
         if(priseAutre(indice, tab_stations)){
-            int v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -183,10 +183,10 @@ int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture){
 }
 
 //on récupère la vitesse de recharge que va avoir la voiture avec la station
-int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
+long vitesse_charge(char** tab_stations, long indice, voiture* voiture){
     if (strcmp(voiture->nport, "ccs")){//quel port de charge rapide a la voiture
         if(priseCCS(indice, tab_stations)){//est ce que la station a ce type de prise
-            int v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -195,7 +195,7 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nport, "type 2")){
         if(prise2(indice, tab_stations)){
-            int v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -204,7 +204,7 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nport, "ef")){
         if(priseEF(indice, tab_stations)){
-            int v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -213,7 +213,7 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nport, "chademo")){
         if(priseChademo(indice, tab_stations)){
-            int v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -222,7 +222,7 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     }
     if (strcmp(voiture->nport, "autre")){
         if(priseAutre(indice, tab_stations)){
-            int v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -232,7 +232,7 @@ int vitesse_charge(char** tab_stations, int indice, voiture* voiture){
     return 0;
 }
 
-int conversion(char* str){
-    int num = atoi(str);
+long conversion(char* str){
+    long num = atoi(str);
     return num;
 }
