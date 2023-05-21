@@ -3,7 +3,7 @@
 #include <math.h>
 #include "graphe.h"
 
-void ajout_sommet_graphe(graphe* g, int i, float lat1, float long1){
+void ajout_sommet_graphe(graphe* g, long i, float lat1, float long1){
     float lat2; float long2; float poids;
     ajoutSommetNum(g, i, lat1, long1);//on cree le sommet
     for (long j=0; j<i; j++){
@@ -20,7 +20,7 @@ graphe* graphePPII(char** tab_stations){
     float lat1; float long1;
     int part=n/100;//on partitionne pour avoir des pourcentages d'avancement
     int c=1;
-    for (long i=1; i<=n; i++){
+    for (long i=0; i<n-1; i++){
         char* char_lat1=latitude(i,tab_stations);//on recupere les valeurs
         char* char_long1=longitude(i, tab_stations);
         if (i==c*part){

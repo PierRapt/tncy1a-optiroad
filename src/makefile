@@ -3,10 +3,14 @@ CFLAGS=-std=c99 -Wall -Wextra -pedantic -fdiagnostics-color=always
 CFLAGS+=-O0 -g3 -fsanitize=address -fno-omit-frame-pointer -fno-optimize-sibling-calls
 LDFLAGS+=-fsanitize=address
 
-ALL_EXECUTABLES=graphe_test graphe_functions_test stationjsonTest vehiculejsonTest graphe_dijkstra_test simulation_test
+ALL_EXECUTABLES=graphe_test graphe_functions_test stationjsonTest vehiculejsonTest graphe_dijkstra_test simulation_test OptiRoad
 
 
 all: $(ALL_EXECUTABLES)
+
+OptiRoad.o : OptiRoad.c graphe_dijkstra.h
+
+OptiRoad : graphe_dijkstra.o graphe.o vehiculejson.o stationjson.o graphe_functions.o OptiRoad.o
 
 vehiculejsonTest : vehiculejsonTest.o vehiculejson.o
 

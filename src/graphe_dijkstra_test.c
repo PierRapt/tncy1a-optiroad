@@ -9,10 +9,8 @@ int main() {
     voiture* Tesla = newVoiture(1);
     long depart = 5;
     long arrivee = 2500;
-    unsigned long size = sizeof(dijkstra(grapheDijkstra, tab_sans_doublons, depart, arrivee, Tesla, 20));
-    int* listeRetourDijkstra = malloc(size);
-    listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, depart, arrivee, Tesla, 20);
-    for (unsigned long i=0; i < size; i++){
+    int* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, depart, arrivee, Tesla, 20);
+    for (long i=1; i <= listeRetourDijkstra[0]; i++){
         printf("%i ",listeRetourDijkstra[i]);
     }
     printf("\n");

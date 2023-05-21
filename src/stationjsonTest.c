@@ -18,7 +18,7 @@ int main() {
     char* lati = latitude(i, vraitab);
     printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n", name, pdc, ef, t2, ccs, chad, autre, longi, lati);
     freetab(tab);
-    freetab(vraitab);
+    free(vraitab);
     return 0;
 }
 
