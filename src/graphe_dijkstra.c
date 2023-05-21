@@ -5,7 +5,7 @@
 #include "graphe.h"
 #include "graphe_dijkstra.h"
 
-long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, long valeur_charge_min) {
+long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, double valeur_charge_min) {
     //ajout_sommet_graphe(grapheDijkstra, n-1, lat1, long1);
     //ajout_sommet_graphe(grapheDijkstra, n, lat2, long2);
     //sommet d, a;
@@ -13,7 +13,10 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
     //d.longitude = long1;
     //a.latitude = lat2;
     //a.longitude = long2;
-    int autonomie = ((atoi(voiture->capa)/atoi(voiture->conso))*(1-(valeur_charge_min/100))); 
+    float autonomie = ((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100));   //censé limiter l'autonomie avec la valeur indiquée en paramètre
+    printf("%f\n",(atof(voiture->capa)/atof(voiture->conso)));
+    printf("%f\n",(100-valeur_charge_min)/100);
+    printf("%f\n",autonomie);
     long depart = sommetDepart;
     long arrivee = sommetArrivee;
     long nombreSommets = n;
