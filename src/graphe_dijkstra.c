@@ -13,7 +13,6 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
     //d.longitude = long1;
     //a.latitude = lat2;
     //a.longitude = long2;
-    int capa = atoi(voiture->capa);
     int autonomie = ((atoi(voiture->capa)/atoi(voiture->conso))*(1-(valeur_charge_min/100))); 
     long depart = sommetDepart;
     long arrivee = sommetArrivee;
@@ -89,7 +88,7 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
         }
         
         distanceRetenue = distances[sommetActuel];    //on maj la distance retenue (dernière colonne du tableau)
-        autonomie = capa;
+        autonomie = ((atoi(voiture->capa)/atoi(voiture->conso))*(1-(valeur_charge_min/100)));
     }
     
     int chemin[nombreSommets];      // Affichage chemin le plus court
@@ -104,7 +103,7 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
     printf("Le chemin le plus court est donc : ");
     for (int i = nombreSommetsChemin; i >= 1; i--) {
         listeRetourDijkstra[nombreSommetsChemin-i]=chemin[i];
-        printf("(%i) ", chemin[i]);
+        printf("(%i) ", chemin[i-1]);
     }
     printf("\n");
 
@@ -113,7 +112,7 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
     printf("Le trajet fait : ");
     for (int i = 0; i < nombreSommetsChemin-1; i++) {
         distanceTotale = distanceTotale + getPoids(grapheDijkstra, chemin[i], chemin[i+1]);
-        printf("%f (%i %i)", getPoids(grapheDijkstra, chemin[i], chemin[i+1]),chemin[i],chemin[i+1]);
+        printf("%f (%i %i) ", getPoids(grapheDijkstra, chemin[i], chemin[i+1]),chemin[i],chemin[i+1]);
     }
     printf("\n");
     printf("%f\n",distanceTotale);
