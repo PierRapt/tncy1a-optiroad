@@ -99,10 +99,11 @@ int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepar
         nombreSommetsChemin++;
     }
     
-    int listeRetourDijkstra[nombreSommetsChemin];
+    int* listeRetourDijkstra = malloc(sizeof(int)*(nombreSommetsChemin+1));
+    listeRetourDijkstra[0]=nombreSommetsChemin;
     printf("Le chemin le plus court est donc : ");
-    for (int i = nombreSommetsChemin-1; i >= 0; i--) {
-        listeRetourDijkstra[nombreSommetsChemin-1-i]=chemin[i];
+    for (int i = nombreSommetsChemin; i >= 1; i--) {
+        listeRetourDijkstra[nombreSommetsChemin-i]=chemin[i];
         printf("(%i) ", chemin[i]);
     }
     printf("\n");
