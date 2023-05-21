@@ -7,21 +7,21 @@
 
 typedef struct cheminDijkstra {
     //liste;
-    int cheminLongueur;
+    long cheminLongueur;
 } cheminDijkstra;
 
-int* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, int valeur_charge_min);
+long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, long valeur_charge_min);
 
-float getVraiPoids(int sommet1, int sommet2); //on calcule le vrai vrai poids
+float getVraiPoids(long sommet1, long sommet2); //on calcule le vrai vrai poids
 
-float getVraieLongitude(int sommet);
+float getVraieLongitude(long sommet);
 
-float getVraieLatitude(int sommet);
+float getVraieLatitude(long sommet);
 
-int vitesse_chargerapide(char** tab_stations, int indice, voiture* voiture);//on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
+long vitesse_chargerapide(char** tab_stations, long indice, voiture* voiture);//on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
 
-int vitesse_charge(char** tab_stations, int indice, voiture* voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
+long vitesse_charge(char** tab_stations, long indice, voiture* voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
 
-int conversion(char*);
+long conversion(char*);
 
 #endif

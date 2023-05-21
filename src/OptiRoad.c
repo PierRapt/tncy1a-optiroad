@@ -13,6 +13,36 @@ int main(){
     }
     if(mode==1){
         printf("\nFind a optimized road for a trip\n");
+        char** tab_stations=tableauStations();
+        char** tab_sans_doublons = tableauSansDoublons(tab_stations);
+
+        graphe* grapheDijkstra = graphePPII(tab_sans_doublons); //Initialiser le graphe 
+        voiture* Tesla = newVoiture(1);
+
+        float lat; float lon;
+        printf("Entrez les coordonnées de départ (latitude, longitude) :\n");
+        scanf("%f, %f",&lat, &lon);
+        ajout_sommet_graphe(grapheDijkstra, n-1, lat, lon);
+        printf("Entrez les coordonnées d'arrivée (latitude, longitude) :\n");
+        scanf("%f, %f",&lat, &lon);
+        ajout_sommet_graphe(grapheDijkstra, n, lat, lon);
+
+        int cmin;
+        printf("Entrée la valeur de charge minimum que vous voulez avoir :\n");
+        scanf("%d",&cmin);
+
+        long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, n-1, n, Tesla, cmin);
+        printf("\nLatitudes et longitudes des étapes:\n");
+        for (long i=1; i <= listeRetourDijkstra[0]; i++){
+            printf("%f, %f\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]));
+        }
+        printf("\nVisualiser le trajet :\nhttps://www.dcode.fr/geolocalisation-coordonnees\n");
+        printf("\n");
+        free_voiture(Tesla);
+        freetab(tab_stations);
+        free(tab_sans_doublons);
+        supprGraphe(grapheDijkstra);
+        free(listeRetourDijkstra);
     }
     else{
         printf("\nMake a simulation (unavaliable for now)\n");
