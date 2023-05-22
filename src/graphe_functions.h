@@ -1,6 +1,6 @@
 //Pour un graphe complet non orienté pondéré
 
-#define n (long long)(17454+2) //le nombre de sommet
+#define n (long long)(17454) //le nombre de sommet
 #define ng (long long)(2*(n+1)+(n+1)*(n+2)/2) //la taille du graphe
 
 #ifndef __GRAPHE_FUNCTIONS_H__

@@ -132,10 +132,10 @@ char** tableauStations() {
 }
 
 char** tableauSansDoublons(char** tableauStations){
-    char** vraiTableau = malloc(488187*sizeof(char*)); //oui bon c'est temporaire
+    char** vraiTableau = malloc(157086*sizeof(char*)+128); 
     int compteur = 9;
     bool flag = false;
-    for(int i=0; i< 488187;i++){
+    for(int i=0; i< 157086+16;i++){
         vraiTableau[i]="Walibi";
     }
     for(int i=0; i<9; i++){
@@ -152,6 +152,7 @@ char** tableauSansDoublons(char** tableauStations){
         for(int j=0; j < compteur; j=j+9){
             if((strcmp(tableauStations[i],vraiTableau[j])==0)&&(strcmp(tableauStations[i+8],vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0)){
                 flag = true;
+                break;
             }
         }
         if(flag==false){
@@ -163,7 +164,7 @@ char** tableauSansDoublons(char** tableauStations){
         flag = false;
         
     }
-    //printf("%i\n",compteur);
+    printf("%i\n",compteur);
     return vraiTableau;
 }
 
