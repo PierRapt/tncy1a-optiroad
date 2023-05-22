@@ -1,21 +1,16 @@
 #include <stdlib.h>
 #include <stdio.h>
-
 #include "filesAttente.h"
-#include "generTab.h"
-#include "graphe_dijkstra.h"
 
-linked_list_int_t filesAttente(linked_list_int_t listStation, int nbVehicule) {
-    int* tabVehicule[nbVehicule];
-    tabVehicule[nbVehicule] = generVehicule(nbVehicule);
-    int* tabDepart[nbVehicule];
-    tabDepart[nbVehicule] = generStationDepart(nbVehicule);
-    int* tabArrivee[nbVehicule];
-    tabArrivee[nbVehicule] = generStationArrivee(nbVehicule,*tabDepart);
+
+linked_list_int_t filesAttente(graphe* grapheDijkstra, char** tab_sans_doublons, linked_list_int_t listStation, int nbVehicule) {
+    long* tabVehicule = generVehicule(nbVehicule);
+    long* tabDepart = generStationDepart(nbVehicule);
+    long* tabArrivee = generStationArrivee(nbVehicule,*tabDepart);
     int dijkstras[nbVehicule][2];
     float tempsRestant[nbVehicule];
     for (int j = 0; j<nbVehicule; j++) {
-        int value=dijkstra(*tabDepart[j], *tabArrivee[j], newVoiture(*tabVehicule[j]), 0);
+        int value=dijkstra(grapheDijkstra, tab_sans_doublons, tabDepart[j], tabArrivee[j], newVoiture(tabVehicule[j]), 0);
         for (int k=0; k<j; k++) {
             dijkstras[j][k] = value[k];
         }

@@ -5,6 +5,6 @@
 #ifndef __SIMULATION_H__
 #define __SIMULATION_H__
 
-void simulation(int nb_vehicules);
+void simulation();
 
 #endif
