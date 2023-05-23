@@ -1,3 +1,7 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <limits.h>
+#include <string.h>
 #include "graphe.h"
 #include "vehiculejson.h"
 
@@ -10,7 +14,7 @@ typedef struct cheminDijkstra {
     long cheminLongueur;
 } cheminDijkstra;
 
-long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, long valeur_charge_min);
+long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, double valeur_charge_min);
 
 float getVraiPoids(long sommet1, long sommet2); //on calcule le vrai vrai poids
 

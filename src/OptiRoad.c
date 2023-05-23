@@ -3,16 +3,16 @@
 #include "graphe_dijkstra.h"
 
 int main(){
-    printf("Welcome on OptiRoad !\n");
+    printf("Bienvenu sur OptiRoad !\n");
     int mode=0;
     while(mode!=1 && mode!=2){
-        printf("\n1 : find a optimized road for a trip\n");
-        printf("2 : make a simulation (unavaliable for now)\n");
-        printf("Please select a functionality (1 or 2):");
+        printf("\n1 : Trouvez un trajet pour votre voyage\n");
+        printf("2 : Effectuer une simulation (indisponible pour le moment)\n");
+        printf("Veuillez entrer 1 ou 2 :");
         scanf("%d",&mode);
     }
     if(mode==1){
-        printf("\nFind a optimized road for a trip\n");
+        printf("\nTrouvez un trajet pour votre voyage\n");
         char** tab_stations=tableauStations();
         char** tab_sans_doublons = tableauSansDoublons(tab_stations);
 
@@ -22,16 +22,16 @@ int main(){
         float lat; float lon;
         printf("Entrez les coordonnées de départ (latitude, longitude) :\n");
         scanf("%f, %f",&lat, &lon);
-        ajout_sommet_graphe(grapheDijkstra, n-1, lat, lon);
+        ajout_sommet_graphe(grapheDijkstra, n-2, lat, lon);
         printf("Entrez les coordonnées d'arrivée (latitude, longitude) :\n");
         scanf("%f, %f",&lat, &lon);
-        ajout_sommet_graphe(grapheDijkstra, n, lat, lon);
+        ajout_sommet_graphe(grapheDijkstra, n-1, lat, lon);
 
         int cmin;
         printf("Entrée la valeur de charge minimum que vous voulez avoir :\n");
         scanf("%d",&cmin);
 
-        long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, n-1, n, Tesla, cmin);
+        long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, n-2, n-1, Tesla, cmin);
         printf("\nLatitudes et longitudes des étapes:\n");
         for (long i=1; i <= listeRetourDijkstra[0]; i++){
             printf("%f, %f\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]));
@@ -45,6 +45,6 @@ int main(){
         free(listeRetourDijkstra);
     }
     else{
-        printf("\nMake a simulation (unavaliable for now)\n");
+        printf("\nEffectuer une simulation (indisponible pour le moment)\n");
     }
 }

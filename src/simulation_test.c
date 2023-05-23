@@ -3,5 +3,5 @@
 #include "simulation.h"
 
 int main(){
-    simulation(10);
+    simulation();
 }

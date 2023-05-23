@@ -1,20 +1,10 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <limits.h>
-#include <string.h>
-#include "graphe.h"
 #include "graphe_dijkstra.h"
 
-long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, long valeur_charge_min) {
+long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, double valeur_charge_min) {
     //ajout_sommet_graphe(grapheDijkstra, n-1, lat1, long1);
     //ajout_sommet_graphe(grapheDijkstra, n, lat2, long2);
-    //sommet d, a;
-    //d.latitude = lat1;
-    //d.longitude = long1;
-    //a.latitude = lat2;
-    //a.longitude = long2;
-    long capa = atoi(voiture->capa);
-    long autonomie = ((atoi(voiture->capa)/atoi(voiture->conso))*(1-(valeur_charge_min/100))); 
+    float autonomie = ((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100));   //censé limiter l'autonomie avec la valeur indiquée en paramètre
+    printf("L'autonomie est: %f \n",autonomie);
     long depart = sommetDepart;
     long arrivee = sommetArrivee;
     long nombreSommets = n;
@@ -24,6 +14,7 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
     long sommetActuel;
     long distanceRetenue;
     double epsilon = 1;
+    int limite = 0;
     
     for (long i = 0; i < nombreSommets; i++) {      // On initialise les tableaux
         distances[i] = LONG_MAX;
@@ -35,8 +26,17 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
     sommetActuel = depart;
     
     while (sommetActuel != arrivee) {
+        if(limite >= (n*n-1)){    //dans le cas où l'algo ne termine jamais
+            printf("Aucune route n'existe pour de tels paramètres\n");
+            long* listeRetourDijkstra = malloc(2*sizeof(long));
+            listeRetourDijkstra[0] = 1;
+            listeRetourDijkstra[1] = 0;
+            return listeRetourDijkstra;
+        }
+
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
         for (long i = 0; i < n; i++) {
+            limite++;
             long sommetAdjacent = i;
             if (visites[sommetAdjacent] == 1) {           // On vérifie si le sommet adjacent n'a pas déjà été visité
                 continue;
@@ -53,7 +53,7 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
                 continue;
             }
 
-            
+
             long v_charge=vitesse_charge(tab_sans_doublons, i, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
             if(v_charge==0 && sommetAdjacent != arrivee){//si la station n'a pas de prise compatible, on n'y va pas
                 continue;
@@ -70,9 +70,6 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
             if (distanceRetenue < distances[sommetAdjacent]) {
                 distances[sommetAdjacent] = distanceRetenue;
                 precedent[sommetAdjacent] = sommetActuel;
-                if (sommetAdjacent == arrivee){
-                    break;
-                }
             }
         }
         
@@ -89,7 +86,6 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
         }
         
         distanceRetenue = distances[sommetActuel];    //on maj la distance retenue (dernière colonne du tableau)
-        autonomie = capa;
     }
     
     long chemin[nombreSommets];      // Affichage chemin le plus court
