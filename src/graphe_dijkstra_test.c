@@ -8,12 +8,16 @@ int main() {
     graphe* grapheDijkstra = graphePPII(tab_sans_doublons); //Initialiser le graphe 
     voiture* Tesla = newVoiture(1);
     long depart = 5;
-    long arrivee = 2501;
-    long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, depart, arrivee, Tesla, 99.9);
+    long arrivee = 15000;
+    long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, depart, arrivee, Tesla, 50, 20);
     for (long i=1; i <= listeRetourDijkstra[0]; i++){
         printf("%li ",listeRetourDijkstra[i]);
     }
+    for (long i=1; i <= listeRetourDijkstra[0]; i++){
+        printf("%f, %f\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]));
+    }
     printf("\n");
+    printf("test 9805 9806 :%f    %s     %s", getPoids(grapheDijkstra,9805,9806),nomStation(9805,tab_sans_doublons),nomStation(9806,tab_sans_doublons));
     free_voiture(Tesla);
     freetab(tab_stations);
     free(tab_sans_doublons);

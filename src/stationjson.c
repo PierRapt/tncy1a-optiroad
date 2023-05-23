@@ -143,7 +143,7 @@ char** tableauSansDoublons(char** tableauStations){
     }
     int part=488187/900;//on partitionne pour avoir des pourcentages d'avancement
     int c=1;
-    for(int i=0; i < 488187; i=i+9){
+    for(int i=0; i < 488187; i=i+9){ 
         if (i==(int)(c*part)*9){
             printf("\033[1A");
             printf("%d%% Suppression des doublons\n",c);//on print l'avancement
@@ -162,7 +162,6 @@ char** tableauSansDoublons(char** tableauStations){
             compteur=compteur+9;  
         }
         flag = false;
-        
     }
     printf("%i\n",compteur);
     return vraiTableau;
