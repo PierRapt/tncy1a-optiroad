@@ -1,0 +1,70 @@
+\documentclass{report}
+\usepackage[utf8]{inputenc}
+
+\title{CR 07-05-23}
+\author{Nicolas Fernandez}
+\date{May 2023}
+
+\begin{document}
+
+\maketitle
+
+\section{Membres présents}
+Auguste Pierre, Demure Aurélie, Fernandez Nicolas, Lécubin Manon
+
+\section{Heure de la réunion}
+
+La réunion a duré de 10h05 jusqu'à 11h30.
+
+\section{Ordre du jour}
+
+\begin{enumerate}
+    \item Discuter de la modélisation choisie pour la simulation.
+    \item Voir l'avancement de la seconde étape du projet, et la problématique de doublons de stations.
+\end{enumerate}
+
+\section{To-Do List du dernier compte-rendu}
+
+\begin{itemize}
+    \item Aurelie: Extraire les ports de charge et le nombre de charges des stations,
+et voir pour l’extraction des infos sur fichier Json de Manon pour les
+fonctions.
+    \item Pierre: Rédiger l’état de l’art et ajouter les fonctions d’Aurélie au programme.
+    \item Pierre et Manon: Finir la première étape et réaliser le calcul du temps qui
+s’écoule pour la seconde ´etape.
+    \item Aurélie et Nicolas: Réaliser la structure pour les véhicules et réaliser le
+calcul des distances totales. Modéliser la problématique des files d’attentes
+et du temps des voitures.
+\end{itemize}
+
+\section{Réunion}
+\subsection{Discuter de la modélisation choisie pour la simulation}
+
+Aurélie et Nicolas se sont retrouvés afin de discuter de la modélisation pour la partie simulation. Il a été proposé un modèle qui est disponible sur le groupe. Ce modèle reprend l'architecture relativement détaillée devant être réalisée pour la simulation.
+
+Ce modèle se base sur le temps qui passe, et réutilise les listes qui sont retournées par le Dijkstra réalisé dans la première partie. Ce modèle sera discuté ultérieurement lors d'un rapide Stand-Up Meeting la semaine prochaine.
+
+\subsection{Voir l'avancement de la seconde étape du projet, et la problématique de doublons de station}
+
+Le modèle relatif à la seconde étape ayant été réalisé, il est désormais nécessaire de se partager les étapes. Nicolas doit s'occuper de modifier le Dijkstra afin de renvoyer une liste exploitable pour la simulation, mais également régler les soucis relatifs à l'autonomie. Pierre a demandé à Aurélie de modifier la manière dont les données sont récupérées dans le JSON afin de créer le graphe de manière plus efficace. Manon et Aurélie vont également commencer à coder simulation du réseau, avec le temps qui passe en se basant sur le document créé.
+
+Pierre souhaite également commencer à travailler sur l'interface de rendu final.
+
+
+Il a été remarqué que de nombreux doublons de stations existent. Aurélie et Nicolas ont commencé à s'occuper de ce souci afin de retourner un tableau sans les doublons qui seraient ainsi d'une taille moins importante, et serait idéal pour réduire le temps de création du graphe.
+
+
+\section{To-Do List}
+
+\begin{itemize}
+    \item Aurélie et Manon : Commencer la partie simulation.
+    \item Aurélie et Nicolas : Continuer la problématique des doublons de stations.
+    \item Nicolas : Régler les soucis sur le Dijkstra.
+    \item Pierre : S'occuper de l'interface et les essais pour la simulation.
+    \item Manon : Commencer rédaction du document final et du guide utilisateur.
+
+\end{itemize}
+
+\end{document}
+
+

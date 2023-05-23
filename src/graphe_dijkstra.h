@@ -14,7 +14,7 @@ typedef struct cheminDijkstra {
     long cheminLongueur;
 } cheminDijkstra;
 
-long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, double valeur_charge_min);
+long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, double valeur_charge_min, int nb_minutes_charge_max);
 
 float getVraiPoids(long sommet1, long sommet2); //on calcule le vrai vrai poids
 
