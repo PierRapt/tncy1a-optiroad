@@ -1,2 +1,10 @@
 *.o
 *.exe
+
+graphe_test
+graphe_functions_test
+stationjsonTest
+vehiculejsonTest
+graphe_dijkstra_test
+simulation_test
+OptiRoad
