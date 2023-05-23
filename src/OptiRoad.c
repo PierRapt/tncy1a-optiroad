@@ -1,0 +1,50 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "graphe_dijkstra.h"
+
+int main(){
+    printf("Bienvenu sur OptiRoad !\n");
+    int mode=0;
+    while(mode!=1 && mode!=2){
+        printf("\n1 : Trouvez un trajet pour votre voyage\n");
+        printf("2 : Effectuer une simulation (indisponible pour le moment)\n");
+        printf("Veuillez entrer 1 ou 2 :");
+        scanf("%d",&mode);
+    }
+    if(mode==1){
+        printf("\nTrouvez un trajet pour votre voyage\n");
+        char** tab_stations=tableauStations();
+        char** tab_sans_doublons = tableauSansDoublons(tab_stations);
+
+        graphe* grapheDijkstra = graphePPII(tab_sans_doublons); //Initialiser le graphe 
+        voiture* Tesla = newVoiture(1);
+
+        float lat; float lon;
+        printf("Entrez les coordonnées de départ (latitude, longitude) :\n");
+        scanf("%f, %f",&lat, &lon);
+        ajout_sommet_graphe(grapheDijkstra, n-2, lat, lon);
+        printf("Entrez les coordonnées d'arrivée (latitude, longitude) :\n");
+        scanf("%f, %f",&lat, &lon);
+        ajout_sommet_graphe(grapheDijkstra, n-1, lat, lon);
+
+        int cmin;
+        printf("Entrée la valeur de charge minimum que vous voulez avoir :\n");
+        scanf("%d",&cmin);
+
+        long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, n-2, n-1, Tesla, cmin);
+        printf("\nLatitudes et longitudes des étapes:\n");
+        for (long i=1; i <= listeRetourDijkstra[0]; i++){
+            printf("%f, %f\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]));
+        }
+        printf("\nVisualiser le trajet :\nhttps://www.dcode.fr/geolocalisation-coordonnees\n");
+        printf("\n");
+        free_voiture(Tesla);
+        freetab(tab_stations);
+        free(tab_sans_doublons);
+        supprGraphe(grapheDijkstra);
+        free(listeRetourDijkstra);
+    }
+    else{
+        printf("\nEffectuer une simulation (indisponible pour le moment)\n");
+    }
+}

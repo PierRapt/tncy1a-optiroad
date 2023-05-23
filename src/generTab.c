@@ -1,44 +1,35 @@
 #include <stdlib.h>
+#include "generTab.h"
 
-int* generVehicule(int i) {
-    int* tab = malloc(sizeof(int)*i);
-    int val=0;
-    int compteur=0;
-    while (compteur<i) {
-        val=rand()%302;
-        tab[compteur]=val;
-        compteur+=1;
+long* generVehicule(long i) {
+    long* tab = malloc(sizeof(long)*i);
+    for (long c=0; c<i; c++) {
+        tab[c]=rand()%302;
     }
     return tab;
 }
 
-int* generStationDepart(int i) {
-    int* tabDepart = malloc(sizeof(int)*i);
-    int val=0;
-    int compteur=0;
-    while (compteur<i) {
-        val=rand()%55803;
-        tabDepart[compteur]=val;
-        compteur+=1;
+long* generStationDepart(long i) {
+    long* tabDepart = malloc(sizeof(long)*i);
+    for (long c=0; c<i; c++) {
+        tabDepart[c]=rand()%55803;;
     }
     return tabDepart;
 }
 
-int* generStationArrivee(int i, int tabDepart[]) {
-    int* tabArrivee = malloc(sizeof(int)*i);
-    int val=0;
-    int compteur=0;
-    while (compteur<i) {
+long* generStationArrivee(long i, long tabDepart[]) {
+    long* tabArrivee = malloc(sizeof(long)*i);
+    long val=0;
+    for (long c=0; c<i; c++) {
         val=rand()%55803;
-        while (val == tabDepart[compteur]) {
+        while (val == tabDepart[c]) {
             val=rand()%55803;
         }
-        tabArrivee[compteur]=val;
-        compteur+=1;
+        tabArrivee[c]=val;
     }
     return tabArrivee;
 }
 
-void free_tab(int* tab){
+void free_tab(long* tab){
     free(tab);
 }

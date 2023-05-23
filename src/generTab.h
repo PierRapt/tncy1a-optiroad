@@ -4,12 +4,12 @@
 #ifndef __GENERTAB_H__
 #define __GENERTAB_H__
 
-int* generVehicule(int i);
+long* generVehicule(long i);
 
-int* generStationDepart(int i);
+long* generStationDepart(long i);
 
-int* generStationArrivee(int i, int tabDepart[]);
+long* generStationArrivee(long i, long tabDepart[]);
 
-void free_tab(int* tab);
+void free_tab(long* tab);
 
 #endif
