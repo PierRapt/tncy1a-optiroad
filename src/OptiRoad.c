@@ -3,11 +3,11 @@
 #include "graphe_dijkstra.h"
 
 int main(){
-    printf("Bienvenu sur OptiRoad !\n");
+    printf("Bienvenue sur OptiRoad !\n");
     int mode=0;
     while(mode!=1 && mode!=2){
         printf("\n1 : Trouvez un trajet pour votre voyage\n");
-        printf("2 : Effectuer une simulation (indisponible pour le moment)\n");
+        printf("2 : Effectuez une simulation (indisponible pour le moment)\n");
         printf("Veuillez entrer 1 ou 2 :");
         scanf("%d",&mode);
     }
@@ -28,7 +28,7 @@ int main(){
         ajout_sommet_graphe(grapheDijkstra, n-1, lat, lon);
 
         int cmin;
-        printf("Entrée la valeur de charge minimum que vous voulez avoir :\n");
+        printf("Entrez la valeur de charge minimum que vous voulez avoir :\n");
         scanf("%d",&cmin);
 
         long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, n-2, n-1, Tesla, cmin);
@@ -45,6 +45,6 @@ int main(){
         free(listeRetourDijkstra);
     }
     else{
-        printf("\nEffectuer une simulation (indisponible pour le moment)\n");
+        printf("\nEffectuez une simulation (indisponible pour le moment)\n");
     }
 }

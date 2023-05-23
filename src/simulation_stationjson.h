@@ -1,8 +1,8 @@
 #include <stdbool.h>
 #include "linked_list_voiture.h"
 
-#ifndef __STATION_H__
-#define __STATION_H__
+#ifndef __SIMULATION_STATION_H__
+#define __SIMULATION_STATION_H__
 
 typedef struct station {
   char* nom;
@@ -15,41 +15,50 @@ typedef struct station {
   //bool priseCHADEMO;
   //bool priseAutre;
   int nbp_occupe; //nombre de prises occupees
-  linked_list_voiture_t* file_d_attente; 
+  linked_list_voiture_simulation_t* file_d_attente; 
 } station;
 
-char** tableauStations();
+typedef struct tab_station{
+  station** stations;
+  int taille;
+}tab_station;
 
-char* nomStation(int i, char** tableau);
+char** tableauStations_simulation();
 
-char* nbpdc(int i, char** tableau);
+char* nomStation_simulation(int i, char** tableau);
 
-char* priseEF(int i, char** tableau);
+char* nbpdc_simulation(int i, char** tableau);
 
-char* prise2(int i, char** tableau);
+char* priseEF_simulation(int i, char** tableau);
 
-char* priseCCS(int i, char** tableau);
+char* prise2_simulation(int i, char** tableau);
 
-char* priseChademo(int i, char** tableau);
+char* priseCCS_simulation(int i, char** tableau);
 
-char* priseAutre(int i, char** tableau);
+char* priseChademo_simulation(int i, char** tableau);
 
-char* longitude(int i, char** tableau);
+char* priseAutre_simulation(int i, char** tableau);
 
-char* latitude(int i, char** tableau);
+char* longitude_simulation(int i, char** tableau);
 
-void freetab(char** tableau);
+char* latitude_simulation(int i, char** tableau);
 
-bool appartient(char** tableau, char* name, int count);
+void freetab_simulation(char** tableau, char** tableauSansDoublon);
 
-char** tableauSansDoublons(char** tableauStations, double latmin, double latmax, double longmin, double longmax);
+bool appartient_simulation(char** tableau, char* name, int count);
+
+char** tableauSansDoublons_simulation(char** tableauStations, double latmin, double latmax, double longmin, double longmax);
+
+tab_station* tab_station_create(char** tabStations);
 
 station* create_station(int i, char** tab);
 
-void empile(station* s, voiture* vehicule);
+void empile(station* s, voiture_simulation* vehicule);
 
 void depile_file(station* s);
 
 void freeStation(station* s);
+
+void free_tab_station(tab_station* tab);
 
 #endif

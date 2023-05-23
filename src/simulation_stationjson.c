@@ -5,7 +5,7 @@
 
 #include "simulation_stationjson.h"
 
-char** tableauStations() {
+char** tableauStations_simulation() {
     char *filename = "../consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -131,16 +131,16 @@ char** tableauStations() {
     return tableau;
 }
 
-char** tableauSansDoublons(char** tableauStations, double latmin, double latmax, double longmin, double longmax){
-    char** vraiTableau = malloc(157086*sizeof(char*)+128); 
+char** tableauSansDoublons_simulation(char** tableauStations, double latmin, double latmax, double longmin, double longmax){
+    char** vraiTableau = malloc(157086*sizeof(char)*100+128+1); 
     int compteur = 9;
     bool flag = false;
-    for(int i=0; i< 157086+16;i++){
+    for(int i=0; i< 157086+16+1;i++){
         vraiTableau[i]="Walibi";
     }
     if(atoi(tableauStations[8])>latmin && atoi(tableauStations[8])<latmax && atoi(tableauStations[7])>longmin && atoi(tableauStations[7])<longmax){
         for(int i=0; i<9; i++){
-            vraiTableau[i]=tableauStations[i];
+            vraiTableau[i+1]=tableauStations[i];
         }
     }
     int part=488187/900;//on partitionne pour avoir des pourcentages d'avancement
@@ -153,26 +153,28 @@ char** tableauSansDoublons(char** tableauStations, double latmin, double latmax,
         }
         if(atoi(tableauStations[i+8])>latmin && atoi(tableauStations[i+8])<latmax && atoi(tableauStations[i+7])>longmin && atoi(tableauStations[i+7])<longmax){
             for(int j=0; j < compteur; j=j+9){
-                if((strcmp(tableauStations[i],vraiTableau[j])==0)&&(strcmp(tableauStations[i+8],vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0)){
+                if((strcmp(tableauStations[i],vraiTableau[j+1])==0)&&(strcmp(tableauStations[i+8],vraiTableau[j+8+1])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7+1])==0)){
                     flag = true;
                     break;
                 }
             }
             if(flag==false){
                 for(int k = 0; k<9; k++){
-                vraiTableau[compteur+k]=tableauStations[i+k];
+                vraiTableau[compteur+k+1]=tableauStations[i+k];
                 } 
                 compteur=compteur+9;  
             }
             flag = false;
         }
     }
-    printf("%i\n",compteur);
+    //printf("%i\n",compteur);
+    vraiTableau[0]=malloc(sizeof(int));
+    sprintf(vraiTableau[0], "%d", compteur);
     return vraiTableau;
 }
 
 
-char* nomStation(int i, char** tableau) {
+char* nomStation_simulation(int i, char** tableau) {
     if (i==0) {
         return tableau[i];
     } else {
@@ -180,7 +182,7 @@ char* nomStation(int i, char** tableau) {
         }
 } 
 
-char* nbpdc(int i, char** tableau) {
+char* nbpdc_simulation(int i, char** tableau) {
     if (i==0) {
         return tableau[i+1];
     } else {
@@ -188,7 +190,7 @@ char* nbpdc(int i, char** tableau) {
         }
 }
 
-char* priseEF(int i, char** tableau) {
+char* priseEF_simulation(int i, char** tableau) {
     if (i==0) {
         return tableau[i+2];
     } else {
@@ -196,7 +198,7 @@ char* priseEF(int i, char** tableau) {
         }
 }
 
-char* prise2(int i, char** tableau) {
+char* prise2_simulation(int i, char** tableau) {
     if (i==0) {
         return tableau[i+3];
     } else {
@@ -204,7 +206,7 @@ char* prise2(int i, char** tableau) {
         }
 }
 
-char* priseCCS(int i, char** tableau) {
+char* priseCCS_simulation(int i, char** tableau) {
     if (i==0) {
         return tableau[i+4];
     } else {
@@ -212,7 +214,7 @@ char* priseCCS(int i, char** tableau) {
         }
 }
 
-char* priseChademo(int i, char** tableau) {
+char* priseChademo_simulation(int i, char** tableau) {
     if (i==0) {
         return tableau[i+5];
     } else {
@@ -220,14 +222,14 @@ char* priseChademo(int i, char** tableau) {
         }
 }
 
-char* priseAutre(int i, char** tableau) {
+char* priseAutre_simulation(int i, char** tableau) {
     if (i==0) {
         return tableau[i+6];
     } else {
         return tableau[i*9+6];
         }
 }
-char* longitude(int i, char** tableau) {
+char* longitude_simulation(int i, char** tableau) {
     if (i==0) {
         return tableau[i+7];
     } else {
@@ -235,7 +237,7 @@ char* longitude(int i, char** tableau) {
         }
 }
 
-char* latitude(int i, char** tableau) {
+char* latitude_simulation(int i, char** tableau) {
     if (i==0) {
         return tableau[i+8];
     } else {
@@ -243,14 +245,16 @@ char* latitude(int i, char** tableau) {
         }
 }
 
-void freetab(char** tableau) {
+void freetab_simulation(char** tableau, char** tableauSansDoublon) {
     for (int i=0; i<488187; i++){
         free(tableau[i]);
     }
     free(tableau);
+    free(tableauSansDoublon[0]);
+    free(tableauSansDoublon);
 }
 
-bool appartient(char** tableau, char* name, int count){
+bool appartient_simulation(char** tableau, char* name, int count){
     for(int i = 0; i <count/9; i++){
         if(strcmp(name,tableau[9*i])){
             return true;
@@ -259,16 +263,27 @@ bool appartient(char** tableau, char* name, int count){
     return false;
 }
 
+tab_station* tab_station_create(char** tabStations){
+    int taille = atoi(tabStations[0]);
+    tab_station* tab = malloc(sizeof(tab_station));
+    tab->taille = taille;
+    tab->stations=malloc(sizeof(station)*taille);
+    for (int i=0; i<taille; i++){
+        tab->stations[i] = create_station(i, tabStations);
+    }
+    return(tab);
+}
+
 station* create_station(int i, char** tab){
     station* s = malloc(sizeof(station));
-    s->nom = nomStation(i, tab);
-    s->nbpdc = atoi(nbpdc(i, tab));
+    s->nom = nomStation_simulation(i, tab);
+    s->nbpdc = atoi(nbpdc_simulation(i, tab));
     s->nbp_occupe = 0;
     s->file_d_attente = list_create_v();
     return s;
 }
 
-void empile(station* s, voiture* vehicule){
+void empile(station* s, voiture_simulation* vehicule){
     list_append_v(s->file_d_attente, vehicule);
 }
 
@@ -279,4 +294,12 @@ void depile_file(station* s){
 void freeStation(station* s){
     list_destroy_v(s->file_d_attente);
     free(s);
+}
+
+void free_tab_station(tab_station* tab){
+    for (int i=0; i<tab->taille; i++){
+        freeStation(tab->stations[i]);
+    }
+    free(tab->stations);
+    free(tab);
 }

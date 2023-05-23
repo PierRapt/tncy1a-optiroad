@@ -4,20 +4,22 @@
 
 #include "simulation_vehiculejson.h"
 
-voiture* newVoiture(int i){
-    voiture* vehicule = malloc(sizeof(voiture)+3*100*sizeof(char));
-    vehicule->nom = nomVehicule(1);
-    vehicule->capa = capacite(1);
-    vehicule->conso = consommation(1);
-    vehicule-> nport = nomPort(1);
-    vehicule->nportrap = nomPortRapide(1);
-    vehicule->vchar = vCharge(i);
-    vehicule->vchargerap = vChargeRapide(i);
-    vehicule->dijkstra = list_create();
+voiture_simulation* newVoiture_simulation(int i, int conso, int capa){
+    voiture_simulation* vehicule = malloc(sizeof(voiture_simulation)+3*100*sizeof(char));
+    vehicule->nom = nomVehicule_simulation(1);
+    vehicule->capa = malloc(sizeof(char)*100);
+    vehicule->conso = malloc(sizeof(char)*100);
+    sprintf(vehicule->capa,"%d",capa);
+    sprintf(vehicule->conso, "%d",conso);
+    vehicule-> nport = nomPort_simulation(1);
+    vehicule->nportrap = nomPortRapide_simulation(1);
+    vehicule->vchar = vCharge_simulation(i);
+    vehicule->vchargerap = vChargeRapide_simulation(i);
+    vehicule->dijkstra = NULL;
     return vehicule;
 }
 
-void free_voiture(voiture* vehicule) {
+void free_voiture_simulation(voiture_simulation* vehicule) {
     free(vehicule->nom);
     free(vehicule->nport);
     free(vehicule->nportrap);
@@ -25,13 +27,15 @@ void free_voiture(voiture* vehicule) {
     free(vehicule->conso);
     free(vehicule->vchar);
     free(vehicule->vchargerap);
-    list_destroy(vehicule->dijkstra);
+    if(vehicule->dijkstra!=NULL){
+        list_destroy(vehicule->dijkstra);
+    }
     free(vehicule);
 }
 
 
 
-char* nomVehicule(int i) {
+char* nomVehicule_simulation(int i) {
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -62,7 +66,7 @@ char* nomVehicule(int i) {
     return NULL;
 }
 
-char* consommation(int i){
+char* consommation_simulation(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -93,7 +97,7 @@ char* consommation(int i){
     return NULL;
 }
 
-char* capacite(int i){
+char* capacite_simulation(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -124,7 +128,7 @@ char* capacite(int i){
     return NULL;
 }
 
-char* nomPort(int i){
+char* nomPort_simulation(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -155,7 +159,7 @@ char* nomPort(int i){
     return NULL;
 }
 
-char* nomPortRapide(int i){
+char* nomPortRapide_simulation(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -186,7 +190,7 @@ char* nomPortRapide(int i){
     return NULL;
 }
 
-char* vCharge(int i){
+char* vCharge_simulation(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -217,7 +221,7 @@ char* vCharge(int i){
     return NULL;
 }
 
-char* vChargeRapide(int i){
+char* vChargeRapide_simulation(int i){
     char *filename = "../donnees_vehicules.json";
     FILE *fp = fopen(filename, "r");
     char line[1000];
@@ -248,13 +252,14 @@ char* vChargeRapide(int i){
     return NULL;
 }
 
-void ajoutTrajet(voiture* vehicule, long* dijkstra){
+void ajoutTrajet(voiture_simulation* vehicule, long* dijkstra){
+    vehicule->dijkstra=list_create();
     for (long i=1; i <= dijkstra[0]; i++){
         list_append(vehicule->dijkstra, dijkstra[i]);
     }
 }
 
-void avance(voiture* vehicule){
+void avance(voiture_simulation* vehicule){
     depile(vehicule->dijkstra);
 }
 

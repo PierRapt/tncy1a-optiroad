@@ -5,13 +5,13 @@
 
 int main() {
     int i = 69;
-    char* nom = nomVehicule(i);
-    char* conso = consommation(i);
-    char* capa = capacite(i);
-    char* nport = nomPort(i);
-    char* nportrap = nomPortRapide(i);
-    char* vch = vCharge(i);
-    char* vchargerap = vChargeRapide(i);
+    char* nom = nomVehicule_simulation(i);
+    char* conso = consommation_simulation(i);
+    char* capa = capacite_simulation(i);
+    char* nport = nomPort_simulation(i);
+    char* nportrap = nomPortRapide_simulation(i);
+    char* vch = vCharge_simulation(i);
+    char* vchargerap = vChargeRapide_simulation(i);
     printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n", nom, conso, capa, nport, nportrap, vch, vchargerap);
     free(nom);
     free(nport);
@@ -22,11 +22,11 @@ int main() {
     free(vchargerap);
 
     long list[4] = {3,123,456,789};
-    voiture* vehicule = newVoiture(1);
+    voiture_simulation* vehicule = newVoiture_simulation(1, 5, 120);
     ajoutTrajet(vehicule, list);
     list_print(vehicule->dijkstra);
     avance(vehicule);
     list_print(vehicule->dijkstra);
-    free_voiture(vehicule);
+    free_voiture_simulation(vehicule);
 }
 
