@@ -3,7 +3,7 @@ CFLAGS=-std=c99 -Wall -Wextra -pedantic -fdiagnostics-color=always
 CFLAGS+=-O0 -g3 -fsanitize=address -fno-omit-frame-pointer -fno-optimize-sibling-calls
 LDFLAGS+=-fsanitize=address
 
-ALL_EXECUTABLES=graphe_test graphe_functions_test stationjsonTest vehiculejsonTest graphe_dijkstra_test simulation_test OptiRoad generTabTest
+ALL_EXECUTABLES=graphe_test graphe_functions_test stationjsonTest vehiculejsonTest graphe_dijkstra_test simulation_test OptiRoad generTabTest simulation_vehiculejsonTest simulation_stationjsonTest
 
 
 all: $(ALL_EXECUTABLES)
@@ -60,6 +60,23 @@ graphe_dijkstra_test.o: graphe_dijkstra_test.c graphe.h vehiculejson.h stationjs
 
 graphe_dijkstra_test: graphe_dijkstra_test.o graphe_dijkstra.o graphe.o vehiculejson.o stationjson.o graphe_functions.o
 
+
+linked_list_long.o : linked_list_long.c linked_list_long.h
+
+simulation_vehiculejsonTest : simulation_vehiculejsonTest.o simulation_vehiculejson.o linked_list_long.o 
+
+simulation_vehiculejsonTest.o : simulation_vehiculejsonTest.c simulation_vehiculejson.h
+
+simulation_vehiculejson.o : simulation_vehiculejson.c simulation_vehiculejson.h
+
+linked_list_voiture.o : linked_list_voiture.c linked_list_voiture.h
+
+simulation_stationjsonTest : simulation_stationjsonTest.o simulation_stationjson.o linked_list_voiture.o simulation_vehiculejson.o linked_list_long.o
+
+simulation_stationjsonTest.o : simulation_stationjsonTest.c simulation_stationjson.h
+
+simulation_stationjson.o : simulation_stationjson.c simulation_stationjson.h
+
 simulation.o: simulation.c graphe.h vehiculejson.h stationjson.h graphe_functions.h graphe_dijkstra.h generTab.h filesAttente.h
 
 simulation_test.o: simulation_test.c graphe.h vehiculejson.h stationjson.h graphe_functions.h graphe_dijkstra.h generTab.h filesAttente.h
@@ -69,7 +86,7 @@ simulation_test: simulation_test.o simulation.o graphe.o vehiculejson.o stationj
 clean: 
 	rm -f *.o ${ALL_EXECUTABLES}
 
-test : graphe_test graphe_functions_test stationjsonTest vehiculejsonTest graphe_dijkstra_test simulation_test generTabTest
+test : graphe_test graphe_functions_test stationjsonTest vehiculejsonTest graphe_dijkstra_test simulation_test generTabTest simulation_vehiculejsonTest simulation_stationjsonTest
 	./stationjsonTest 
 	./vehiculejsonTest  
 	./graphe_functions_test 
@@ -77,6 +94,8 @@ test : graphe_test graphe_functions_test stationjsonTest vehiculejsonTest graphe
 	./graphe_dijkstra_test
 	./simulation_test
 	./generTabTest
+	./simulation_vehiculejsonTest
+	./simulation_stationjsonTest
 
 .SILENT: clean test
 
