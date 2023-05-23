@@ -31,7 +31,11 @@ int main(){
         printf("Entrez la valeur de charge minimum que vous voulez avoir :\n");
         scanf("%d",&cmin);
 
-        long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, n-2, n-1, Tesla, cmin);
+        int cmax;
+        printf("Entrez le temps maximum que vous voulez attendre à une station (en minutes) :\n");
+        scanf("%d",&cmax);
+
+        long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, n-2, n-1, Tesla, cmin, cmax);
         printf("\nLatitudes,longitudes et noms des stations des étapes:\n");
         for (long i=1; i <= listeRetourDijkstra[0]; i++){
             printf("%f, %f  %s\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]),nomStation(i, tab_sans_doublons));

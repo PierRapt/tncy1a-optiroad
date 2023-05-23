@@ -167,7 +167,7 @@ char** tableauSansDoublons_simulation(char** tableauStations, double latmin, dou
             flag = false;
         }
     }
-    //printf("%i\n",compteur);
+    printf("%i\n",compteur);
     vraiTableau[0]=malloc(sizeof(int));
     sprintf(vraiTableau[0], "%d", compteur);
     return vraiTableau;
@@ -269,7 +269,7 @@ tab_station* tab_station_create(char** tabStations){
     tab->taille = taille;
     tab->stations=malloc(sizeof(station)*taille);
     for (int i=0; i<taille; i++){
-        tab->stations[i] = create_station(i, tabStations);
+        tab->stations[i] = create_station(i+1, tabStations);
     }
     return(tab);
 }
@@ -287,8 +287,8 @@ void empile(station* s, voiture_simulation* vehicule){
     list_append_v(s->file_d_attente, vehicule);
 }
 
-void depile_file(station* s){
-    depile_v(s->file_d_attente);
+voiture_simulation* depile_file(station* s){
+    return depile_v(s->file_d_attente);
 }
 
 void freeStation(station* s){

@@ -14,6 +14,7 @@ typedef struct _voiture_simulation_t voiture_simulation_t;
 
 struct _linked_list_voiture_simulation_t {
   voiture_simulation_t *head;
+  int taille;
 };
 
 typedef struct _linked_list_voiture_simulation_t linked_list_voiture_simulation_t;
@@ -26,7 +27,7 @@ void list_prepend_v(linked_list_voiture_simulation_t *one_list, voiture_simulati
 
 voiture_simulation* list_first_v(linked_list_voiture_simulation_t *one_list);
 
-void depile_v(linked_list_voiture_simulation_t *one_list);
+voiture_simulation* depile_v(linked_list_voiture_simulation_t *one_list);
 
 void list_append_v(linked_list_voiture_simulation_t *one_list, voiture_simulation* one_value);
 

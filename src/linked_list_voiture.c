@@ -16,7 +16,7 @@ linked_list_voiture_simulation_t *list_create_v(void) {
   if (new_list == NULL) {
     err(ENOMEM, "can't allocate a new list");
   }
-
+  new_list->taille=0;
   return new_list;
 }
 
@@ -34,7 +34,7 @@ void list_prepend_v(linked_list_voiture_simulation_t *one_list, voiture_simulati
   }
   new_voiture_simulation->value = one_value;
   new_voiture_simulation->next = one_list->head;
-
+  one_list->taille++;
   one_list->head = new_voiture_simulation;
 }
 
@@ -45,10 +45,11 @@ voiture_simulation* list_first_v(linked_list_voiture_simulation_t *one_list) {
   return one_list->head->value;
 }
 
-void depile_v(linked_list_voiture_simulation_t *one_list){
+voiture_simulation* depile_v(linked_list_voiture_simulation_t *one_list){
   voiture_simulation_t* first = one_list->head;
   one_list->head = one_list->head->next;
-  free(first);
+  one_list->taille--;
+  return(first->value);
 }
 
 void list_append_v(linked_list_voiture_simulation_t *one_list, voiture_simulation* one_value) {
@@ -60,7 +61,7 @@ void list_append_v(linked_list_voiture_simulation_t *one_list, voiture_simulatio
   }
   new_voiture_simulation->value = one_value;
   new_voiture_simulation->next = NULL;
-
+  one_list->taille++;
   voiture_simulation_t *current = one_list->head;
   if (current == NULL) {
     one_list->head = new_voiture_simulation;
@@ -109,7 +110,7 @@ void list_print_v(linked_list_voiture_simulation_t *one_list) {
 void list_insert_v(linked_list_voiture_simulation_t *one_list, voiture_simulation* one_value, int index) {
   assert(one_list != NULL);
   assert(!list_is_empty_v(one_list) || index == 0);
-
+  one_list->taille++;
   if (index == 0) {
     list_prepend_v(one_list, one_value);
     return;

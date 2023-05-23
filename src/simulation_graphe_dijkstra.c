@@ -2,7 +2,7 @@
 
 long* dijkstra_simulation(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture_simulation* voiture, double valeur_charge_min, int nb_minutes_charge_max) {
     float autonomie = ((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100));   //censé limiter l'autonomie avec la valeur indiquée en paramètre
-    printf("L'autonomie est: %f \n",autonomie);
+    //printf("L'autonomie est: %f \n",autonomie);
     long depart = sommetDepart;
     long arrivee = sommetArrivee;
     long nombreSommets = n;
@@ -102,7 +102,7 @@ long* dijkstra_simulation(graphe* grapheDijkstra, char** tab_sans_doublons, long
     
     long* listeRetourDijkstra = malloc(sizeof(long)*(nombreSommetsChemin+1));
     listeRetourDijkstra[0]=nombreSommetsChemin;
-    printf("Le chemin le plus court est donc : \n");
+/*    printf("Le chemin le plus court est donc : \n");
     for (long i = nombreSommetsChemin-1; i >= 0; i--) {
         listeRetourDijkstra[nombreSommetsChemin-i]=chemin[i];
         printf("(%li) ", chemin[i]);
@@ -118,7 +118,7 @@ long* dijkstra_simulation(graphe* grapheDijkstra, char** tab_sans_doublons, long
     }
     printf("\n");
     printf("Distance total du trajet :%f\n",distanceTotale);
-    printf("Distance a vol d'oiseau :%f\n", getPoids(grapheDijkstra,depart,arrivee));
+    printf("Distance a vol d'oiseau :%f\n", getPoids(grapheDijkstra,depart,arrivee));*/
     return listeRetourDijkstra;
 } 
 

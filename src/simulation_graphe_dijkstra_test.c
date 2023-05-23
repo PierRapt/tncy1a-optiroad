@@ -17,7 +17,7 @@ int main() {
         printf("%f, %f\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]));
     }
     printf("\n");
-    printf("test 9805 9806 :%f    %s     %s", getPoids(grapheDijkstra,9805,9806),nomStation(9805,tab_sans_doublons),nomStation(9806,tab_sans_doublons));
+    printf("test 9805 9806 :%f    %s     %s", getPoids(grapheDijkstra,9805,9806),nomStation_simulation(9805,tab_sans_doublons),nomStation_simulation(9806,tab_sans_doublons));
     free_voiture_simulation(Tesla);
     freetab_simulation(tab_stations, tab_sans_doublons);
     supprGraphe(grapheDijkstra);

@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include<unistd.h> //sous Linux
+//#include<windows.h> //sous windows
 #include "simulation.h"
 
 void simulation(double latmin, double latmax, double longmin, double longmax){
@@ -13,7 +15,7 @@ void simulation(double latmin, double latmax, double longmin, double longmax){
     float lat1, lat2, long1, long2;
     int capa, conso;
     fscanf(fp, "%d", &nb_vehicules);
-    
+
     char** tab_stations=tableauStations_simulation();
     char** tab_sans_doublons = tableauSansDoublons_simulation(tab_stations, latmin, latmax, longmin, longmax);
     tab_station* tabStations = tab_station_create(tab_sans_doublons);
@@ -25,18 +27,41 @@ void simulation(double latmin, double latmax, double longmin, double longmax){
         tabVoiture[i]=newVoiture_simulation(i, conso, capa);
         ajout_sommet_graphe_simulation(grapheDijkstra, n-2*i-1, lat1, long1);
         ajout_sommet_graphe_simulation(grapheDijkstra, n-2*i-2, lat2, long2);
-        dijkstra_list = dijkstra_simulation(grapheDijkstra, tab_sans_doublons, n-2*i-1, n-2*i-2, tabVoiture[i], 20);
+        dijkstra_list = dijkstra_simulation(grapheDijkstra, tab_sans_doublons, n-2*i-1, n-2*i-2, tabVoiture[i], 50, 20);
         ajoutTrajet(tabVoiture[i], dijkstra_list);
+        free(dijkstra_list);
+        tabVoiture[i]->temps_restant = getPoids(grapheDijkstra, list_get(tabVoiture[i]->dijkstra, 0), list_get(tabVoiture[i]->dijkstra, 1))/80/60;
     }
 
-    for (int i=0; i<nb_vehicules; i++){
-        free_voiture_simulation(tabVoiture[i]);
-    }
     freetab_simulation(tab_stations, tab_sans_doublons);
     supprGraphe(grapheDijkstra);
     fclose(fp);
 
-    //A completer
+    int nb_vehicule_actif = nb_vehicules;
+    int time=0;
+    int counter=0;
+    while(nb_vehicule_actif>0){
+        printf("%d\n",time);
+        printf("Les voitures :  nom     etat    temps restant\n");
+        counter+=2;
+        time+=10;
+        for (int i=0; i<nb_vehicules; i++){
+            if(tabVoiture[i]->dijkstra!=NULL){
+                next_step(grapheDijkstra,tabStations,tabVoiture[i]);
+                counter++;
+            }
+        }
+        printf("Les sattions pleines :  nom     taille file\n");
+        counter++;
+        counter+=printStations(tabStations);
+        sleep(1);
+        for (int i=0; i<counter; i++){
+            printf("\033[1A");
+            printf("                                                                \n");
+            printf("\033[1A");
+        }
+    }
+    
 
     free_tab_station(tabStations);
     for (int i=0; i<nb_vehicules; i++){
@@ -44,6 +69,61 @@ void simulation(double latmin, double latmax, double longmin, double longmax){
     }
     free(tabVoiture);
 
+}
+
+void next_step(graphe* grapheDijkstra,tab_station* tabStations,voiture_simulation* vehicule){
+    if(vehicule->file_d_attente==0){
+        printf("- %s    F\n", vehicule->nom);
+    }
+    else{
+        if(vehicule->temps_restant<0 && vehicule->temps_restant!=-10){
+            vehicule->temps_restant=-10;
+            addInStation(tabStations->stations[list_get(vehicule->dijkstra,0)], vehicule);
+        }
+        if(vehicule->temps_recharge>20){
+            printf("- %s    S  %d\n", vehicule->nom, vehicule->temps_recharge);
+            vehicule->temps_recharge-=10;
+        }
+        if(vehicule->temps_recharge<20 && vehicule->temps_recharge!=-10){
+            vehicule->temps_recharge=-10;
+            if(tabStations->stations[list_get(vehicule->dijkstra,0)]->file_d_attente->taille==0){
+                tabStations->stations[list_get(vehicule->dijkstra,0)]->nbp_occupe--;
+            }
+            else{
+                voiture_simulation* vehicule_bis = depile_file(tabStations->stations[list_get(vehicule->dijkstra,0)]);
+                vehicule_bis->file_d_attente=0;
+                vehicule_bis->temps_recharge = atoi(vehicule->vchargerap)/3600*60;
+            }
+            avance(vehicule->dijkstra);
+            vehicule->temps_restant = getPoids(grapheDijkstra, list_get(vehicule->dijkstra, 0), list_get(vehicule->dijkstra, 1))/80/60;
+        }
+        if(vehicule->temps_restant>0){
+            printf("- %s    R  %d\n", vehicule->nom, vehicule->temps_restant);
+            vehicule->temps_restant-=10;
+        }
+    }
+}
+
+void addInStation(station* s,voiture_simulation* vehicule){
+    if(s->nbp_occupe<s->nbpdc){
+        s->nbp_occupe++;
+        vehicule->temps_recharge = atoi(vehicule->vchargerap)/3600*60;
+    }
+    else{
+        empile(s, vehicule);
+        vehicule->file_d_attente=1;
+    }
+}
+
+int printStations(tab_station* tabStations){
+    int count=0;
+    for(int i=0; i<tabStations->taille; i++){
+        if(tabStations->stations[i]->nbpdc==tabStations->stations[i]->nbp_occupe){
+            printf("- %s    %d\n", tabStations->stations[i]->nom, tabStations->stations[i]->file_d_attente->taille);
+            count++;
+        }
+    }
+    return count;
 }
 
 linked_list_int_long_t* charge_create(){

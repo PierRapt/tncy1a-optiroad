@@ -55,7 +55,7 @@ station* create_station(int i, char** tab);
 
 void empile(station* s, voiture_simulation* vehicule);
 
-void depile_file(station* s);
+voiture_simulation* depile_file(station* s);
 
 void freeStation(station* s);
 
