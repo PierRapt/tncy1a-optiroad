@@ -32,9 +32,9 @@ int main(){
         scanf("%d",&cmin);
 
         long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, n-2, n-1, Tesla, cmin);
-        printf("\nLatitudes et longitudes des étapes:\n");
+        printf("\nLatitudes,longitudes et noms des stations des étapes:\n");
         for (long i=1; i <= listeRetourDijkstra[0]; i++){
-            printf("%f, %f\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]));
+            printf("%f, %f  %s\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]),nomStation(i, tab_sans_doublons));
         }
         printf("\nVisualiser le trajet :\nhttps://www.dcode.fr/geolocalisation-coordonnees\n");
         printf("\n");
