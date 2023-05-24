@@ -163,7 +163,7 @@ char** tableauSansDoublons(char** tableauStations){
         }
         flag = false;
     }
-    printf("%i\n",compteur);
+    //printf("%i\n",compteur);
     return vraiTableau;
 }
 
