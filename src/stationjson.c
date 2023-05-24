@@ -151,7 +151,7 @@ char** tableauSansDoublons(char** tableauStations){
             c++;
         }
         for(int j=0; j < compteur; j=j+9){
-            if((strcmp(tableauStations[i],vraiTableau[j])==0)&&(strcmp(tableauStations[i+8],vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0)){
+            if((strcmp(tableauStations[i],vraiTableau[j])==0)||((strcmp(tableauStations[i+8],vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0))){
                 flag = true;
                 break;
             }

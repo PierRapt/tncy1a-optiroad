@@ -93,10 +93,22 @@ float getPoids(graphe* g, long sommet1, long sommet2){
     }
     long id=idSommet(sommetMax)+2+sommetMin;//calcule la position du sommet dans le graphe
     if (id<ng1){
-        return(g->s1[id]);
+        float NaNorNot = (g->s1[id]);
+        if (NaNorNot!=NaNorNot){
+            return 0;
+        }
+        else{
+            return NaNorNot;
+        }
     }
     else{
-        return(g->s2[id-ng1]);
+        float NaNorNot = (g->s2[id-ng1]);
+        if (NaNorNot!=NaNorNot){
+            return 0;
+        }
+        else{
+            return NaNorNot;
+        }
     }
 }
 
