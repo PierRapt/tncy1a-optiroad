@@ -22,10 +22,10 @@ float getVraieLongitude_simulation(long sommet);
 
 float getVraieLatitude_simulation(long sommet);
 
-long vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_simulation* voiture);//on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
+int vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_simulation* voiture);//on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
 
-long vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulation* voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
+int vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulation* voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
 
-long conversion_simulation(char*);
+int conversion_simulation(char*);
 
 #endif

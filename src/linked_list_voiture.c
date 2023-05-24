@@ -52,6 +52,7 @@ voiture_simulation* depile_v(linked_list_voiture_simulation_t *one_list){
   voiture_simulation* value = first->value;
   free(first);
   return(value);
+
 }
 
 void list_append_v(linked_list_voiture_simulation_t *one_list, voiture_simulation* one_value) {

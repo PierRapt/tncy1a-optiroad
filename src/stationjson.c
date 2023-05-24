@@ -126,17 +126,16 @@ char** tableauStations() {
             count++;
         }
     }
-    printf("%d\n", count);
+    //printf("%d\n", count);
     printf("\n");
     return tableau;
 }
 
-
 char** tableauSansDoublons(char** tableauStations){
-    char** vraiTableau = malloc(156915*sizeof(char*)); 
+    char** vraiTableau = malloc(157086*sizeof(char*)+128); 
     int compteur = 9;
     bool flag = false;
-    for(int i=0; i< 156915;i++){
+    for(int i=0; i< 157086+16;i++){
         vraiTableau[i]="Walibi";
     }
     for(int i=0; i<9; i++){
@@ -151,7 +150,7 @@ char** tableauSansDoublons(char** tableauStations){
             c++;
         }
         for(int j=0; j < compteur; j=j+9){
-            if((strcmp(tableauStations[i],vraiTableau[j])==0)||((strcmp(tableauStations[i+8],vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0))){
+            if((strcmp(tableauStations[i],vraiTableau[j])==0)&&(strcmp(tableauStations[i+8],vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0)){
                 flag = true;
                 break;
             }
@@ -168,66 +167,6 @@ char** tableauSansDoublons(char** tableauStations){
     return vraiTableau;
 }
 
-
-/*unsigned long djbhash(char* str) {  //djb hash
-    unsigned long hash = 5381;
-    int c;
-
-    while ((c = *str++)) {
-        hash = ((hash << 5) + hash) + c;
-    }
-    return hash;
-}
-
-char** tableauSansDoublons(char** tableauStations) {
-    char** vraiTableau = malloc(138474 * sizeof(char*));
-    int compteur = 0;
-    bool flag = false;
-    unsigned long* hashTable = calloc(138510,sizeof(unsigned long));
-
-    for(int i=0; i< 138474;i++){
-        vraiTableau[i]="Walibi";
-    }
-
-    for (int i=0; i<9; i++) {
-        vraiTableau[i] = tableauStations[i];
-    }
-
-    int part=488187/900;//on partitionne pour avoir des pourcentages d'avancement
-    int c=1;
-
-    for (int i = 0; i < 488187; i += 9) {
-        if (i==(int)(c*part)*9){
-            printf("\033[1A");
-            printf("%d%% Suppression des doublons\n",c);//on print l'avancement
-            c++;
-        }
-        char* currentStation = tableauStations[i];
-        unsigned long hash = djbhash(currentStation);
-        int index = hash % 138510;
-
-        if (hashTable[index] != hash) {
-            for (int j = 0; j < compteur; j += 9) {
-                if ((strcmp(tableauStations[i],vraiTableau[j])==0)&&(strcmp(tableauStations[i+8], vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0)){
-                    flag = true;
-                    break;
-                }
-            }
-            if (flag == false) {
-                for (int k=0; k<9; k++) {
-                    vraiTableau[compteur+k] = tableauStations[i+k];
-                }
-                compteur +=9;
-            }
-            flag = false;
-            hashTable[index] = hash;
-        }
-    }
-
-    free(hashTable);
-    printf("%i\n",compteur);
-    return vraiTableau;
-}*/
 
 char* nomStation(int i, char** tableau) {
     if (i==0) {

@@ -5,7 +5,7 @@
 #include "simulation_vehiculejson.h"
 
 voiture_simulation* newVoiture_simulation(int i, int conso, int capa){
-    voiture_simulation* vehicule = malloc(sizeof(voiture_simulation)+3*100*sizeof(char));
+    voiture_simulation* vehicule = malloc(sizeof(voiture_simulation)+7*100*sizeof(char));
     vehicule->nom = nomVehicule_simulation(1);
     vehicule->capa = malloc(sizeof(char)*100);
     vehicule->conso = malloc(sizeof(char)*100);
@@ -16,6 +16,9 @@ voiture_simulation* newVoiture_simulation(int i, int conso, int capa){
     vehicule->vchar = vCharge_simulation(i);
     vehicule->vchargerap = vChargeRapide_simulation(i);
     vehicule->dijkstra = NULL;
+    vehicule->temps_restant=-11;
+    vehicule->temps_recharge=-11;
+    vehicule->file_d_attente=0;
     return vehicule;
 }
 

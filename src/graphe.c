@@ -20,9 +20,6 @@ graphe* graphePPII(char** tab_stations){
     int part=n/100;//on partitionne pour avoir des pourcentages d'avancement
     int c=1;
     for (long i=0; i<n-2; i++){
-        if(i>17433){
-            printf("%ld\n",i);
-        }
         char* char_lat1=latitude(i,tab_stations);//on recupere les valeurs
         char* char_long1=longitude(i, tab_stations);
         if (i==c*part){

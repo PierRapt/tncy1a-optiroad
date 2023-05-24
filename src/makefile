@@ -102,4 +102,3 @@ test : graphe_test graphe_functions_test stationjsonTest vehiculejsonTest graphe
 	./simulation_test
 
 .SILENT: clean test
-

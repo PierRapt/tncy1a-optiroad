@@ -93,22 +93,10 @@ float getPoids(graphe* g, long sommet1, long sommet2){
     }
     long id=idSommet(sommetMax)+2+sommetMin;//calcule la position du sommet dans le graphe
     if (id<ng1){
-        float NaNorNot = (g->s1[id]);
-        if (NaNorNot!=NaNorNot){
-            return 0;
-        }
-        else{
-            return NaNorNot;
-        }
+        return(g->s1[id]);
     }
     else{
-        float NaNorNot = (g->s2[id-ng1]);
-        if (NaNorNot!=NaNorNot){
-            return 0;
-        }
-        else{
-            return NaNorNot;
-        }
+        return(g->s2[id-ng1]);
     }
 }
 
@@ -162,9 +150,6 @@ void ajoutSommet(graphe* g, float latitude, float longitude){
 
 //ajoute un sommet au graphe avec indice
 void ajoutSommetNum(graphe* g, long num, float latitude, float longitude){
-    if(num>=n){
-        printf("%ld \n %lld\n",num,n);
-    }
     assert(num<n);
     long id=idSommet(num);//calcule la position du sommet dans le graphe
     if (id<ng1){

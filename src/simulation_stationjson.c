@@ -172,18 +172,18 @@ char** tableauSansDoublons_simulation(char** tableauStations, double lat1, doubl
             }
             if(flag==false){
                 for(int k = 0; k<9; k++){
-                vraiTableau[compteur+k+1]=tableauStations[i+k];
+                vraiTableau[compteur+k]=tableauStations[i+k];
                 } 
                 compteur=compteur+9;  
             }
             flag = false;
         }
     }
-    printf("%i\n",compteur);
+    printf("compteur :%i\n",compteur);
     char* taille=malloc(sizeof(char)*20);
     sprintf(taille, "%d", compteur/9);
     vraiTableau[0]=taille;
-    printf("%s\n",vraiTableau[0]);
+    printf("taille :%s\n",vraiTableau[0]);
     return vraiTableau;
 }
 
