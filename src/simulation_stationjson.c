@@ -182,8 +182,8 @@ char** tableauSansDoublons_simulation(char** tableauStations, double lat1, doubl
     printf("%i\n",compteur);
     char* taille=malloc(sizeof(char)*20);
     sprintf(taille, "%d", compteur/9);
-    printf("%s\n",vraiTableau[0]);
     vraiTableau[0]=taille;
+    printf("%s\n",vraiTableau[0]);
     return vraiTableau;
 }
 

@@ -27,18 +27,13 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
     sommetActuel = depart;
     
     while (sommetActuel != arrivee) {
-        if(limite >= (n*n)){    //dans le cas où l'algo ne termine jamais
+        if(limite >= (n*n-1)){    //dans le cas où l'algo ne termine jamais
             printf("Aucune route n'existe pour de tels paramètres\n");
             long* listeRetourDijkstra = malloc(2*sizeof(long));
             listeRetourDijkstra[0] = 1;
             listeRetourDijkstra[1] = 0;
             printf("Distance a vol d'oiseau :%f\n", getPoids(grapheDijkstra,depart,arrivee));
             return listeRetourDijkstra;
-        }
-        
-        if(getPoids(grapheDijkstra,sommetActuel,arrivee)<autonomie){
-            precedent[arrivee]=sommetActuel;
-            break;
         }
 
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
