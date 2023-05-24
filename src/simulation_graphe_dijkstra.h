@@ -14,7 +14,7 @@ typedef struct cheminDijkstra_simulation {
     long cheminLongueur;
 } cheminDijkstra_simulation;
 
-long* dijkstra_simulation(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture_simulation* voiture, double valeur_charge_min, int nb_minutes_charge_max);
+long* dijkstra_simulation(graphe* grapheDijkstra, long sommetDepart, long sommetArrivee, voiture_simulation* voiture, double valeur_charge_min, int nb_minutes_charge_max);
 
 float getVraiPoids_simulation(long sommet1, long sommet2); //on calcule le vrai vrai poids
 
@@ -22,10 +22,10 @@ float getVraieLongitude_simulation(long sommet);
 
 float getVraieLatitude_simulation(long sommet);
 
-int vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_simulation* voiture);//on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
+long vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_simulation* voiture);//on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
 
-int vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulation* voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
+long vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulation* voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
 
-int conversion_simulation(char*);
+long conversion_simulation(char* str);
 
 #endif

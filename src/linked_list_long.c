@@ -137,13 +137,15 @@ void list_insert(linked_list_long_t *one_list, long one_value, int index) {
 long list_get(linked_list_long_t *one_list, int index) {
   assert(one_list != NULL);
   assert(!list_is_empty(one_list));
-
   int pos = index;
   element_t *current = one_list->head;
 
   while (pos > 0 && current->next != NULL) {
     pos--;
     current = current->next;
+  }
+  if(pos!=0){
+    printf("%d\n",pos);
   }
   assert(pos == 0);
   return current->value;

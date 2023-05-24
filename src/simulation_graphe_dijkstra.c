@@ -1,8 +1,8 @@
 #include "simulation_graphe_dijkstra.h"
 
-long* dijkstra_simulation(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture_simulation* voiture, double valeur_charge_min, int nb_minutes_charge_max) {
+long* dijkstra_simulation(graphe* grapheDijkstra, long sommetDepart, long sommetArrivee, voiture_simulation* voiture, double valeur_charge_min, int nb_minutes_charge_max) {
     float autonomie = ((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100));   //censé limiter l'autonomie avec la valeur indiquée en paramètre
-    printf("L'autonomie est: %f \n",autonomie);
+    double v_charge = (atof(voiture->vchargerap));
     long depart = sommetDepart;
     long arrivee = sommetArrivee;
     long nombreSommets = n;
@@ -27,12 +27,17 @@ long* dijkstra_simulation(graphe* grapheDijkstra, char** tab_sans_doublons, long
     sommetActuel = depart;
     
     while (sommetActuel != arrivee) {
-        if(limite >= (n*n-1)){    //dans le cas où l'algo ne termine jamais
+        if(limite >= (n*n)){    //dans le cas où l'algo ne termine jamais
             printf("Aucune route n'existe pour de tels paramètres\n");
             long* listeRetourDijkstra = malloc(2*sizeof(long));
             listeRetourDijkstra[0] = 1;
             listeRetourDijkstra[1] = 0;
             return listeRetourDijkstra;
+        }
+        
+        if(getPoids(grapheDijkstra,sommetActuel,arrivee)<autonomie){
+            precedent[arrivee]=sommetActuel;
+            break;
         }
 
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
@@ -53,25 +58,20 @@ long* dijkstra_simulation(graphe* grapheDijkstra, char** tab_sans_doublons, long
             if (autonomie < distanceTransition) {   // On vérifie que la distance peut être parcourue
                 continue;
             }
-
-
-            long v_charge=vitesse_charge_simulation(tab_sans_doublons, i, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
-            if(v_charge==0 && sommetAdjacent != arrivee){//si la station n'a pas de prise compatible, on n'y va pas
-                continue;
-            }
-
+       
             distanceRetenue = distances[sommetActuel] + distanceTransition;   // On calcule la nouvelle distance
             if (distanceRetenue < distances[sommetAdjacent]) {
                 distances[sommetAdjacent] = distanceRetenue;
                 precedent[sommetAdjacent] = sommetActuel;
                 autonomie -= getPoids(grapheDijkstra,sommetActuel,sommetAdjacent);
-                if(((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100))-autonomie < v_charge*1200){//si l'utilisateur peut avoir une charge complete en moins de 20min, c'est bon
+                if(((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100))-autonomie < ((v_charge/3600)*60*nb_minutes_charge_max)){//si l'utilisateur peut avoir une charge complete en moins de 20min, c'est bon
                     (autonomie=(atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100));
                 }
                 else{//sinon il charge nb_minutes_charge_max min et s'en va
                     autonomie+=(v_charge/3600)*60*nb_minutes_charge_max;
                 }
                 autonomies[sommetAdjacent]=autonomie;
+                //printf("   autonomie: %f    ",autonomie);
             }
         }
         
@@ -133,11 +133,10 @@ float getVraieLatitude_simulation(long sommet){
 }
 
 //on récupère la vitesse de recharge rapide que va avoir la voiture avec la station
-int vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_simulation* voiture){
-    int v_charge_rap;
+long vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_simulation* voiture){
     if (strcmp(voiture->nportrap, "ccs")){//quel port de charge rapide a la voiture
         if(priseCCS_simulation(indice, tab_stations)){//est ce que la station a ce type de prise
-            v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{//sinon regarde le type de charge normal
@@ -146,7 +145,7 @@ int vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_si
     }
     if (strcmp(voiture->nportrap, "type 2")){
         if(prise2_simulation(indice, tab_stations)){
-            v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -155,7 +154,7 @@ int vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_si
     }
     if (strcmp(voiture->nportrap, "ef")){
         if(priseEF_simulation(indice, tab_stations)){
-            v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -164,7 +163,7 @@ int vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_si
     }
     if (strcmp(voiture->nportrap, "chademo")){
         if(priseChademo_simulation(indice, tab_stations)){
-            v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -173,7 +172,7 @@ int vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_si
     }
     else{
         if(priseAutre_simulation(indice, tab_stations)){
-            v_charge_rap = atoi(voiture->vchargerap);
+            long v_charge_rap = atoi(voiture->vchargerap);
             return(v_charge_rap);
         }
         else{
@@ -183,11 +182,10 @@ int vitesse_chargerapide_simulation(char** tab_stations, long indice, voiture_si
 }
 
 //on récupère la vitesse de recharge que va avoir la voiture avec la station
-int vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulation* voiture){
-    int v_charge;
+long vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulation* voiture){
     if (strcmp(voiture->nport, "ccs")){//quel port de charge rapide a la voiture
         if(priseCCS_simulation(indice, tab_stations)){//est ce que la station a ce type de prise
-            v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -196,7 +194,7 @@ int vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulati
     }
     if (strcmp(voiture->nport, "type 2")){
         if(prise2_simulation(indice, tab_stations)){
-            v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -205,7 +203,7 @@ int vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulati
     }
     if (strcmp(voiture->nport, "ef")){
         if(priseEF_simulation(indice, tab_stations)){
-            v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -214,7 +212,7 @@ int vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulati
     }
     if (strcmp(voiture->nport, "chademo")){
         if(priseChademo_simulation(indice, tab_stations)){
-            v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -223,7 +221,7 @@ int vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulati
     }
     if (strcmp(voiture->nport, "autre")){
         if(priseAutre_simulation(indice, tab_stations)){
-            v_charge = atoi(voiture->vchar);
+            long v_charge = atoi(voiture->vchar);
             return(v_charge);
         }
         else{
@@ -233,7 +231,7 @@ int vitesse_charge_simulation(char** tab_stations, long indice, voiture_simulati
     return 0;
 }
 
-int conversion_simulation(char* str){
-    int num = atoi(str);
+long conversion_simulation(char* str){
+    long num = atoi(str);
     return num;
 }
