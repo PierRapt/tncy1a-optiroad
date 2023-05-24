@@ -9,7 +9,7 @@ int main() {
     voiture* Tesla = newVoiture(1);
     long depart = 5;
     long arrivee = 11400;
-    long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, depart, arrivee, Tesla, 20, 100);
+    long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, depart, arrivee, Tesla, 50, 100);
     for (long i=1; i <= listeRetourDijkstra[0]; i++){
         printf("%li\n ",listeRetourDijkstra[i]);
     }

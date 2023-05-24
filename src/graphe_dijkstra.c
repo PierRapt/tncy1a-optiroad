@@ -65,7 +65,7 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
                 v_charge = 1;
             }
             else{
-                long v_charge=vitesse_charge(tab_sans_doublons, sommetAdjacent, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station  
+                v_charge=vitesse_charge(tab_sans_doublons, sommetAdjacent, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station  
             }
             if(v_charge==0){//si la station n'a pas de prise compatible, on n'y va pas
                 continue;
