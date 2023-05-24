@@ -1,0 +1,725 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\renewcommand{\contentsname}{Table des matières}
+
+\title{Rapport du Projet Pluridisciplinaire d'Informatique Intégrative 2}
+\author{Pierre AUGUSTE, Aurélie DEMURE, Nicolas FERNANDEZ, Manon LÉCUBIN}
+\date{2022-2023}
+
+\begin{document}
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.15]{Photos/logo-universite-de-lorraine.svg_-1.png}
+    \label{fig:my_label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.4]{Photos/tn_logo.png}
+    \label{fig:my_label}
+\end{figure}
+
+
+\maketitle Responsables du module : Olivier FESTOR et Gérald OSTER
+
+\vspace{2cm}
+\begin{center}
+ \rule{1\linewidth}{1pt}
+ \end{center}
+
+\vspace{5mm}
+\begin{center}
+\begin{LARGE}
+\textbf{Réseau de recharge de véhicules électriques}
+\end{LARGE}
+\end{center}
+
+\vspace{5mm}
+\begin{center}
+ \rule{1\linewidth}{1pt}
+ \end{center}
+
+\newpage
+\tableofcontents
+
+\newpage
+\section{Introduction}
+Ce rapport vise à retracer l'ensemble de notre travail dans le cadre du deuxième Projet Pluridisciplinaire d'Informatique Intégrative. Le thème de ce projet est le réseau de recharge de véhicules électriques. Son objectif est d'appliquer nos connaissances en Gestion de projet et langage C pour réaliser du code répondant à un besoin concernant cette thématique en optimisant nos ressources.
+
+
+
+\newpage
+\section{Conception et implémentation}
+\subsection{Choix des structures de données et des algorithmes}
+
+\subsubsection{Etat de l'art}
+Ici, nous allons garder la version synthétique de notre état de l'art.
+\begin{center}
+    \begin{tabular}{|p{3cm}|p{5cm}|p{5cm}|p{5cm}|}
+    \hline
+    Algorithme & Principe & Spécificités \\
+    \hline
+    Parcours en largeur & Parcours d'un sommet, puis de ses voisins, puis des voisins de ses voisins, etc & Adapté aux graphes non pondérés, permet de trouver l'existence d'un chemin entre 2 noeuds (utiles pour les graphes non complets) \\
+    \hline
+    Parcours en profondeur & Parcours chemin par chemin & Adapté aux graphes orientés, non complets (pour trouver les composantes fortement connexes ou l'existence d'un chemin entre 2 nœuds) \\
+    \hline
+    Parcours exhaustif & Énumère tous les chemins possibles & Adapté pour les graphes non complets \\
+    \hline
+    Algorithme de Dijkstra & À partir du sommet de départ, sauvegarde des distances avec ses voisins puis répétition du processus avec le voisin le plus proche, retour en arrière si une des valeurs précédentes plus petite, jusqu'à arriver à la fin ou l'arrivée & Adapté aux graphes pondérés, complexité en O(n²)\\
+    \hline
+    Algorithme de Bellman-Ford & Principe proche de celui de l'algorithme de Dijkstra, mais adapté aux pondérations négatives & Adapté aux graphes pondérés négativement, complexité en O(n³)\\
+    \hline
+    Algorithme A* & Proche de celui de l'algorithme de Dijsktra mais utilise un "coût heuristique" afin de se rapprocher de sa destination. Ne retourne pas forcément le meilleur chemin mais retourne un chemin suffisamment bon en peu de temps. & Sa complexité dépend de l'heuristique utilisée, mais dans le cas d'un graphe complet, il n'est pas forcément l'algorithme le plus intéressant. \\
+    \hline
+    \end{tabular}
+\end{center}
+
+Suite à ces recherches, nous avons décidé d'utiliser l'algorithme de Dijkstra qui semblait être le plus adapté, s'adaptant aux graphes pondérés positivement et ayant la plus faible complexité. 
+
+\newpage
+
+\subsubsection{Choix des structures de données}
+
+Trois principales structures ont été utilisées afin de faciliter l'implémentation des différentes fonctions. 
+
+\vspace{2mm}
+
+La première est la structure voiture, présente dans le ficher \textit{"vehiculejson.h"}. Cette structure permet d'associer aux véhicules leurs différentes caractéristiques à partir du fichier de véhicules fourni. Cette structure est essentielle afin d'exploiter les différents éléments propres aux véhicules tels que leur capacité, consommation ou encore vitesse de charge.
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[scale=0.7]{Photos/struct véhicule.png}
+    \label{fig:my_label}
+\end{figure}
+
+
+
+La seconde structure est la structure des stations, présente dans le fichier \textit{"simulation\_stationjson.h"}. Cette structure permet d'associer aux stations leur nom, le nombre de leurs ports (libres et occupés) mais également la file d'attente propre aux stations.
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[scale=0.7]{Photos/struct station.png}
+    \label{fig:my_label}
+\end{figure}
+
+
+La troisième structure est enfin la structure \_voiture\_simulation\_t présente dans le fichier \textit{linked\_list\_voiture.h}. Cette structure se base sur l'utilisation d'une liste chaînée afin de modéliser la file d'attente. Ce choix de structure nous paraissait être le plus pertinent afin de facilement pouvoir ajouter et enlever des véhicules de la file d'attente.
+
+\vspace{2mm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[scale=0.7]{Photos/struct voiture simulation.png}
+    \label{fig:my_label}
+\end{figure}
+
+\newpage
+\subsection{Fonctions réalisées}
+
+\subsubsection{Création d'un fichier json contenant les données des véhicules à partir de \textit{https://ev-database.org/}}
+
+L'extraction des données des véhicules électriques à partir de \textit{https://ev-database.org/} s'est faite à l'aide de Python.
+À l'aide des librairies \textit{BeautifulSoup} et \textit{urllib.request} importées, on ouvre l'url.
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 8cm, height = 2 cm]{Photos/ouverture url.png}
+\caption{Ouverture de l'url}
+\label{fig:my_label}
+\end{figure}
+
+Ensuite, on va chercher à récupérer le nom du véhicule, sa capacité et sa consommation. Pour le nom des véhicules, on regarde dans le fichier html correspondant à la page où se situe l'information qu'on souhaite récupérer, c'est-à-dire qu'on récupère le type de balise qui correspond et le nom de la classe. Ensuite on va stocker dans une variable tous les noms des véhicules en faisant appel à la librairie \textit{BeautifulSoup} et en utilisant les informations récupérées dans le fichier html. Après avoir récupéré ces informations, on va les stocker dans une liste de chaîne de caractères.
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 8cm, height = 2 cm]{Photos/récupération noms véhicules.png}
+\caption{Récupération des noms des véhicules}
+\label{fig:my_label}
+\end{figure}
+
+On procède de même pour récupérer les capacités et les consommations des véhicules.
+
+\vspace{2mm}
+
+On s'est ensuite intéressé aux ports de charge du véhicule (classique et rapide) et à ses vitesses de charge (classique et rapide). Ces informations ne sont pas disponibles sur la page contenant tous les véhicules, il a donc d'abord fallu récupérer tous les liens des pages permettant d'accéder à toutes les informations d'un même véhicule.
+Pour cela, il fallait récupérer toutes les balises de type \textit{href} qui commençaient par \textit{/car/}.
+
+\vspace{2mm}
+
+Après avoir récupéré ces liens et les avoir stockés dans une liste, pour chaque lien, on récupère le contenu de la table \textit{data-charging} en utilisant la même méthode que pour les noms des véhicules.
+On va alors récupéré les informations qui nous intéressent dans cette table. Pour cela, on va découper les chaînes de caractère obtenues en ayant regardé au préalable à quelles places se situent nos informations dans les chaînes de caractères. On stocke alors ces informations dans les listes correspondantes \textit{charge-ports, fast-charge-ports, charge-speeds, fast-charge-speeds}.
+
+\vspace{4mm}
+
+Enfin, il faut créer le fichier json contenant toutes ces informations. Pour cela, on crée d'abord un dictionnaire contenant toutes ces informations, puis à l'aide de la librairie \textit{json}, on met ce dictionnaire dans le fichier json. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 8cm, height = 6 cm]{Photos/ecriture dictionnaire.png}
+\caption{Création du dictionnaire et création du fichier json}
+\label{fig:my_label}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 8cm, height = 6 cm]{Photos/fichier json vehicules.png}
+\caption{Fichier json contenant les données des véhicules}
+\label{fig:my_label}
+\end{figure}
+
+Pour ensuite extraire les données du fichier json, on procède de la même façon que pour l'extraction des données des stations, évoquée au point suivant.
+
+\newpage
+
+\subsubsection{Récupération des données des stations à partir du json}
+Deux choix s'offraient à nous au début du projet : choisir le fichier de stations proposé en .csv ou le fichier en .json. Après avoir essayé d'exploiter les deux, il est apparu comme plus intéressant d'exploiter le json. En effet, nous avons décidé d'extraire les informations sur les voitures et de les sauvegarder sous la forme d'un json. Ainsi, les fonctions créées pour la récupération des données des stations vont pouvoir servir à la récupération des données des véhicules.
+
+\vspace{4mm}
+
+Plusieurs approches ont alors été envisagées telles qu'inclure les bibliothèques json.c et json.h. Cependant ces bibliothèques n'ayant pas été implémentées par nous, nous avons choisi une version qui ne les nécessitent pas. 
+
+\vspace{4mm} 
+
+Au cours d'une réunion, il est apparu que les champs importants parmi ce json étaient le nom de la station, ses coordonnées, son nombre de ports de charge et enfin les différents types de charges proposés. Une première idée a été de créer des fonctions prenant en paramètre un entier et renvoyant le nom de la station correspondante par exemple pour \textit{nomStation(int i)} en parcourant le json. Cependant pour des raisons de complexité et donc d'optimisation, il a finalement été décidé que le fichier ne serait parcouru qu'une fois et que toutes les informations ainsi extraites seraient stockées dans un tableau. Le nombre de données extraites par station étant fixe (9), il devient alors simple de créer des fonctions prenant en paramètre un entier et le tableau, et renvoyant le nom de la station correspondante également grâce à une multiplication par 9. 
+
+\vspace{4mm} 
+
+L'exploitation du json commence donc avec l'ouverture du fichier fourni consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json, avec un message d'erreur en cas de problème.
+\vspace{2mm}             
+  
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 12cm, height = 3 cm]{Photos/Filename.png}
+\caption{Exploitation du fichier consolidation-etalab-schema-irve-statique-v-2.2.0-20230324.json}
+\label{fig:my_label}
+\end{figure}
+
+En cas de bonne ouverture du fichier, chaque ligne sera lue à l'aide de la fonction fgets. 
+Chaque champ est testé pendant ce parcours de la façon suivante : 
+\vspace{2mm}             
+  
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 8cm, height = 5 cm]{Photos/Fgets.png}
+\caption{Parcours du fichier avec extraction par reconnaissance du champ}
+\label{fig:my_label}
+\end{figure}
+
+Les champs sont mis dans l'ordre d'apparition du json pour plus de clarté dans la constitution du tableau. A chaque nouvelle chaîne de caractères enregistrée, un compteur count va être incrémenté et permettra donc de remplir le tableau à ce nouvel indice.
+
+\vspace{4mm} 
+Une fois ce premier tableau terminé, la présence de doublons possédant les mêmes coordonnées et les mêmes noms de stations a entraîné la création d'un deuxième tableau sans doublons. Pour se faire, un nouveau tableau a été créé et initialisé. La création d'un booléen nommé \textit{flag} permet de tester la redondance du nom et des coordonnées de la station en cours de traitement par rapport au tableau en cours de création. Si la station possède les trois champs identiques, le \textit{flag} passe à true et un \textit{break} permet de passer à la station suivante du tableau initial. Sinon, le \textit{flag} reste à false, et les neuf paramètres de la nouvelle station sont ajoutés.
+
+\vspace{2mm}             
+  
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 8cm, height = 3 cm]{Photos/flag.png}
+\caption{Élimination des doublons}
+\label{fig:my_label}
+\end{figure}
+
+La création de ce tableau sans doublons a permis de passer d'un tableau de 55 803 stations à 17 454. 
+
+Nous avons également essayer d'autres solutions notamment l'utilisation d'une fonction de hachage afin de supprimer les doublons avec une complexité linéaire. Cependant, cette solution, bien que plus rapide, nous faisait perdre près de 12\% des stations et ce dû aux collisions entraînées par la fonction de hachage. Nous avons ainsi préférer garder l'autre solution expliquée précédemment. 
+
+\vspace{4mm}
+
+Enfin, les fonctions permettant d'avoir les informations de la i-ème station sont codées comme ceci avec par exemple la latitude, dernier champ rempli sur chaque station : 
+
+\vspace{2mm}             
+  
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 8cm, height = 3 cm]{Photos/latitude.png}
+\caption{Accès à la latitude de la i-ème station du tableau}
+\label{fig:my_label}
+\end{figure}
+
+Une fois le graphe créé et les tests réalisés, il est possible de libérer l'allocation mémoire du tableau avec la fonction correspondante : 
+
+\vspace{2mm}             
+  
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 8cm, height = 4 cm]{Photos/free.png}
+\caption{Libération de la mémoire du tableau}
+\label{fig:my_label}
+\end{figure}
+
+Chaque chaîne de caractère du tableau est libérée jusqu'à ce que le tableau soit vide et qu'il puisse être free à son tour.
+
+\newpage
+\subsubsection{Création du graphe}
+La création du graphe commence par la donnée d'un \textit{long long} n représentant le nombre de sommets du graphe et la variable ng qui représente la taille du graphe. Cela permet de pouvoir modifier à tout moment la taille du graphe en cas de changement du nombre de stations. \textit{Malloc} n'allouant pas autant de mémoire que la taille nécessaire pour le graphe, sa création a été divisée en deux.
+
+\vspace{4mm}
+
+Il faut commencer par créer un graphe vide grâce à la fonction \textit{grapheInit()} puis le remplir. Afin de voir le pourcentage d'avancement de la création du graphe mais également du tableau de station, cet ensemble de commande a été utilisé dans plusieurs programmes (avec de légères adaptations) :
+
+\vspace{2mm}             
+  
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 10 cm, height = 5 cm]{Photos/Pourcentage avancement.png}
+\caption{Pourcentage d'avancement du remplissage du graphe}
+\label{fig:my_label}
+\end{figure}
+
+\vspace{2mm}
+
+Ensuite, la longitude et la latitude de chaque station sont récupérées et le sommet correspondant est ajouté avec la fonction \textit{ajoutSommetGraphe(g, i, lat1, long1)}, g correspondant au graphe et i au numéro de la station en cours de traitement. Dans cette fonction, on crée le sommet à ajouter grâce à \textit{void ajoutSommetNum(graphe* g, long num, float latitude, float longitude)} ainsi que toutes les transitions possibles relatives à ce sommet grâce à une boucle sur \textit{void ajoutTransition(graphe* g, long sommet1, long sommet2, float poids)}.
+
+\vspace{4mm} 
+De nombreuses autres fonctions ont été nécessaires telles que : 
+\begin{itemize}
+    \item idSommet(k) : calcule la position du sommet k dans le graphe
+    \item calcPoids(float lat1, float long1, float lat2, float long2) : calcule la distance entre deux points du graphe. Cette distance étant soumise à la courbure de la terre, il a fallu trouver une formule permettant de calculer la vraie distance. Deux ont été testées mais la formule retenue est la suivante : 
+    
+    \vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 10cm, height =3 cm]{Photos/calcPoids.png}
+    \caption{Calcul de la distance entre deux stations via le graphe}
+    \label{fig:my_label}
+    \end{figure}
+
+    \vspace{2mm}
+    
+    \item getGrapheLatitude(graphe* g, long sommet) (respectivement Longitude) : renvoie la latitude (longitude) d'un sommet donné
+    \item getPoids(graphe* g, long sommet1, long sommet2) : retourne le poids d'une transition
+    \item getTransitions(graphe* g, long sommet) : retourne le tableau des transitions du sommet et son antagoniste void listTransitionClear(float* list) qui le supprime
+    \item void supprTransition(graphe* g, long sommet1, long sommet2)
+    \item void supprSommet(graphe* g, long sommet)
+    \item void supprGraphe(graphe* g)
+    
+\end{itemize}
+\newpage
+\subsubsection{Algorithme de Dijkstra}
+
+L'algorithme de parcours de graphe choisi est l'algorithme de Dijkstra. Son implémentation doit se servir du graphe pondéré obtenu à partir des données des stations, mais il doit également prendre en compte les différents éléments relatifs au véhicules. Pour la partie 1, seules l'autonomie du véhicule    ainsi que sa vitesse de charge ont été prises en compte, afin de s'assurer que les distances parcourues sont réellement possibles pour le véhicule fourni. L'algorithme prend également en compte, à l'aide de paramètres supplémentaires, le fait que l'autonomie du véhicule ne doit pas descendre en dessous d'un certain seuil ou que l'usager ne souhaite pas passer plus d'un certain temps à recharger son véhicule dans une station. Ces données sont récupérées depuis la structure véhicule. 
+\vspace{2mm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = 12cm, height =2 cm]{Photos/Dijkstra_autonomie.png}
+    \caption{Récupération et exploitation des données depuis la structure véhicule}
+    \label{fig:my_label}
+    \end{figure}
+    
+\vspace{2mm}
+
+L'algorithme utilise le principe de base de l'algorithme de Dijkstra, et calcule ainsi le plus court chemin entre un sommet de départ et tous les autres sommets du graphe. L'algorithme s'arrête dès que le parcours a atteint le sommet d'arrivée à l'aide d'une boucle \textit{while}. Dans cette boucle, chaque station adjacente est parcourue à l'aide d'une boucle \textit{for}. Quatre listes ont été réalisées afin de garder les informations: \textit{distances}, \textit{visites}, \textit{precedent} et \textit{autonomies}. Ces listes vont respectivement sauvegarder les distances entre le départ et le sommet i, les stations visitées ou non (en sauvegardant 0 ou 1), les stations qui précèdent chaque station dans l'algorithme et enfin l'autonomie du véhicule après avoir quitté chacune des stations.
+
+\vspace{4mm}
+
+Le programme renvoie la liste des stations parcourues. Le premier élément de la liste (d'indice 0) est le nombre total de station parcourue par l'algorithme. De plus, dans le cas où aucun trajet n'est possible avec les paramètres fournis, une erreur est renvoyée, demandant à l'utilisateur de modifier ses paramètres.
+
+\newpage
+
+\subsubsection{Gestion des files d'attente}
+
+Pour la simulation de files d'attente, nous avons commencé par créer une liste de stations et une liste de véhicules ainsi que le graphe. Les données sont lues depuis le fichier "voitures\_simulation.txt". Il est demandé à l'utilisateur de remplir le document avec les coordonnées et les données des véhicules qu'il souhaite implémenter dans la simulation. L'algorithme de Dijkstra est appliqué à chacun des éléments du fichier afin d'avoir un échantillon suffisant pour la simulation. 
+
+\vspace{4mm}
+
+Il a également fallu gérer le temps qui s'écoule. Pour cela, il a été choisi de supposer que les véhicules se déplaçaient tous à vitesse constante. Ceci nous permet de faire avancer le temps par pas de 5 minutes. La file des véhicules est alors défilée.
+
+\vspace{4mm}
+
+Le programme affiche alors le nombre de véhicules encore en déplacement toutes les 5 minutes ainsi que les stations étant pleines et la taille de leur file d'attente.
+
+\subsubsection{Interface}
+
+Afin de permettre l'utilisation du programme, nous avons créé une interface pour que l'utilisateur puisse interagir avec ce dernier. Pour cela, nous demandons différentes informations sur l'entrée standard, à savoir la façon dont l'usager veut utiliser le programme et les différents paramètres nécessaires à l'utilisation qu'il souhaite en faire.  
+
+
+
+
+\newpage
+\section{Tests et performances}
+\subsection{Test sur l'extraction des stations du json}
+Le premier test que l'on peut réaliser est la récupération du nom, du nombre de ports de charge, de la présence d'une prise type EF, 2, CSS, Chademo, Autre, d'une longitude et d'une latitude  pour la ième station récupérée, i étant donné dans le corps du test.
+
+On réalise ainsi le test suivant : 
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 12cm, height =6 cm]{Photos/stationTest.png}
+    \caption{Corps du test sur l'exploitation du json des stations}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+et le résultat est : 
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 2cm, height =3 cm]{Photos/retour station test.png}
+    \caption{Résultat obtenu pour la 10000ème station}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+Le test est donc validé. 
+
+\newpage 
+
+\subsection{Test sur la récupération des données des voitures et l'exploitation de leur json créé}
+Une fois les données extraites du site web sur les véhicules, nous avons obtenu un json dont un extrait est disponible partie 2.2.1 page 5. Il a alors été possible d'appliquer un test similaire à celui pour les stations. Voici donc le fichier test : 
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 12cm, height =6 cm]{Photos/vehicule test.png}
+    \caption{Test pour la vérification du json des véhicules}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+Et le résultat obtenu est : 
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 4cm, height =2 cm]{Photos/retour vehicule test.png}
+    \caption{Résultat obtenu pour le 69ème véhicule}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+Ce test est donc également validé.
+
+\newpage
+
+\subsection{Test sur la création du graphe}
+
+La création du graphe peut également être testées : 
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 12cm, height =5 cm]{Photos/graphe test.png}
+    \caption{Test de création et remplissage du graphe}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+et le résultat obtenu est : 
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 4cm, height =3 cm]{Photos/retour graphe test.png}
+    \caption{Retour sur certaines fonctions}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+Ainsi l'assert sur la fonction calcPoids est validé et les fonctions calcPoids et getpoids renvoient bien la même chose. De plus, la cration et le remplissage du graphe sont à 100\% ce qui signifie donc que grapheInit() et supprGraphe(g) fonctionnent.
+
+Le test est donc validé.
+
+\newpage
+
+\subsection{Test sur les fonctions relatives au graphe}
+
+Une fois le graphe créé, les fonctions qui lui sont relatives ont pu être testées grâce à des assert. Le test est le suivant :
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 10cm, height =12 cm]{Photos/graphe fonction test.png}
+    \caption{Test de création et remplissage du graphe}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+et le résultat obtenu est : 
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 12cm, height =1 cm]{Photos/retour graphe fonction test.png}
+    \caption{Retour sur certaines fonctions}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+Ainsi, tous les assert sont passés donc les fonctions grapheVide, getGrapheLatitude, getGrapheLongitude, ajoutSommet, ajoutTransition, getTransitions, supprTransition, listTransitionClear et supprSommet fonctionnent de la manière escomptée.
+
+Le test est donc validé.
+
+\vspace{8mm}
+
+\subsection{Test du graphe Dijkstra}
+
+Le test du graphe Dijkstra consiste à créer le graphe, prendre une voiture, ajouter un point de départ et un point d'arrivée au graphe et renvoyer le meilleur chemin.
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \includegraphics[width = 14cm, height =10 cm]{Photos/dijkstra test.png}
+    \caption{Test de l'algorithme de Dijkstra}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+Le résultat obtenu est :
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 16cm, height =3 cm]{Photos/retour dijkstra test.png}    \caption{Retour du test}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+Il est ainsi possible de constater que le trajet fait 778 km à vol d'oiseau et que l'autonomie du véhicule est de 348 km. Il est donc impossible de faire le trajet en ligne droite. Ainsi, l'algorithme propose un trajet alternatif pour une distance totale de 785 km. Cela semble cohérent puisque la distance ajoutée pour recharger le véhicule est raisonnable.
+
+Le test est donc considéré comme validé.
+
+\newpage
+\subsection{Test de la simulation}
+
+\vspace{2mm}             
+  
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width = 14cm, height =6 cm]{Photos/Simulation.PNG}
+    \caption{Affichage test de simulation}
+    \label{fig:my_label}
+    \end{figure}
+
+\vspace{2mm}
+
+Pour ce test, plusieurs coordonnées et véhicules ont été introduits dans le fichier texte associé au programme. Le périmètre d'action a également été réduit aux alentours de Paris afin d'avoir des données pertinentes avec le nombre de véhicules supporté par la simulation.
+
+
+La simulation renvoie l'état des différents véhicules (F, S ou R) ainsi que le temps restant dans cet état. De plus, les stations pleines sont indiquées afin d'avoir un aperçu de la surcharge du réseau.
+
+\newpage
+
+\section{Guide utilisateur}
+
+\vspace{4mm}
+
+\subsection{Récupération du programme}
+
+Dans un premier temps, il est essentiel de cloner le dépôt git afin de pouvoir travailler en local à l'aide de la commande git clone. Ensuite, placez vous dans le répertoire src à l'aide de la commande cd src. 
+
+\vspace{4mm}
+
+\subsection{Lancement du programme}
+
+Après le lancement de Visual Studio Code, la commande \textit{make OptiRoad} permettra de compiler et la commande \textit{./OptiRoad} permettra d'exécuter le programme. 
+Sur l'entrée standard, dans le terminal, il vous sera alors demandé de rentrer 1 ou 2 selon la fonctionnalité que vous souhaitez utiliser : 1 pour obtenir une proposition de trajet entre un point de départ et d'arrivée avec les stations de recharge par lesquelles passer selon l'autonomie de votre véhicule et 2 pour simuler la charge du réseau de stations de recharge.
+
+\vspace{4mm}
+
+\subsection{Fonctionnalité 1 : Trajet entre un point de départ et d'arrivée}
+
+
+Si vous avez choisi la fonctionnalité 1, il vous sera d'abord demandé d'entrer vos coordonnées de départ au format "latitude, longitude" (les flottants seront rentrés avec des points et non des virgules) puis vos coordonnées d'arrivée au même format. Il vous est ensuite demandé de rentrer la charge minimale que vous voulez avoir, c'est-à-dire le niveau de charge en-dessous duquel vous ne voulez pas descendre, il faut entrer un entier qui correspondra au pourcentage voulu. Si vous n'avez pas de préférence quant à ce paramètre, entrez 0. La dernière information demandée est alors le temps maximum que vous voulez passer dans une station de recharge en minutes. Si ce paramètre n'a pas d'importance pour vous, rentrer un nombre supérieur à 60. 
+
+\vspace{2mm}
+
+Il vous est alors renvoyé les latitudes, longitudes et noms des stations par lesquelles il vous est conseillé de passer. Un lien est également donné si vous voulez visualiser votre parcours avec les latitudes et longitudes fournies.
+
+\vspace{12mm}
+
+
+\subsection{Fonctionnalité 2 : Simulation de la charge du réseau de stations de recharge}
+
+Si vous avez choisi la fonctionnalité 2, un fichier texte s'ouvre alors. Dans ce fichier, il vous est demandé de rentrer plusieurs informations : le nombre de véhicules pour la simulation, les coordonnées (latitude, longitude) des stations de départ et d'arrivée des différents véhicules ainsi que leurs caractéristiques (capacité, consommation). Pour le format, il faut rentrer sur la première ligne le nombre de véhicules puis pour toutes les lignes suivantes, les paramètres d'un véhicule par ligne selon l'ordre et le format suivant : \textit{latitude de la station de départ,longitude de la station de départ,latitude de la station d'arrivée, longitude la station d'arrivée,capacité du véhicule, consommation du véhicule}. Les latitudes et les longitudes seront des flottants (écrits avec un point), la capacité un entier en Wh et la consommation un entier en Wh/km.
+
+\vspace{2mm}
+
+Le programme affiche en premier lieu le temps qui passe en minutes.
+Le programme renvoie ensuite pour chaque voiture qui n'est pas encore arrivée à sa destination le nom de la voiture, son statut, ainsi que le temps restant avant de passer à l'état suivant.
+Les différents statuts sont : F (la voiture est dans une file d'attente), S (la voiture est dans une station : elle charge) ou R (la voiture roule).
+La simulation renvoie également les stations dont les bornes sont toutes occupées ainsi que la taille de leur file d'attente respective.
+Ces informations sont mises à jour par pas de 5 minutes.
+
+
+
+
+\newpage
+\section{Gestion de projet}
+
+\vspace{8mm}
+\subsection{Cahier des charges}
+
+
+\subsubsection{Description fonctionnelle des besoins}
+
+\begin{tabular}{|p{3.5cm}|p {3.5cm}|c|c|c|} \hline
+    Fonction & Objectif & Degré de liberté & Niveau de priorité  \\ \hline
+    Permettre à l'utilisateur d'obtenir un trajet avec des fonctions de recharge  & Obtenir un trajet optimal & Faible & Élevé \\ \hline
+    Avoir la possibilité de rentrer des paramètres supplémentaires (ex : autonomie minimale) & Obtenir un modèle prenant en compte les préférences de l'utilisateur & Élevé & Moyen \\ \hline
+    Avoir un mode simulation & Représenter un trafic réel & Moyen & Élevé \\ \hline
+    Avoir une interface pour l'utilisateur & Faciliter l'utilisation du code par l'utilisateur & Élevé & Faible \\ \hline
+\end{tabular}
+
+
+\subsubsection{Enveloppe budgétaire et ressources disponibles}
+
+Ce projet n'a pas de budget alloué. L'équipe projet est composée de 4 membres qui travailleront directement avec leurs matériels personnels ou celui de l'établissement.
+
+\subsection{Charte Projet}
+
+\subsubsection{Contexte}
+
+Afin de répondre à la transition des véhicules thermiques aux véhicules électriques s'opérant en France, de plus en plus de stations de recharge voient le jour. Ce projet vise à répondre à un des besoins grandissant engendrés, à savoir obtenir un parcours avec des stations de charge et simuler ce que donnerait la charge du réseau.
+Le cahier des charges permet d'identifier les principaux besoins et fonctions auxquels les programmes doivent répondre. Il s'agit notamment de permettre aux utilisateurs d'obtenir un trajet répondant à leurs besoins et de créer une simulation de la charge du réseau à partir d'utilisateurs donnés.
+
+
+
+
+\subsubsection{Finalités et importance du projet: Business Case}
+
+
+\vspace{4mm}
+
+Ce projet est aujourd'hui essentiel afin de répondre aux problématiques actuelles concernant la gestion de l'autonomie des véhicules électriques lors de trajets. De plus, la nature même du projet et ses coûts extrêmement limités réduisent la nécessité d'un retour sur investissement, permettant ainsi un départ peu risqué. 
+
+\vspace{4mm}
+
+Les parties prenantes relatives au projets sont: l'équipe projet, composée de quatre membres, les enseignants encadrants, ainsi que les potentiels utilisateurs du code.
+
+\vspace{4mm}
+ 
+Cette analyse du Business Case permet de proposer une matrice SWOT identifiant les forces, faiblesses, opportunités ainsi que menaces du projet.
+
+\vspace{2mm}             
+  
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 12cm, height = 9 cm]{Photos/SWOT projet.png}
+\caption{SWOT relatif à la réalisation du projet}
+\label{fig:my_label}
+\end{figure}
+
+\newline 
+En plus de ce SWOT relatif aux contraintes de réalisation, il est possible d'analyser les forces, faiblesses, opportunités et menaces pour l'équipe et le cadre du projet. 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = 12cm, height = 9cm]{Photos/SWOT Equipe.png}
+    \caption{SWOT relatif à l'équipe et aux consignes}
+    \label{fig:my_label}
+\end{figure}
+
+\vspace{4cm}
+\newline
+L'analyse de ces matrices SWOT permet de savoir que le projet est bien encadré que ce soit grâce aux professeurs encadrants, aux cours ou aux différentes applications/documentations déjà existantes. L'expérience du premier PPII permet de mieux connaître les temps de réalisation des différentes étapes du projet, même si les difficultés rencontrées ne peuvent pas être anticipées.
+
+\vspace{1cm}
+
+
+\subsubsection{Jalons}
+\begin{center}
+\begin{tabular}{|p{3cm}|p{5cm}|p{2cm}|} 
+  \hline
+  Jalon & Description & Date \\
+  \hline
+  Étape 1 : Extraction des données & Extraction des données pour les stations de recharge et les véhicules & 07/04/23 \\
+  \hline
+  Étape 2 : Création de la structure de graphe & Création de la structure de graphe représentant les stations & 07/04/23 \\
+  \hline
+  Étape 3 : Implémentation de l'algorithme & Implémentation de l'algorithme de Dijkstra pour trouver le chemin le plus court & 07/04/23 \\
+  \hline
+  Étape 4 : Ajout de fonctions à l'algorithme & 
+  Enrichissement de l'algorithme par des fonctions représentant les besoins de l'utilisateur & 20/04/23 \\
+  \hline
+  Étape 5 : Récupération des données des véhicules et de leurs trajets pour la partie 2 & Récupération des types de véhicules, de leurs points de départs et d'arrivée puis de leurs trajets en utilisant l'algorithme de Dijkstra & 30/04/23 \\
+  \hline
+  Étape 6 : Affichage de l'état des voitures lors de la simulation & Affichage de l'état des différents véhicules, à savoir leur position sur le trajet, si elles sont dans une file d'attente... & 15/05/23\\
+  \hline
+  Étape 7 : Affichage de l'état de charge des stations & Gestion de l'affichage de l'état des stations : afficher s'il y a un véhicule et si oui, son temps restant à la station, si elles sont surchargées... & 24/05/23\\
+  \hline
+  Étape 8 : Création de l'interface pour l'utilisateur & Création d'une interface permettant une utilisation simple du programme par l'utilisateur & 24/05/23\\
+  \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection{Diagramme de Gantt}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 12cm, height = 9 cm]{Photos/gantt.png}
+\caption{Diagramme de Gantt}
+\label{fig:my_label}
+\end{figure}
+
+
+\newpage
+\section{Analyse Post Mortem}
+\subsection{Résultats}
+
+Nous souhaitions réaliser chacune des étapes du projet en tenant compte du maximum de paramètres possibles pour la compatibilité des ports de charge entre voiture et station, le fait de privilégier les charges rapides ou encore réaliser des simulations sur toute la France. Certaines étapes se sont avérées plus difficiles que d'autres notamment par rapport à la complexité temporelle ou de mémoire de la création de graphe et l'algorithme de Dijkstra.
+
+\vspace{4mm} 
+
+Cependant nous avons réussi à extraire les informations désirées sur les véhicules pour les mettre dans un fichier json, puis à exploiter ce fichier json et celui des stations afin de simuler un traffic routier.
+
+\vspace{4mm}
+
+La création du graphe et le bon fonctionnement de l'algorithme de Dijkstra ont été en constante évolution tout au long du projet, nous permettant d'aboutir à une simulation via le terminal de notre ordinateur.
+
+\vspace{4mm}
+
+Cependant, nous avons manqué de temps pour la réalisation d'une interface graphique permettant de visualiser le trajet et avons donc choisi d'utiliser le site \textit{https://www.dcode.fr/geolocalisation-coordonnees} pour pouvoir visualiser les trajets proposés et s'assurer de leur caractère optimal.
+
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = 12cm, height = 9 cm]{Photos/Réalisation des objectifs.png}
+\caption{Réalisation des objectifs}
+\label{fig:my_label}
+\end{figure}
+
+\subsection{Notions apprises}
+    \subsubsection{Gestion de Projet}
+Nous connaissions déjà la gestion de projet grâce au premier PPII donc la description fonctionnelle des besoins et les matrices SWOT ainsi que les jalons ont été réalisées de nouveau avec application. De plus, notre expérience du premier PPII nous a permis de mieux anticiper les temps de réalisation des étapes et de faire un diagramme de Gantt. Nous avons également ajouté des bilans personnels dans notre Post Mortem.    
+
+    \subsubsection{Langage C}
+Concernant le langage C, la première étape a été de redécouvrir les fichiers .json qui sont un type de fichier très courant pour la collecte et l'exploitation de données. 
+La création de graphe ou des différentes structures nous a également familiarisés avec l'allocation mémoire. De plus, les erreurs que nous avons pu rencontrer concernant des \textit{memory leak} ou des \textit{adress sanitizer} ont appronfondi nos connaissances et notre compréhension du fonctionnement de nos machines.
+
+\subsection{Points à améliorer}
+    \subsubsection{Bilan personnel : Pierre AUGUSTE}
+    J'ai appris de nombreuses choses sur le C et la programmation à travers ce projet. Cependant je me suis rendu compte que je me mettais à travailler pendant des périodes plutôt longues sans push mon travail puisqu'il n'était pas fini et sans communiquer assez avec les membres de mon groupe. Cela nous a parfois amené à essayer de faire les mêmes programmes avec des approches différentes ce qui a résulté en une perte de temps. Néanmoins nous sommes arrivés à nous repartir les tâches selon nos points forts respectifs et avons fourni un travail satisfaisant.
+    
+    \subsubsection{Bilan personnel : Aurélie DEMURE}
+    Ce projet m'a aidé à mieux comprendre le langage C, la gestion de la mémoire et les différentes structures de données que ce soit le fichier json ou le choix de listes chaînées par exemple. Cependant la charge de travail a été importante notamment sur la période des partiels et les problèmes bien plus complexes à résoudre que lors du premier PPII. Ainsi, le projet m'a paru plus difficile même si le sujet était plus précis mais je retiens que travailler à plusieurs et s'expliquer nos différents problèmes permet de les régler plus vite ou de changer d'approche.   
+    
+    \subsubsection{Bilan personnel : Nicolas FERNANDEZ}
+    Ce projet m'a permis d'acquérir de nombreuses nouvelles compétences relatives à la réalisation de projets informatiques. La réalisation de l'algorithme dont je m'occupais s'est avérée bien plus complexe et longue que prévue, ce qui a pu retardé certaines échéances. Je réalise que du temps aurait pu être gagné, notamment dans la résolution des problèmes si j'avais mieux étudié la situation au préalable, ainsi que mieux anticipé les différents paramètres et modifications qui allaient être apportées dans le futur. Il m'a ainsi permis de réaliser la nécessité d'une bonne planification et organisation en groupe.
+    
+    \subsubsection{Bilan personnel : Manon LÉCUBIN}
+    Lors de ce projet, j'ai pu apprendre à extraire des données d'un site web et j'ai acquis de nouvelles compétences en langage C, notamment sur les tableaux. Cependant, de nombreux problèmes ont pu apparaître lors de ce projet, comme la mauvaise gestion du temps ou la difficulté de se répartir le travail sur ce genre de projet. Cela m'a permis de comprendre la nécessité du travail de groupe lors d'un projet de ce type.
+\end{document}
