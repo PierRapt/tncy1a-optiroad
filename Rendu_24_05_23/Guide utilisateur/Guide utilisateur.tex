@@ -32,6 +32,13 @@ Il vous est alors renvoyé les latitudes, longitudes et noms des stations par le
 
 Si vous avez choisi la fonctionnalité 2, un fichier texte s'ouvre alors. Dans ce fichier, il vous est demandé de rentrer plusieurs informations : le nombre de véhicules pour la simulation, les coordonnées (latitude, longitude) des stations de départ et d'arrivée des différents véhicules ainsi que leurs caractéristiques (capacité, consommation). Pour le format, il faut rentrer sur la première ligne le nombre de véhicules puis pour toutes les lignes suivantes, les paramètres d'un véhicule par ligne selon l'ordre et le format suivant : \textit{latitude de la station de départ,longitude de la station de départ,latitude de la station d'arrivée, longitude la station d'arrivée,capacité du véhicule, consommation du véhicule}. Les latitudes et les longitudes seront des flottants (écrits avec un point), la capacité un entier en Wh et la consommation un entier en Wh/km.
 
+\vspace{2mm}
+
+Le programme affiche en premier lieu le temps qui passe en minutes.
+Le programme renvoie ensuite pour chaque voiture qui n'est pas encore arrivée à sa destination le nom de la voiture, son statut, ainsi que le temps restant avant de passer à l'état suivant.
+Les différents statuts sont : F (la voiture est dans une file d'attente), S (la voiture est dans une station : elle charge ou R (la voiture roule).
+La simulation renvoie également les stations dont les bornes sont toutes occupées ainsi que la taille de leur file d'attente respective.
+Ces informations sont mises à jour par pas de 5 minutes.
 
 
 
