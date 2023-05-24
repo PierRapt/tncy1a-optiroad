@@ -16,7 +16,10 @@ int main() {
     char* autre = priseAutre_simulation(i, vraitab);
     char* longi = longitude_simulation(i, vraitab);
     char* lati = latitude_simulation(i, vraitab);
-    printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n", name, pdc, ef, t2, ccs, chad, autre, longi, lati);
+    printf("%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n", name, pdc, ef, t2, ccs, chad, autre, longi, lati);    printf("taille :%s\n", vraitab[0]);
+    for (int i=0; i<atoi(vraitab[0]); i++){
+        //printf("%s, %s\n", latitude_simulation(i, vraitab), longitude_simulation(i, vraitab));
+    }
     station* s = create_station(i, vraitab);
     voiture_simulation* vehicule = newVoiture_simulation(1,465,546);
     empile(s, vehicule);

@@ -131,17 +131,29 @@ char** tableauStations_simulation() {
     return tableau;
 }
 
-char** tableauSansDoublons_simulation(char** tableauStations, double latmin, double latmax, double longmin, double longmax){
+char** tableauSansDoublons_simulation(char** tableauStations, double lat1, double long1, double lat2, double long2){
+    float latmin, latmax, longmin, longmax;
+    if(lat1<lat2){
+        latmin=lat1;
+        latmax=lat2;
+    }
+    else{
+        latmin=lat2;
+        latmax=lat1;
+    }
+    if(long1<long2){
+        longmin=long1;
+        longmax=long2;
+    }
+    else{
+        longmin=long2;
+        longmax=long1;
+    }
     char** vraiTableau = malloc(157086*sizeof(char)*100+128+1); 
-    int compteur = 9;
+    int compteur = 1;
     bool flag = false;
     for(int i=0; i< 157086+16+1;i++){
         vraiTableau[i]="Walibi";
-    }
-    if(atoi(tableauStations[8])>latmin && atoi(tableauStations[8])<latmax && atoi(tableauStations[7])>longmin && atoi(tableauStations[7])<longmax){
-        for(int i=0; i<9; i++){
-            vraiTableau[i+1]=tableauStations[i];
-        }
     }
     int part=488187/900;//on partitionne pour avoir des pourcentages d'avancement
     int c=1;
@@ -151,9 +163,9 @@ char** tableauSansDoublons_simulation(char** tableauStations, double latmin, dou
             printf("%d%% Suppression des doublons\n",c);//on print l'avancement
             c++;
         }
-        if(atoi(tableauStations[i+8])>latmin && atoi(tableauStations[i+8])<latmax && atoi(tableauStations[i+7])>longmin && atoi(tableauStations[i+7])<longmax){
-            for(int j=0; j < compteur; j=j+9){
-                if((strcmp(tableauStations[i],vraiTableau[j+1])==0)&&(strcmp(tableauStations[i+8],vraiTableau[j+8+1])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7+1])==0)){
+        if(atof(tableauStations[i+8])>latmin && atof(tableauStations[i+8])<latmax && atof(tableauStations[i+7])>longmin && atof(tableauStations[i+7])<longmax){
+            for(int j=1; j < compteur; j=j+9){
+                if((strcmp(tableauStations[i],vraiTableau[j])==0)&&(strcmp(tableauStations[i+8],vraiTableau[j+8])==0)&&(strcmp(tableauStations[i+7],vraiTableau[j+7])==0)){
                     flag = true;
                     break;
                 }
@@ -168,33 +180,35 @@ char** tableauSansDoublons_simulation(char** tableauStations, double latmin, dou
         }
     }
     printf("%i\n",compteur);
-    vraiTableau[0]=malloc(sizeof(int));
-    sprintf(vraiTableau[0], "%d", compteur);
+    char* taille=malloc(sizeof(char)*20);
+    sprintf(taille, "%d", compteur/9);
+    printf("%s\n",vraiTableau[0]);
+    vraiTableau[0]=taille;
     return vraiTableau;
 }
 
 
 char* nomStation_simulation(int i, char** tableau) {
     if (i==0) {
-        return tableau[i];
+        return tableau[i+1];
     } else {
-        return tableau[i*9];
+        return tableau[i*9+1];
         }
 } 
 
 char* nbpdc_simulation(int i, char** tableau) {
     if (i==0) {
-        return tableau[i+1];
+        return tableau[i+1+1];
     } else {
-        return tableau[i*9+1];
+        return tableau[i*9+1+1];
         }
 }
 
 char* priseEF_simulation(int i, char** tableau) {
     if (i==0) {
-        return tableau[i+2];
+        return tableau[i+2+1];
     } else {
-        return tableau[i*9+2];
+        return tableau[i*9+2+1];
         }
 }
 
@@ -208,9 +222,9 @@ char* prise2_simulation(int i, char** tableau) {
 
 char* priseCCS_simulation(int i, char** tableau) {
     if (i==0) {
-        return tableau[i+4];
+        return tableau[i+4+1];
     } else {
-        return tableau[i*9+4];
+        return tableau[i*9+4+1];
         }
 }
 
@@ -224,24 +238,24 @@ char* priseChademo_simulation(int i, char** tableau) {
 
 char* priseAutre_simulation(int i, char** tableau) {
     if (i==0) {
-        return tableau[i+6];
+        return tableau[i+6+1];
     } else {
-        return tableau[i*9+6];
+        return tableau[i*9+6+1];
         }
 }
 char* longitude_simulation(int i, char** tableau) {
     if (i==0) {
-        return tableau[i+7];
+        return tableau[i+7+1];
     } else {
-        return tableau[i*9+7];
+        return tableau[i*9+7+1];
         }
 }
 
 char* latitude_simulation(int i, char** tableau) {
     if (i==0) {
-        return tableau[i+8];
+        return tableau[i+8+1];
     } else {
-        return tableau[i*9+8];
+        return tableau[i*9+8+1];
         }
 }
 
@@ -256,7 +270,7 @@ void freetab_simulation(char** tableau, char** tableauSansDoublon) {
 
 bool appartient_simulation(char** tableau, char* name, int count){
     for(int i = 0; i <count/9; i++){
-        if(strcmp(name,tableau[9*i])){
+        if(strcmp(name,tableau[9*i+1])){
             return true;
         }
     }

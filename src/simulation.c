@@ -94,7 +94,7 @@ void next_step(graphe* grapheDijkstra,tab_station* tabStations,voiture_simulatio
                 vehicule_bis->file_d_attente=0;
                 vehicule_bis->temps_recharge = atoi(vehicule->vchargerap)/3600*60;
             }
-            avance(vehicule->dijkstra);
+            avance(vehicule);
             vehicule->temps_restant = getPoids(grapheDijkstra, list_get(vehicule->dijkstra, 0), list_get(vehicule->dijkstra, 1))/80/60;
         }
         if(vehicule->temps_restant>0){
