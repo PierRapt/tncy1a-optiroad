@@ -100,23 +100,23 @@ long* dijkstra_simulation(graphe* grapheDijkstra, long sommetDepart, long sommet
     
     long* listeRetourDijkstra = malloc(sizeof(long)*(nombreSommetsChemin+1));
     listeRetourDijkstra[0]=nombreSommetsChemin;
-    printf("Le chemin le plus court est donc : \n");
+    //printf("Le chemin le plus court est donc : \n");
     for (long i = nombreSommetsChemin-1; i >= 0; i--) {
         listeRetourDijkstra[nombreSommetsChemin-i]=chemin[i];
-        printf("(%li) ", chemin[i]);
+        //printf("(%li) ", chemin[i]);
     }
     printf("\n");
 
 
     float distanceTotale = 0;
-    printf("Le trajet fait : \n");
+    //printf("Le trajet fait : \n");
     for (long i = 0; i < nombreSommetsChemin-1; i++) {
         distanceTotale = distanceTotale + getPoids(grapheDijkstra, chemin[i], chemin[i+1]);
-        printf("%f (%li %li) ", getPoids(grapheDijkstra, chemin[i], chemin[i+1]),chemin[i],chemin[i+1]);
+        //printf("%f (%li %li) ", getPoids(grapheDijkstra, chemin[i], chemin[i+1]),chemin[i],chemin[i+1]);
     }
-    printf("\n");
-    printf("Distance total du trajet :%f\n",distanceTotale);
-    printf("Distance a vol d'oiseau :%f\n", getPoids(grapheDijkstra,depart,arrivee));
+    //printf("\n");
+    //printf("Distance total du trajet :%f\n",distanceTotale);
+    //printf("Distance a vol d'oiseau :%f\n", getPoids(grapheDijkstra,depart,arrivee));
     return listeRetourDijkstra;
 } 
 

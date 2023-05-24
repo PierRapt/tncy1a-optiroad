@@ -20,32 +20,32 @@ int main(){
         graphe* grapheDijkstra = graphePPII(tab_sans_doublons); //Initialiser le graphe 
         voiture* Tesla = newVoiture(1);
         long* listeRetourDijkstra=NULL;
-        int c=1;
-        while(c==1){
-            float lat; float lon;
-            printf("Entrez les coordonnées de départ (latitude, longitude) :\n");
-            scanf("%f, %f",&lat, &lon);
-            ajout_sommet_graphe(grapheDijkstra, n-2, lat, lon);
-            printf("Entrez les coordonnées d'arrivée (latitude, longitude) :\n");
-            scanf("%f, %f",&lat, &lon);
-            ajout_sommet_graphe(grapheDijkstra, n-1, lat, lon);
+        float lat; float lon;
+        printf("Entrez les coordonnées de départ (latitude, longitude) :\n");
+        scanf("%f, %f",&lat, &lon);
+        ajout_sommet_graphe(grapheDijkstra, n-2, lat, lon);
+        printf("Entrez les coordonnées d'arrivée (latitude, longitude) :\n");
+        scanf("%f, %f",&lat, &lon);
+        ajout_sommet_graphe(grapheDijkstra, n-1, lat, lon);
 
-            int cmin;
-            printf("Entrez la valeur de charge minimum que vous voulez avoir :\n");
-            scanf("%d",&cmin);
+        int cmin;
+        printf("Entrez la valeur de charge minimale que vous voulez avoir (0 si cela n'a pas d'importance):\n");
+        scanf("%d",&cmin);
 
-            int cmax;
-            printf("Entrez le temps maximum que vous voulez attendre à une station (en minutes) :\n");
-            scanf("%d",&cmax);
+        int cmax;
+        printf("Entrez le temps maximal que vous voulez attendre à une station (en minutes) (>60 si cela n'a pas d'importance):\n");
+        scanf("%d",&cmax);
 
-            listeRetourDijkstra = dijkstra(grapheDijkstra, n-2, n-1, Tesla, cmin, cmax);
-            printf("\nLatitudes,longitudes et noms des stations des étapes:\n");
-            for (long i=1; i <= listeRetourDijkstra[0]; i++){
-                printf("%f, %f  %s\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]),nomStation(i, tab_sans_doublons));
-            }
-            printf("\nVisualiser le trajet :\nhttps://www.dcode.fr/geolocalisation-coordonnees\n");
-            printf("\n");
+        listeRetourDijkstra = dijkstra(grapheDijkstra, n-2, n-1, Tesla, cmin, cmax);
+        printf("\nLatitudes,longitudes et noms des stations des étapes:\n");
+        for (long i=1; i <= listeRetourDijkstra[0]; i++){
+            printf("%f, %f\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]));
         }
+        for (long i=1; i <= listeRetourDijkstra[0]; i++){
+            printf("%s\n",nomStation(i, tab_sans_doublons));
+        }
+        printf("\nVisualisez le trajet :\nhttps://www.dcode.fr/geolocalisation-coordonnees\n");
+        printf("\n");
         free_voiture(Tesla);
         freetab(tab_stations);
         free(tab_sans_doublons);

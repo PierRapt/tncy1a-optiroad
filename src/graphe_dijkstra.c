@@ -71,7 +71,7 @@ long* dijkstra(graphe* grapheDijkstra, long sommetDepart, long sommetArrivee, vo
                     autonomie+=(v_charge/3600)*60*nb_minutes_charge_max;
                 }
                 autonomies[sommetAdjacent]=autonomie;
-                printf("   autonomie: %f    ",autonomie);
+                //printf("   autonomie: %f    ",autonomie);
             }
         }
         
@@ -112,11 +112,11 @@ long* dijkstra(graphe* grapheDijkstra, long sommetDepart, long sommetArrivee, vo
     printf("Le trajet fait : \n");
     for (long i = 0; i < nombreSommetsChemin-1; i++) {
         distanceTotale = distanceTotale + getPoids(grapheDijkstra, chemin[i], chemin[i+1]);
-        printf("%f (%li %li) ", getPoids(grapheDijkstra, chemin[i], chemin[i+1]),chemin[i],chemin[i+1]);
+        //printf("%f (%li %li) ", getPoids(grapheDijkstra, chemin[i], chemin[i+1]),chemin[i],chemin[i+1]);
     }
     printf("\n");
-    printf("Distance total du trajet :%f\n",distanceTotale);
-    printf("Distance a vol d'oiseau :%f\n", getPoids(grapheDijkstra,depart,arrivee));
+    printf("Distance totale du trajet :%f\n",distanceTotale);
+    printf("Distance à vol d'oiseau :%f\n", getPoids(grapheDijkstra,depart,arrivee));
     return listeRetourDijkstra;
 } 
 
