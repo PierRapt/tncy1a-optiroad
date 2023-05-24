@@ -179,11 +179,11 @@ char** tableauSansDoublons_simulation(char** tableauStations, double lat1, doubl
             flag = false;
         }
     }
-    printf("compteur :%i\n",compteur);
+    //printf("compteur :%i\n",compteur);
     char* taille=malloc(sizeof(char)*20);
     sprintf(taille, "%d", compteur/9);
     vraiTableau[0]=taille;
-    printf("taille :%s\n",vraiTableau[0]);
+    //printf("taille :%s\n",vraiTableau[0]);
     return vraiTableau;
 }
 

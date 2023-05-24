@@ -31,7 +31,7 @@ void simulation(double latmin, double latmax, double longmin, double longmax){
         ajoutTrajet(tabVoiture[i], dijkstra_list);
         free(dijkstra_list);
         while(temps==0. && list_is_empty(tabVoiture[i]->dijkstra)==0){
-            temps = getPoids(grapheDijkstra, list_get(tabVoiture[i]->dijkstra, 0), list_get(tabVoiture[i]->dijkstra, 1))*60./25.;
+            temps = getPoids(grapheDijkstra, list_get(tabVoiture[i]->dijkstra, 0), list_get(tabVoiture[i]->dijkstra, 1))*60./50.;
             avance(tabVoiture[i]);
         }
         tabVoiture[i]->temps_restant = temps;
@@ -41,7 +41,8 @@ void simulation(double latmin, double latmax, double longmin, double longmax){
     int time=0;
     int counter=0;
     while(nb_vehicule_actif>0){
-        printf("Les voitures :          nom                     etat      temps restant\n");
+        printf("temps :%d\n", time);
+        printf("Les voitures :                  nom                     etat      temps restant\n");
         counter+=1;
         time+=10;
         for (int i=0; i<nb_vehicules; i++){
@@ -53,7 +54,7 @@ void simulation(double latmin, double latmax, double longmin, double longmax){
                 nb_vehicule_actif--;
             }
         }
-        printf("Les stations pleines :          nom                     taille file\n");
+        printf("Les stations pleines :          nom                         taille file\n");
         counter++;
         counter+=printStations(tabStations);
         sleep(1);
@@ -86,13 +87,13 @@ void next_step(graphe* grapheDijkstra,tab_station* tabStations,voiture_simulatio
         }
     }
     if(vehicule->file_d_attente==1){
-        printf("    -       %s          F\n", vehicule->nom);
+        printf("        -       %s      F\n", vehicule->nom);
     }
-    if(vehicule->temps_recharge>20){
-        printf("    -       %s            S         %d\n", vehicule->nom, vehicule->temps_recharge);
-        vehicule->temps_recharge-=11;
+    if(vehicule->temps_recharge>0){
+        printf("        -       %s      S             %d\n", vehicule->nom, vehicule->temps_recharge);
+        vehicule->temps_recharge-=5;
     }
-    if(vehicule->temps_recharge<20 && vehicule->temps_recharge!=-11){
+    if(vehicule->temps_recharge<0 && vehicule->temps_recharge!=-11){
         vehicule->temps_recharge=-11;
         if(tabStations->stations[list_get(vehicule->dijkstra,0)]->file_d_attente->taille==0){
             tabStations->stations[list_get(vehicule->dijkstra,0)]->nbp_occupe--;
@@ -104,7 +105,7 @@ void next_step(graphe* grapheDijkstra,tab_station* tabStations,voiture_simulatio
         }
         temps=0.;
         while(temps==0. && list_get(vehicule->dijkstra, 0)<=tabStations->taille){
-            temps = getPoids(grapheDijkstra, list_get(vehicule->dijkstra, 0), list_get(vehicule->dijkstra, 1))*60./25.;
+            temps = getPoids(grapheDijkstra, list_get(vehicule->dijkstra, 0), list_get(vehicule->dijkstra, 1))*60./50.;
             avance(vehicule);
         }
         if(temps!=0.){
@@ -115,15 +116,15 @@ void next_step(graphe* grapheDijkstra,tab_station* tabStations,voiture_simulatio
         }
     } 
     if(vehicule->temps_restant>0){
-        printf("    -               %s          R       %d\n", vehicule->nom, vehicule->temps_restant);
-        vehicule->temps_restant-=10;
+        printf("        -       %s      R             %d\n", vehicule->nom, vehicule->temps_restant);
+        vehicule->temps_restant-=5;
     }
 }
 
 void addInStation(station* s,voiture_simulation* vehicule){
     if(s->nbp_occupe<s->nbpdc){
         s->nbp_occupe++;
-        vehicule->temps_recharge = atoi(vehicule->vchargerap)/3600*60;
+        vehicule->temps_recharge = atoi(vehicule->vchargerap)/3600.*60.;
     }
     else{
         empile(s, vehicule);
@@ -134,8 +135,8 @@ void addInStation(station* s,voiture_simulation* vehicule){
 int printStations(tab_station* tabStations){
     int count=0;
     for(int i=0; i<tabStations->taille; i++){
-        if(tabStations->stations[i]->nbpdc==tabStations->stations[i]->nbp_occupe){
-            printf("    -               %s          %d\n", tabStations->stations[i]->nom, tabStations->stations[i]->file_d_attente->taille);
+        if(strcmp(tabStations->stations[i]->nom, "Walibi") && tabStations->stations[i]->nbpdc==tabStations->stations[i]->nbp_occupe){
+            printf("        -               %s          %d\n", tabStations->stations[i]->nom, tabStations->stations[i]->file_d_attente->taille);
             count++;
         }
     }
