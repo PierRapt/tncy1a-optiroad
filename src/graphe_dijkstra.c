@@ -70,7 +70,7 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
                 distances[sommetAdjacent] = distanceRetenue;
                 precedent[sommetAdjacent] = sommetActuel;
                 autonomie -= getPoids(grapheDijkstra,sommetActuel,sommetAdjacent);
-                if(((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100))-autonomie < v_charge*1200){//si l'utilisateur peut avoir une charge complete en moins de 20min, c'est bon
+                if(((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100))-autonomie < (v_charge/3600)*60*nb_minutes_charge_max){//si l'utilisateur peut avoir une charge complete en moins de 20min, c'est bon
                     (autonomie=(atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100));
                 }
                 else{//sinon il charge nb_minutes_charge_max min et s'en va

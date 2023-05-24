@@ -9,9 +9,9 @@ int main() {
     voiture* Tesla = newVoiture(1);
     long depart = 5;
     long arrivee = 15000;
-    long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, depart, arrivee, Tesla, 0, 20);
+    long* listeRetourDijkstra = dijkstra(grapheDijkstra, tab_sans_doublons, depart, arrivee, Tesla, 50, 20);
     for (long i=1; i <= listeRetourDijkstra[0]; i++){
-        printf("%li ",listeRetourDijkstra[i]);
+        printf("%li\n ",listeRetourDijkstra[i]);
     }
     for (long i=1; i <= listeRetourDijkstra[0]; i++){
         printf("%f, %f\n",getGrapheLatitude(grapheDijkstra, listeRetourDijkstra[i]), getGrapheLongitude(grapheDijkstra, listeRetourDijkstra[i]));
