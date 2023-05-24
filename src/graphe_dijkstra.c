@@ -1,6 +1,6 @@
 #include "graphe_dijkstra.h"
 
-long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepart, long sommetArrivee, voiture* voiture, double valeur_charge_min, int nb_minutes_charge_max) {
+long* dijkstra(graphe* grapheDijkstra, long sommetDepart, long sommetArrivee, voiture* voiture, double valeur_charge_min) {
     float autonomie = ((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100));   //censé limiter l'autonomie avec la valeur indiquée en paramètre
     printf("L'autonomie est: %f \n",autonomie);
     long depart = sommetDepart;
@@ -9,7 +9,6 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
     long distances[nombreSommets];  //stocke la distance entre le sommet de départ et tous les sommets
     long visites[nombreSommets];  //stocke les sommets visités
     long precedent[nombreSommets];   //stocke pour chaque sommet le sommet précédent sur le chemin le plus court. Correspond au min de l'algorithme
-    float autonomies[nombreSommets];  //stocke pour chaque sommet l'autonomie du véhicule lorsque ce dernier vient de partir du sommet
     long sommetActuel;
     long distanceRetenue;
     double epsilon = 1;
@@ -19,11 +18,9 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
         distances[i] = LONG_MAX;
         visites[i] = 0;
         precedent[i] = -1;
-        autonomies[i] = 0;
     }
     
     distances[depart] = 0;
-    autonomies[depart] = autonomie;
     sommetActuel = depart;
     
     while (sommetActuel != arrivee) {
@@ -59,30 +56,11 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
             if (autonomie < distanceTransition) {   // On vérifie que la distance peut être parcourue
                 continue;
             }
-
-            long v_charge = 0;
-            if(sommetAdjacent == arrivee){
-                v_charge = 100;
-            }
-            else{
-                v_charge=vitesse_charge(tab_sans_doublons, sommetAdjacent, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station  
-            }
-            if(v_charge==0){//si la station n'a pas de prise compatible, on n'y va pas
-                continue;
-            }
             
             distanceRetenue = distances[sommetActuel] + distanceTransition;   // On calcule la nouvelle distance
             if (distanceRetenue < distances[sommetAdjacent]) {
                 distances[sommetAdjacent] = distanceRetenue;
                 precedent[sommetAdjacent] = sommetActuel;
-                autonomie -= getPoids(grapheDijkstra,sommetActuel,sommetAdjacent);
-                if(((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100))-autonomie < ((v_charge*1200))){//si l'utilisateur peut avoir une charge complete en moins de 20min, c'est bon
-                    (autonomie=(atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100));
-                }
-                else{//sinon il charge nb_minutes_charge_max min et s'en va
-                    autonomie+=(v_charge/3600)*60*nb_minutes_charge_max;
-                }
-                autonomies[sommetAdjacent]=autonomie;
             }
         }
         
@@ -99,7 +77,7 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
         }
         
         distanceRetenue = distances[sommetActuel];    //on maj la distance retenue (dernière colonne du tableau)
-        autonomie=autonomies[sommetActuel];
+        autonomie=((atof(voiture->capa)/atof(voiture->conso))*((100-valeur_charge_min)/100));
     }
     
     long chemin[nombreSommets];      // Affichage chemin le plus court
