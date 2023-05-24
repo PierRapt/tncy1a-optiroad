@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+\title{Guide utilisateur}
+\author{Pierre AUGUSTE, Aurélie DEMURE, Nicolas FERNANDEZ, Manon LÉCUBIN}
+\date{2022-2023}
+
+\begin{document}
+
+\maketitle
+
+\section{Récupération du programme}
+
+Dans un premier temps, il est essentiel de cloner le dépôt git afin de pouvoir travailler en local à l'aide de la commande git clone. Ensuite, placez vous dans le répertoire src à l'aide de la commande cd src. puis tapez la commande \textit{make Optiroad} et enfin \textit{./Optiroad}. 
+
+\section{Lancement du programme}
+
+Après le lancement de Visual Studio Code, la commande make Optiroad permettra de compiler et d'exécuter le programme. 
+Sur l'entrée standard, dans le terminal, il vous sera alors demandé de rentrer 1 ou 2 selon la fonctionnalité que vous souhaitez utiliser : 1 pour obtenir une proposition de trajet entre un point de départ et d'arrivée avec les stations de recharge par lesquelles passer selon l'autonomie de votre véhicule et 2 pour simuler la charge du réseau de stations de recharge .
+
+\section{Fonctionnalité 1 : Trajet entre un point de départ et d'arrivée}
+
+
+Si vous avez choisi la fonctionnalité 1, il vous sera d'abord demandé d'entrer vos coordonnées de départ au format "latitude,longitude" (les flottants seront rentrés avec des points et non des virgules) puis vos coordonnées d'arrivée au même format. Il vous est ensuite demandé de rentrer la charge minimale que vous voulez avoir, c'est-à-dire le niveau de charge en-dessous duquel vous ne voulez pas descendre, il faut entrer un entier qui correspondra au pourcentage voulu. Si vous n'avez pas de préférence quant à ce paramètre, entrez 0. La dernière information demandée est alors le temps maximum que vous voulez passer dans une station de recharge en minutes. Si ce paramètre n'a pas d'importance pour vous, rentrer un nombre supérieur à 60. 
+
+\vspace{2mm}
+
+Il vous est alors renvoyé les latitudes, longitudes et noms des stations par lesquelles il vous est conseillé de passer. Un lien est également donné si vous voulez visualiser votre parcours avec les latitudes et longitudes fournies.
+
+
+\section{Fonctionnalité 2 : Simulation de la charge du réseau de stations de recharge}
+
+Si vous avez choisi la fonctionnalité 2, un fichier texte s'ouvre alors. Dans ce fichier, il vous est demandé de rentrer plusieurs informations : le nombre de véhicules pour la simulation, les coordonnées (latitude, longitude) des stations de départ et d'arrivée des différents véhicules ainsi que leurs caractéristiques (capacité, consommation). Pour le format, il faut rentrer sur la première ligne le nombre de véhicules puis pour toutes les lignes suivantes, les paramètres d'un véhicule par ligne selon l'ordre et le format suivant : \textit{latitude de la station de départ,longitude de la station de départ,latitude de la station d'arrivée, longitude la station d'arrivée,capacité du véhicule, consommation du véhicule}. Les latitudes et les longitudes seront des flottants (écrits avec un point), la capacité un entier en Wh et la consommation un entier en Wh/km.
+
+
+
+
+\end{document}
