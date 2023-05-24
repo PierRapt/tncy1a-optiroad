@@ -34,6 +34,11 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
             listeRetourDijkstra[1] = 0;
             return listeRetourDijkstra;
         }
+        
+        if(getPoids(grapheDijkstra,sommetActuel,arrivee)<autonomie){
+            precedent[arrivee]=sommetActuel;
+            break;
+        }
 
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
         for (long i = 0; i < n; i++) {

@@ -132,7 +132,7 @@ char** tableauStations() {
 }
 
 
-/*char** tableauSansDoublons(char** tableauStations){
+char** tableauSansDoublons(char** tableauStations){
     char** vraiTableau = malloc(156915*sizeof(char*)); 
     int compteur = 9;
     bool flag = false;
@@ -166,10 +166,10 @@ char** tableauStations() {
     }
     printf("%i\n",compteur);
     return vraiTableau;
-}*/
+}
 
 
-unsigned long djbhash(char* str) {  //djb hash
+/*unsigned long djbhash(char* str) {  //djb hash
     unsigned long hash = 5381;
     int c;
 
@@ -227,7 +227,7 @@ char** tableauSansDoublons(char** tableauStations) {
     free(hashTable);
     printf("%i\n",compteur);
     return vraiTableau;
-}
+}*/
 
 char* nomStation(int i, char** tableau) {
     if (i==0) {
