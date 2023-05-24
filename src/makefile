@@ -8,14 +8,6 @@ ALL_EXECUTABLES=graphe_test graphe_functions_test stationjsonTest vehiculejsonTe
 
 all: $(ALL_EXECUTABLES)
 
-filesAttenteTest : filesAttenteTest.o filesAttente.o
-
-filesAttenteTest.o : filesAttenteTest.c filesAttente.h
-
-filesAttente.o : filesAttente.c filesAttente.h
-
-linked_list_int.o : linked_list_int.c linked_list_int.h
-
 generTabTest : generTabTest.o generTab.o
 
 generTabTest.o : generTabTest.c generTab.h
@@ -24,7 +16,7 @@ generTab.o : generTab.c generTab.h
 
 OptiRoad.o : OptiRoad.c graphe_dijkstra.h
 
-OptiRoad : graphe_dijkstra.o graphe.o vehiculejson.o stationjson.o graphe_functions.o OptiRoad.o
+OptiRoad : graphe_dijkstra.o graphe.o vehiculejson.o stationjson.o graphe_functions.o OptiRoad.o simulation.o simulation_graphe.o simulation_vehiculejson.o simulation_stationjson.o simulation_graphe_dijkstra.o generTab.o linked_list_int_long.o linked_list_long.o linked_list_voiture.o
 
 vehiculejsonTest : vehiculejsonTest.o vehiculejson.o
 
@@ -43,10 +35,6 @@ graphe_test : graphe_test.o graphe.o graphe_functions.o stationjson.o
 graphe_test.o : graphe.h graphe_test.c
 
 graphe.o : graphe.h graphe.c
-
-stationjson.o : stationjson.h stationjson.c
-
-vehiculejson.o : vehiculejson.h vehiculejson.c
 
 graphe_functions_test : graphe_functions_test.o graphe_functions.o
 
