@@ -36,6 +36,10 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
             return listeRetourDijkstra;
         }
         
+        if(getPoids(grapheDijkstra,sommetActuel,arrivee)<autonomie){
+            precedent[arrivee]=sommetActuel;
+            break;
+        }
 
         visites[sommetActuel] = 1;                // On place le sommet actuel dans les sommets visités
         for (long i = 0; i < n; i++) {
@@ -56,16 +60,17 @@ long* dijkstra(graphe* grapheDijkstra, char** tab_sans_doublons, long sommetDepa
                 continue;
             }
 
-            long v_charge;
-            if(sommetAdjacent = arrivee){
+            long v_charge = 0;
+            if(sommetAdjacent == arrivee){
                 v_charge = 1;
             }
+            else{
+                long v_charge=vitesse_charge(tab_sans_doublons, sommetAdjacent, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station  
             }
-            long v_charge=vitesse_charge(tab_sans_doublons, sommetAdjacent, voiture);//on récupère la vitesse de recharge que va avoir la voiture avec la station
             if(v_charge==0){//si la station n'a pas de prise compatible, on n'y va pas
                 continue;
             }
-
+            
             distanceRetenue = distances[sommetActuel] + distanceTransition;   // On calcule la nouvelle distance
             if (distanceRetenue < distances[sommetAdjacent]) {
                 distances[sommetAdjacent] = distanceRetenue;
