@@ -2,7 +2,7 @@
 \usepackage[utf8]{inputenc}
 
 \title{Etat de l'art PPII2}
-\author{Pierre AUGUSTE}
+\author{Pierre AUGUSTE, Aurélie DEMURE, Nicolas FERNANDEZ, Manon LÉCUBIN}
 \date{18 Avril 2023}
 
 \begin{document}
@@ -21,14 +21,15 @@ Le problème qui se pose est que nous allons manipuler une quantité importante 
 
 \section{Le parcours en largeur}
 \begin{itemize}
-    \item Principe : On parcourt le graphe profondeur par profondeur. On commence par un sommet, puis on parcourt tous les noeuds directement voisins, puis tous les noeuds voisins des voisins, etc...
+    \item Principe :L'algorithme utilise donc une file dans laquelle il stocke les noeuds à explorer. À la première étape, on choisit un noeud puis on ajoute tous ses voisins dans la file des noeuds à explorer. Ensuite, les étapes de l'algorithme sont les suivantes : on retire le premier noeud de la file, on met tous ses voisins non explorés dans la file et si la file n'est pas vide, on recommence toutes ces étapes.  
+    
     \item Ce parcours est très adapté aux graphes non pondérés, mais ce n'est pas le cas de notre graphe...
     \item Ce parcours permet de trouver l'existence d'un chemin entre deux noeuds. Or, notre graphe est complet, donc cela ne nous est pas utile.
 \end{itemize}
 
 \section{Le parcours en profondeur}
 \begin{itemize}
-    \item Principe : On parcourt le graphe chemin par chemin.
+    \item Principe : À partir d'un sommet, l'algorithme cherche un chemin jusqu'à arriver dans un cul-de-sac ou à un sommet déjà visité. Lorsque c'est le cas, il revient au dernier sommet où on pouvait suivre un autre chemin et explore ce chemin. L'exploration s'arrête lorsque tous les sommets ont été visités.
     \item Ce parcours est très adapté aux graphes orientés, ce qui n'est pas le cas de notre graphe...
     \item Ce parcours est très adapté pour détecter les composantes fortement connexes du graphe. Or notre graphe n'en a pas car il est complet...
     \item Ce parcours permet de trouver l'existence d'un chemin entre deux noeuds. Or, notre graphe est complet, donc cela ne nous est pas utile.
@@ -51,6 +52,27 @@ Le problème qui se pose est que nous allons manipuler une quantité importante 
     \item Principe : Assez proche du principe de l'algorithme de Dijkstra, mais adapté aux pondérations négatives.
     \item Ce parcours est très adapté aux graphes pondérés négativement, ce qui n'est pas le cas de notre graphe...
     \item Cet algorithme a une complexité en $O$(${n^3}$), ce qui est moins bien que pour l'algorithme de Dijkstra.
+\end{itemize}
+
+\section{Algorithme A*}
+\begin{itemize}
+    \item Principe : Cet algorithme de recherche permet d'obtenir le chemin le plus court entre un point de départ et un point d'arrivée.
+    \newline
+    L'algorithme utilise une file d'attente prioritaire, une "closed list" et est basé sur des "coûts heuristiques", qui correspondent à la somme des coûts et de l'évaluation de la distance qui sépare un noeud du but à atteindre.
+    \begin{itemize}
+    \item On choisit d'abord un noeud, on lui applique un coût, on estime l'évaluation et on obtient alors le coût heuristique assigné au chemin menant à ce noeud en effectuant la somme de ces nombres. Le noeud est alors ajouté à une file d'attente prioritaire et les noeuds sont placés par coût heuristique croissant dans la file d'attente. 
+    
+    \item
+    L'algorithme retire ensuite le premier noeud de la file d'attente, si c'est le noeud d'arrivée, le chemin est complet et s'arrête, si la file d'attente est vide, il n'y a pas de chemin possible et sinon des nouveaux noeuds sont ajoutés pour tous les noeuds contigus, pour lesquels on calcule leur coût qui correspond à la somme du coût du noeud précédent et du coût de l'opération pour atteindre ce nouveau noeud. 
+    \item Tous les noeuds vérifiés sont placés dans la "closed list", sauf s'ils sont déjà présents avec un coût inférieur ou égal. On ajoute alors au coût l'évaluation de la distance du nouveau noeud au noeud d'arrivée afin d'obtenir le coût heuristique du noeud, qui est ensuite ajouté à la liste d'attente prioritaire, à moins qu'un noeud identique dans la liste n'ait une heuristique inférieure ou égale.
+    
+    \end{itemize}
+    \vspace{4mm}
+    Après ces étapes réalisées pour chaque noeud contigu, le noeud qui avait été pris dans la file d'attente prioritaire est ajouté à la liste des noeuds vérifiés puis on retire le prochain noeud de la fie d'attente prioritaire et on recommence toutes ces étapes.
+    
+    \item 
+    L'algorithme A* est intéressant pour un graphe non complet car dès le début de l'algorithme, les noeuds choisis sont dirigés vers le noeud d'arrivée, ce qui permet d'obtenir un chemin satisfaisant en un temps intéressant, cependant, ce n'est pas toujours le meilleur chemin. 
+    Pour un graphe complet pour lequel on souhaite obtenir le plus court chemin, il est donc plus intéressant d'utiliser l'algorithme de Dijkstra.
 \end{itemize}
 
 \section{Conclusion}
